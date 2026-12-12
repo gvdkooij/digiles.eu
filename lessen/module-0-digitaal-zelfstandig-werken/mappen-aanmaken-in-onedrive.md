@@ -54,13 +54,14 @@ Kies één route. In elke route maak je dezelfde vier mappen.
 
 #### 3. Maak drie submappen
 
-Maak in **Digitale vaardigheden** deze drie mappen. Klik voor elke map opnieuw op **Nieuw** of **Nieuw toevoegen** en daarna op **Map**.
+Maak in **Digitale vaardigheden** deze vier mappen. Klik voor elke map opnieuw op **Nieuw** of **Nieuw toevoegen** en daarna op **Map**.
 
 | Map | Wat bewaar je daar? |
 | --- | --- |
-| **Oefeningen** | Bestanden waarmee je oefent. |
-| **Opdrachten** | Schoolopdrachten waaraan je werkt. |
-| **Afbeeldingen** | Plaatjes en foto's voor je schoolwerk. |
+| **Muis gebruiken** | Bestanden waarmee je oefent. |
+| **Toetsenbord gebruiken** | Schoolopdrachten waaraan je werkt. |
+| **Internet gebruiken** | Plaatjes en foto's voor je schoolwerk. |
+| **Google** | Google
 
 Blijf in **Digitale vaardigheden** terwijl je de drie submappen maakt. Heb je een submap geopend? Klik bovenaan op **Digitale vaardigheden** om één map terug te gaan.
 
