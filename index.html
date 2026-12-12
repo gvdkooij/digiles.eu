@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    
+<meta name="robots" content="noindex">    
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digiva Lesmateriaal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+    background: #F4F4F4;
+    color: #1f1f1f;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  button { font-family: inherit; }
+  a { text-decoration: none; }
+
+  header {
+    background: #20126E; color: #fff; padding: 16px 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2); flex-shrink: 0;
+  }
+  .header-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { font-family: 'Merriweather', Georgia, serif; font-weight: 900; font-size: 1.5rem; letter-spacing: -0.01em; }
+  .update { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10px; color: rgba(255,255,255,.4); }
+
+  main { flex: 1; overflow-y: auto; padding: 24px; }
+  .container { max-width: 1280px; margin: 0 auto; }
+
+  .nav { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; font-size: 15px; flex-wrap: wrap; }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #fff;
+    border: none; border-radius: 999px; box-shadow: 0 1px 3px rgba(0,0,0,.1);
+    color: #20126E; font-weight: 700; cursor: pointer;
+  }
+  .back:hover { background: #f9f9f9; }
+  .crumb { color: #888; }
+  .crumb-current { color: #20126E; font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-lessons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+  .tile, .card {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 20px; border-radius: 20px; color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    border: none; text-align: left;
+  }
+  .tile { min-height: 212px; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+  .tile:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,0,0,.18); }
+  .card { min-height: 268px; }
+  .card-lesson { min-height: 220px; }
+
+  .icon-box {
+    width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,.2);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  .icon-box img { width: 26px; height: 26px; filter: brightness(0) invert(1); }
+
+  .tile h2, .card h2 {
+    font-family: 'Merriweather', Georgia, serif; font-weight: 700; font-size: 1.15rem;
+    line-height: 1.3; margin-bottom: 14px; white-space: pre-line;
+  }
+
+  .btns { display: flex; flex-direction: column; gap: 8px; }
+  .btn {
+    display: flex; align-items: center; justify-content: space-between; background: #fff;
+    color: #20126E; font-weight: 700; font-size: 15px; padding: 11px 16px; border-radius: 10px;
+    border: none; width: 100%; cursor: pointer; text-align: left;
+  }
+  .btn:hover { background: #f5f5f8; }
+  .btn.center { justify-content: center; }
+  .btn .arrow { font-size: 18px; }
+  .btn .sym { display: inline-block; margin-right: 6px; }
+
+  .avatar {
+    position: absolute; top: 16px; right: 16px; width: 46px; height: 46px; border-radius: 50%;
+    border: 3px solid #20126E; background: linear-gradient(135deg,#ffd166,#ef476f);
+  }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; width: 100%; max-width: 520px; max-height: 80vh;
+    display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,.3);
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid #eee; }
+  .modal-head h3 { font-family: 'Merriweather', Georgia, serif; color: #20126E; font-size: 1.1rem; }
+  .modal-close { background: none; border: none; font-size: 26px; line-height: 1; color: #20126E; cursor: pointer; }
+  .modal-body { padding: 20px 22px; overflow-y: auto; white-space: pre-line; line-height: 1.55; color: #444; font-size: 15px; }
+  .modal-actions { display: flex; gap: 10px; padding: 0 22px 22px; }
+  .modal-actions .btn { color: #fff; background: #20126E; justify-content: center; }
+  .modal-actions .btn.orange { background: #f97316; }
+  .muted { color: #999; font-style: italic; }
+  .notice { padding: 40px; text-align: center; color: #666; line-height: 1.6; }
+
+  .footer-link { background: none; border: none; color: #20126E; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px; }
+  .beleid { line-height: 1.6; color: #444; font-size: 14px; }
+  .beleid h4 { font-family: 'Merriweather', Georgia, serif; color: #20126E; font-size: 1rem; margin: 14px 0 6px; }
+  .beleid p { margin-bottom: 10px; }
+  .beleid a { color: #20126E; }
+  .modal.wide { max-width: 680px; }
+  .modal.wide .modal-body { white-space: normal; }
+  footer a { color: #20126E; }
+  footer { flex-shrink: 0; background: #fff; border-top: 1px solid #e5e5e5; text-align: center; padding: 10px; font-size: 12px; color: #666; }
+
+  @media (max-width: 1100px) { .grid-lessons { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-cards, .grid-lessons { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .grid, .grid-cards, .grid-lessons { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.2rem; }
+    .update { display: none; }
+  }
+
+  .card-lesson h2 { overflow-wrap: anywhere; }
+  .card-lesson p { margin: 0.6rem 0 1rem; }
+  .card-lesson a:focus-visible, .tile:focus-visible, .back:focus-visible {
+    outline: 3px solid #20126e;
+    outline-offset: 4px;
+  }
+  .nav a { display: inline-flex; }
+  #status { margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<header><div class="header-inner"><h1>Digiva Lesmateriaal</h1></div></header>
+<main>
+  <div class="container">
+    <nav class="nav" id="nav" aria-label="Lesmenu"></nav>
+    <p id="status" role="status">Lessen laden…</p>
+    <div id="view"></div>
+  </div>
+</main>
+<footer><div>Lesoverzicht gebaseerd op <a href="https://digiles.nu/lessen/">Digiles</a> en het aangeleverde lesmenu.</div></footer>
+<script>
+const PALETTE = {
+  // Bovenste rij uit menu.txt
+  geel:            ['#FFCE3C', '#F3A51C'],
+  rood:            ['#E73E29', '#F87959'],
+  oranje:          ['#EE7110', '#FFAB43'],
+  groen:           ['#3F9F4A', '#257A43'],
+  petrol:          ['#27938E', '#166B76'],
+  blauw:           ['#1E84D0', '#345BC1'],
+  paars:           ['#9A61C7', '#7242AD'],
+  magenta:         ['#CC53B4', '#A53891'],
+
+  // Onderste rij uit menu.txt
+  grijs:           ['#B0B7BA', '#8795A3'],
+  'licht koraalroze': ['#FFBCB2', '#F58E9A'],
+  lichtoranje:     ['#FFBF84', '#F49758'],
+  lichtgroen:      ['#8ED290', '#59B681'],
+  lichtturquoise:  ['#7AD1CD', '#40AAA9'],
+  lichtblauw:      ['#86C8F7', '#5C9BEB'],
+  lila:            ['#D4AFF6', '#AF82E0'],
+  lichtroze:       ['#F7AAE7', '#E17AC8'],
+
+  // Namen die al in gebruik zijn
+  roze:            ['#F58AC0', '#E0245E'],
+  mint:            ['#16D18B', '#0A8462'],
+  donkerblauw:     ['#1565C8', '#8D82E0']
+};
+
+const map = new URL('lessen/', location.href);
+const status = document.querySelector('#status');
+const nav = document.querySelector('#nav');
+const view = document.querySelector('#view');
+const velden = new Set([
+  'module', 'cursus', 'volgorde', 'kleur', 'icoon', 'afbeelding', 'alt', 'omschrijving', 'link'
+]);
+const mapnaam = /^[\p{L}\p{N}][\p{L}\p{N}_. -]*$/u;
+const bestandsnaam = /^[\p{L}\p{N}][\p{L}\p{N}_. -]*\.md$/u;
+const sorteerder = new Intl.Collator('nl', { numeric: true });
+const categorieen = new Map();
+
+function leesKop(tekst) {
+  const regels = tekst.replace(/^\uFEFF/, '').trimStart().split(/\r?\n/);
+  const titel = regels.shift()?.match(/^#\s+(.+)$/)?.[1]?.trim();
+  if (!titel) throw new Error('Titel ontbreekt');
+  const kop = { titel };
+  for (const regel of regels) {
+    if (!regel.trim()) continue;
+    const veld = regel.match(/^([a-z]+):\s*(.*)$/i);
+    if (!veld || !velden.has(veld[1].toLowerCase())) break;
+    kop[veld[1].toLowerCase()] = veld[2].trim();
+  }
+  return kop;
+}
+
+function sorteer(a, b) {
+  const volgorde = item => item.volgorde && Number.isFinite(Number(item.volgorde))
+    ? Number(item.volgorde) : Number.MAX_SAFE_INTEGER;
+  return volgorde(a) - volgorde(b) || sorteerder.compare(a.titel, b.titel);
+}
+
+function route(categorie, subcategorie) {
+  const zoek = new URLSearchParams();
+  if (categorie) zoek.set('categorie', categorie);
+  if (subcategorie) zoek.set('subcategorie', subcategorie);
+  return 'index.html' + (zoek.size ? '#' + zoek : '');
+}
+
+function maak(tag, klasse, tekst) {
+  const node = document.createElement(tag);
+  if (klasse) node.className = klasse;
+  if (tekst) node.textContent = tekst;
+  return node;
+}
+
+function kaart(item, href, groepKaart, startscherm) {
+  const link = maak('a', startscherm ? 'tile' : 'card card-lesson');
+  link.href = href;
+  const kleuren = item.kleur?.split(',').map(kleur => kleur.trim());
+  const paar = kleuren?.length === 2 && kleuren.every(kleur => /^#[0-9a-f]{6}$/i.test(kleur))
+    ? kleuren : Object.hasOwn(PALETTE, item.kleur?.toLowerCase())
+      ? PALETTE[item.kleur.toLowerCase()] : PALETTE.blauw;
+  link.style.background = 'linear-gradient(135deg, ' + paar.join(', ') + ')';
+  const tekst = maak('div');
+  if (/^[a-z0-9-]+$/.test(item.icoon || '')) {
+    const vak = maak('div', 'icon-box');
+    const icoon = maak('img');
+    icoon.alt = '';
+    icoon.src = 'https://unpkg.com/lucide-static@latest/icons/' + item.icoon + '.svg';
+    icoon.addEventListener('error', () => vak.remove(), { once: true });
+    vak.append(icoon);
+    tekst.append(vak);
+  }
+  tekst.append(maak('h2', '', item.titel));
+  if (item.omschrijving) tekst.append(maak('p', '', item.omschrijving));
+  link.append(tekst, maak('span', 'btn', groepKaart ? 'Bekijk lessen →' : 'Open les →'));
+  return link;
+}
+
+function lesLink(les) {
+  try {
+    const adres = new URL(les.link);
+    if (['https:', 'http:'].includes(adres.protocol)) return adres.href;
+  } catch { /* Een les zonder externe link opent in de lesviewer. */ }
+  return 'lesontwerp.html?' + new URLSearchParams({ les: les.naam });
+}
+
+function toonMenu() {
+  const keuze = new URLSearchParams(location.hash.slice(1));
+  const categorie = categorieen.get(keuze.get('categorie'));
+  const sub = categorie?.subgroepen.get(keuze.get('subcategorie'));
+  nav.replaceChildren();
+  if (categorie) {
+    const terug = maak('a', 'back', sub ? '← ' + categorie.titel : '← Alle categorieën');
+    terug.href = route(sub ? categorie.naam : '');
+    nav.append(terug, maak('span', 'crumb-current', sub?.titel || categorie.titel));
+  }
+
+  const groep = sub || categorie;
+  const raster = maak('div', groep ? 'grid-cards' : 'grid');
+  const groepen = groep ? groep.subgroepen : categorieen;
+  for (const item of [...groepen.values()].sort(sorteer)) {
+    raster.append(kaart(item,
+      categorie ? route(categorie.naam, item.naam) : route(item.naam), true, !groep));
+  }
+  for (const les of groep?.lessen || []) {
+    raster.append(kaart({ ...les, kleur: les.kleur || groep.kleur, icoon: les.icoon || groep.icoon }, lesLink(les), false, false));
+  }
+  view.replaceChildren(raster);
+  document.querySelector('main').scrollTop = 0;
+}
+
+async function leesMap(url) {
+  const antwoord = await fetch(url, { cache: 'no-cache' });
+  if (!antwoord.ok) throw new Error(url.pathname + ' geeft HTTP ' + antwoord.status + '.');
+  const html = new DOMParser().parseFromString(await antwoord.text(), 'text/html');
+  const entries = new Map();
+  for (const link of html.querySelectorAll('a[href]')) {
+    try {
+      const adres = new URL(link.getAttribute('href'), url);
+      if (adres.origin !== url.origin || !adres.pathname.startsWith(url.pathname)) continue;
+      const isMap = adres.pathname.endsWith('/');
+      const naam = decodeURIComponent(adres.pathname.slice(url.pathname.length).replace(/\/$/, ''));
+      if ((isMap ? mapnaam : bestandsnaam).test(naam)) {
+        entries.set(naam, { naam, url: new URL(encodeURIComponent(naam) + (isMap ? '/' : ''), url), isMap });
+      }
+    } catch { /* Sla ongeldige bestandslinks over. */ }
+  }
+  if (!entries.size && !/^(?:index of|directory listing for)\s/i.test(html.title.trim())) {
+    throw new Error('Geen maplijst voor ' + url.pathname + '.');
+  }
+  return entries;
+}
+
+async function leesGegevens(url) {
+  const antwoord = await fetch(url, { cache: 'no-cache' });
+  if (!antwoord.ok) throw new Error(url.pathname + ' geeft HTTP ' + antwoord.status + '.');
+  return leesKop(await antwoord.text());
+}
+
+async function leesGroep(entry, ouderpad = []) {
+  let gegevens = { titel: entry.naam };
+  try {
+    gegevens = await leesGegevens(new URL('map.md', entry.url));
+  } catch {
+    // De mapnaam blijft bruikbaar als map.md ontbreekt of niet leesbaar is.
+  }
+  return { ...gegevens, naam: entry.naam, url: entry.url,
+    pad: [...ouderpad, entry.naam], subgroepen: new Map(), lessen: [] };
+}
+
+function laadGroep(groep) {
+  groep.laden ??= vulGroep(groep).catch(fout => {
+    delete groep.laden;
+    throw fout;
+  });
+  return groep.laden;
+}
+
+async function vulGroep(groep) {
+  const entries = [...(await leesMap(groep.url)).values()];
+  const kinderen = entries.filter(item => item.naam !== 'map.md' && (!item.isMap || groep.pad.length === 1));
+  const waarschuwingen = [];
+  for (let begin = 0; begin < kinderen.length; begin += 12) {
+    await Promise.all(kinderen.slice(begin, begin + 12).map(async item => {
+      try {
+        if (item.isMap) groep.subgroepen.set(item.naam, await leesGroep(item, groep.pad));
+        else groep.lessen.push({ ...await leesGegevens(item.url), naam: [...groep.pad, item.naam.slice(0, -3)].join('/') });
+      } catch (fout) {
+        waarschuwingen.push(fout.message);
+      }
+    }));
+  }
+  groep.lessen.sort(sorteer);
+  groep.waarschuwing = waarschuwingen[0] || '';
+}
+
+let navigatie = 0;
+
+async function openMenu() {
+  const huidig = ++navigatie;
+  const keuze = new URLSearchParams(location.hash.slice(1));
+  const categorie = categorieen.get(keuze.get('categorie'));
+  let melding = categorieen.size ? '' : 'Er staan nog geen categoriemappen in lessen/.';
+  if (!categorie) {
+    toonMenu();
+  } else {
+    status.textContent = 'Lessen laden…';
+    status.hidden = false;
+    try {
+      await laadGroep(categorie);
+      if (huidig !== navigatie) return;
+      const sub = categorie.subgroepen.get(keuze.get('subcategorie'));
+      if (sub) await laadGroep(sub);
+      melding = (sub || categorie).waarschuwing;
+      if (huidig === navigatie) toonMenu();
+    } catch (fout) {
+      melding = fout.message;
+      if (huidig === navigatie) toonMenu();
+    }
+  }
+  if (huidig !== navigatie) return;
+  status.textContent = melding;
+  status.hidden = !melding;
+}
+
+async function laadMenu() {
+  if (location.protocol === 'file:') throw new Error('Open het lesoverzicht via een webserver.');
+  const entries = [...(await leesMap(map)).values()].filter(entry => entry.isMap);
+  const groepen = await Promise.all(entries.map(entry => leesGroep(entry)));
+  for (const groep of groepen) categorieen.set(groep.naam, groep);
+  window.addEventListener('hashchange', openMenu);
+  await openMenu();
+}
+
+laadMenu().catch(fout => {
+  status.textContent = fout.message + ' Controleer of lessen/ naast deze pagina staat.';
+});
+
+</script>
+</body>
+</html>

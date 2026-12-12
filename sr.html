@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Rush</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e1c;--panel:#171d30;--line:#353e58;--text:#f6f7ff;--muted:#c0c9df;--lime:#d8ff75;--blue:#77c7ff;--red:#ffa0aa;--purple:#d5a5ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:500 1rem system-ui,sans-serif}
+main{width:min(1120px,100% - 32px);margin:24px auto}
+header, .bar,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,6vw,4.6rem);font-weight:950;letter-spacing:-.07em;line-height:1}
+h1 span{color:var(--lime)}
+h2{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.15}
+p{line-height:1.45}
+button,input{font:inherit}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;background:var(--lime);color:#172007}
+button.secondary{color:var(--text);background:var(--panel);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}
+#progress{width:100%;height:8px;accent-color:var(--lime);display:block;margin:10px 0 14px}
+.legend{justify-content:flex-start;font-size:.95rem;margin-bottom:12px}
+.key{border-radius:8px;padding:5px 9px;color:#0b0e1c;font-weight:850}
+.left{--signal:var(--blue)}.right{--signal:var(--red)}.double{--signal:var(--purple)}
+.key,.target{background:var(--signal)}
+#field{position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--line);border-radius:18px;height:clamp(360px,61vh,650px);user-select:none;background:radial-gradient(ellipse at 50% 95%,#40345b,transparent 65%),#12182c}
+#field::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#ffffff13 1px,transparent 1px),linear-gradient(#ffffff13 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(transparent,#000)}
+#field::after{content:'';position:absolute;inset:auto 0 0;height:21%;pointer-events:none;z-index:-1;background:repeating-linear-gradient(90deg,#101428 0 34px,#1c233b 34px 63px,#12172a 63px 98px);clip-path:polygon(0 41%,8% 41%,8% 20%,19% 20%,19% 55%,27% 55%,27% 9%,37% 9%,37% 45%,50% 45%,50% 30%,61% 30%,61% 52%,65% 52%,65% 0,74% 0,74% 34%,86% 34%,86% 18%,92% 18%,92% 50%,100% 50%,100% 100%,0 100%)}
+#field.setup{display:grid;place-items:center;min-height:420px;height:auto;padding:20px}
+.card{z-index:2;width:min(100%,490px);background:#151a2cf5;border:1px solid #444d69;border-radius:16px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 45px #090b18aa}
+.card>*+*{margin-top:14px}
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-weight:700}
+input{width:100%;min-width:0;background:#0d1222;color:var(--text);padding:10px;border:1px solid #6c7693;border-radius:8px}
+#hint{min-height:2em;margin-top:12px;font-weight:750}
+.muted{color:var(--muted)}
+.target{position:absolute;top:0;left:0;display:grid;place-content:center;padding:0;color:#101428;border:3px solid #fff9;border-radius:26%;box-shadow:0 0 21px color-mix(in srgb,var(--signal),transparent 40%),0 4px 0 #0008;will-change:transform;line-height:1}
+.target.double{border-radius:50%}
+.target.right{border-radius:16%}
+.target.armed{outline:3px solid white;outline-offset:3px}
+.target.miss{box-shadow:0 0 0 4px #ff607b}
+.spark{position:absolute;pointer-events:none;color:var(--lime);font-weight:900;font-size:1.4rem;z-index:2;animation:rise .52s both}
+@keyframes rise{to{transform:translateY(-28px);opacity:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Signal <span>Rush</span></h1><button id="restart" class="secondary" type="button" hidden>Opnieuw beginnen</button></header>
+<div id="hud" hidden>
+  <div class="bar"><h2 id="stage"></h2><strong id="points"></strong></div>
+  <progress id="progress" aria-label="Voortgang van de ronde"></progress>
+</div>
+<div class="legend">
+  <span class="key left">L · Klik links</span>
+  <span class="key right">R · Klik rechts</span>
+  <span class="key double">2× · Dubbelklik links</span>
+</div>
+<div id="field" class="setup" aria-label="Speelveld">
+  <div class="card">
+    <h2>Vang de signalen</h2>
+    <p>Er vliegen signalen door de stad. Volg ze met je muis en klik op de juiste manier.</p>
+    <form id="start">
+      <label>Voornaam<input name="firstName" autocomplete="given-name" maxlength="60" required></label>
+      <label>Klas<input name="className" maxlength="40" required></label>
+      <button>Start het spel</button>
+    </form>
+  </div>
+</div>
+<p id="hint" role="status"></p>
+</main>
+<script>
+'use strict';
+const actions = {
+  L: { style: 'left', mark: 'L', title: 'Linksklik', hint: 'Klik één keer links.' },
+  R: { style: 'right', mark: 'R', title: 'Rechtsklik', hint: 'Klik één keer rechts.' },
+  D: { style: 'double', mark: '2×', title: 'Dubbelklik', hint: 'Klik twee keer snel links op hetzelfde doel.' }
+};
+const blocks = [
+  { title: 'Grote doelen', size: 132, speed: 48 },
+  { title: 'Kleinere doelen', size: 88, speed: 48 },
+  { title: 'Snellere doelen', size: 88, speed: 155 }
+];
+const rounds = blocks.flatMap(block =>
+  Object.keys(actions).map(type => ({ ...block, type }))
+);
+const goalsPerRound = 4;
+const total = rounds.length * goalsPerRound;
+const field = document.querySelector('#field');
+const hud = document.querySelector('#hud');
+const stage = document.querySelector('#stage');
+const points = document.querySelector('#points');
+const progress = document.querySelector('#progress');
+const hint = document.querySelector('#hint');
+const restart = document.querySelector('#restart');
+const startCard = field.firstElementChild;
+const form = document.querySelector('#start');
+let activeTarget = null;
+let name, group, completedDate;
+let roundIndex = 0, score = 0, caught = 0;
+let width = 0, height = 0, frame = 0, previousTime = 0;
+let previousZone = -1;
+const doubleDelay = 480;
+
+new ResizeObserver(() => {
+  width = field.clientWidth;
+  height = field.clientHeight;
+}).observe(field);
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  name = form.elements.firstName.value.trim();
+  group = form.elements.className.value.trim();
+  for (const input of form.querySelectorAll('input')) {
+    if (!input.value.trim()) {
+      input.value = '';
+      input.reportValidity();
+      return;
+    }
+  }
+  score = 0;
+  roundIndex = 0;
+  restart.hidden = false;
+  showRound();
+});
+
+restart.addEventListener('click', () => {
+  stopTargets();
+  field.classList.add('setup');
+  field.replaceChildren(startCard);
+  hud.hidden = true;
+  restart.hidden = true;
+  hint.textContent = '';
+  form.elements.firstName.focus();
+});
+
+function stopTargets() {
+  cancelAnimationFrame(frame);
+  activeTarget = null;
+}
+
+function showRound() {
+  const round = rounds[roundIndex];
+  hud.hidden = false;
+  caught = 0;
+  stage.textContent = 'Ronde ' + (roundIndex + 1) + ' van ' + rounds.length;
+  progress.max = goalsPerRound;
+  updateScore();
+  hint.textContent = '';
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = '<h2></h2><p></p><button>Start ronde</button>';
+  const action = actions[round.type];
+  card.querySelector('h2').textContent = round.title + ' · ' + action.title;
+  card.querySelector('p').textContent = 'Vang vier signalen. ' + action.hint;
+  const button = card.querySelector('button');
+  button.addEventListener('click', startRound);
+  field.classList.add('setup');
+  field.replaceChildren(card);
+  button.focus();
+}
+
+function updateScore() {
+  points.textContent = score + ' / ' + total + ' punten';
+  progress.value = caught;
+}
+
+function startRound() {
+  field.classList.remove('setup');
+  field.replaceChildren();
+  width = field.clientWidth;
+  height = field.clientHeight;
+  previousTime = performance.now();
+  const round = rounds[roundIndex];
+  hint.textContent = actions[round.type].hint;
+  addTarget(round);
+  frame = requestAnimationFrame(move);
+}
+
+function addTarget(round) {
+  const { type } = round;
+  const action = actions[type];
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'target ' + action.style;
+  button.textContent = action.mark;
+  button.setAttribute('aria-label', action.hint);
+  const size = Math.min(round.size, Math.floor(width / 3.2));
+  button.style.width = button.style.height = size + 'px';
+  button.style.fontSize = Math.round(size * .33) + 'px';
+
+  // Laat het volgende doel in een ander deel van het speelveld opduiken.
+  const positions = Array.from({length: 9}, (_, zone) => ({
+    zone,
+    x: (width - size) * (.08 + zone % 3 * .42),
+    y: (height - size) * (.08 + Math.floor(zone / 3) * .42)
+  })).filter(position => position.zone !== previousZone);
+  const position = positions[Math.floor(Math.random() * positions.length)];
+  previousZone = position.zone;
+  const angle = Math.PI / 6 + Math.random() * Math.PI / 6;
+  const target = {
+    button, type, size, x: position.x, y: position.y,
+    vx: Math.cos(angle) * round.speed * (Math.random() < .5 ? -1 : 1),
+    vy: Math.sin(angle) * round.speed * (Math.random() < .5 ? -1 : 1),
+    firstClick: null, clean: true, missUntil: 0
+  };
+
+  activeTarget = target;
+  field.append(button);
+  place(target);
+}
+
+function place(target) {
+  target.button.style.transform = 'translate(' + target.x + 'px,' + target.y + 'px)';
+}
+
+function move(now) {
+  const elapsed = Math.min((now - previousTime) / 1000, .04);
+  previousTime = now;
+  const target = activeTarget;
+  if (!target) return;
+  if (target.firstClick !== null && now - target.firstClick > doubleDelay) {
+    mistake(target, 'Dubbelklik sneller op hetzelfde doel.');
+  }
+  if (target.missUntil && now >= target.missUntil) {
+    target.missUntil = 0;
+    target.button.classList.remove('miss');
+  }
+  target.x += target.vx * elapsed;
+  target.y += target.vy * elapsed;
+  keepInside(target);
+  place(target);
+  frame = requestAnimationFrame(move);
+}
+
+function keepInside(target) {
+  const maxX = Math.max(0, width - target.size);
+  const maxY = Math.max(0, height - target.size);
+  if (target.x < 0 || target.x > maxX) {
+    target.vx = target.x < 0 ? Math.abs(target.vx) : -Math.abs(target.vx);
+    target.x = Math.min(maxX, Math.max(0, target.x));
+  }
+  if (target.y < 0 || target.y > maxY) {
+    target.vy = target.y < 0 ? Math.abs(target.vy) : -Math.abs(target.vy);
+    target.y = Math.min(maxY, Math.max(0, target.y));
+  }
+}
+
+field.addEventListener('contextmenu', event => {
+  if (activeTarget) event.preventDefault();
+});
+
+field.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'mouse' || (event.button !== 0 && event.button !== 2)) return;
+  const target = activeTarget;
+  if (!target || target.button !== event.target) return;
+  event.preventDefault();
+
+  // Een dubbelklik telt op hetzelfde doel, ook als je muis met het doel meebeweegt.
+  const input = event.button === 0 ? 'L' : 'R';
+  if (target.type === 'D' && input === 'L') {
+    const now = performance.now();
+    if (target.firstClick !== null && now - target.firstClick <= doubleDelay) {
+      collect(target);
+    } else {
+      if (target.firstClick !== null) mistake(target, 'Dubbelklik sneller op hetzelfde doel.');
+      target.firstClick = now;
+      target.button.classList.add('armed');
+    }
+  } else if (target.type === input) {
+    collect(target);
+  } else {
+    mistake(target, actions[target.type].hint);
+  }
+});
+
+function mistake(target, message) {
+  target.clean = false;
+  target.firstClick = null;
+  target.button.classList.remove('armed');
+  target.button.classList.add('miss');
+  target.missUntil = performance.now() + 450;
+  hint.textContent = message;
+}
+
+function collect(target) {
+  activeTarget = null;
+  target.button.remove();
+  if (target.clean) score++;
+  caught++;
+  updateScore();
+  hint.textContent = target.clean ? 'Gevangen! +1 punt' : 'Gevangen!';
+  const spark = document.createElement('span');
+  spark.className = 'spark';
+  spark.textContent = target.clean ? '+1' : '✓';
+  spark.style.left = target.x + target.size / 3 + 'px';
+  spark.style.top = target.y + 'px';
+  spark.setAttribute('aria-hidden', 'true');
+  field.append(spark);
+  setTimeout(() => spark.remove(), 550);
+
+  if (caught < goalsPerRound) {
+    addTarget(rounds[roundIndex]);
+    return;
+  }
+
+  stopTargets();
+  roundIndex++;
+  if (roundIndex === rounds.length) showResult();
+  else showRound();
+}
+
+function showResult() {
+  completedDate = new Intl.DateTimeFormat('nl-NL', {dateStyle:'long', timeZone:'Europe/Amsterdam'}).format(new Date());
+  stage.textContent = 'Alle rondes klaar';
+  hint.textContent = '';
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = '<h2>Alle signalen gevangen!</h2><p></p><button>Download certificaat (PDF)</button>';
+  card.querySelector('p').textContent = name + ', je score is ' + score + ' van ' + total + ' punten.';
+  const button = card.querySelector('button');
+  button.addEventListener('click', downloadCertificate);
+  field.classList.add('setup');
+  field.replaceChildren(card);
+  button.focus();
+}
+function downloadCertificate() {
+  // A canvas keeps names in different scripts intact in the offline PDF.
+  const page = document.createElement('canvas');
+  page.width = 1684;
+  page.height = 1190;
+  const paper = page.getContext('2d');
+  paper.fillStyle = '#fff';
+  paper.fillRect(0, 0, page.width, page.height);
+  paper.strokeStyle = '#253757';
+  paper.lineWidth = 8;
+  paper.strokeRect(45, 45, 1594, 1100);
+  paper.fillStyle = '#253757';
+  paper.fillRect(49, 49, 1586, 320);
+  paper.textAlign = 'center';
+  paper.fillStyle = '#ffdf72';
+  paper.font = 'bold 44px system-ui';
+  paper.fillText('SIGNAL RUSH', 842, 141);
+  paper.fillStyle = '#fff';
+  paper.font = 'bold 59px system-ui';
+  paper.fillText('Certificaat klikken en dubbelklikken', 842, 234);
+  paper.fillText('met de muis', 842, 307);
+  paper.fillStyle = '#142036';
+  paper.font = 'bold 78px system-ui';
+  paper.fillText(name, 842, 535, 1450);
+  paper.font = '42px system-ui';
+  paper.fillText('Klas: ' + group, 842, 635, 1450);
+  paper.fillText('Datum: ' + completedDate, 842, 714);
+  paper.font = 'bold 62px system-ui';
+  paper.fillText('Score: ' + score + ' / ' + total, 842, 918);
+
+  const image = Uint8Array.from(atob(page.toDataURL('image/jpeg', 0.94).split(',')[1]), char => char.charCodeAt(0));
+  const parts = ['%PDF-1.4\n'];
+  const offsets = [0];
+  let length = parts[0].length;
+  function append(part) {
+    parts.push(part);
+    length += part.length;
+  }
+  function object(...body) {
+    offsets.push(length);
+    append((offsets.length - 1) + ' 0 obj\n');
+    body.forEach(append);
+    append('\nendobj\n');
+  }
+  object('<< /Type /Catalog /Pages 2 0 R >>');
+  object('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  object('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Cert 4 0 R >> >> /Contents 5 0 R >>');
+  object('<< /Type /XObject /Subtype /Image /Width 1684 /Height 1190 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + image.length + ' >>\nstream\n', image, '\nendstream');
+  const stream = 'q\n842 0 0 595 0 0 cm\n/Cert Do\nQ\n';
+  object('<< /Length ' + stream.length + ' >>\nstream\n' + stream + 'endstream');
+  const xref = length;
+  append('xref\n0 ' + offsets.length + '\n0000000000 65535 f \n');
+  offsets.slice(1).forEach(offset => append(String(offset).padStart(10, '0') + ' 00000 n \n'));
+  append('trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+
+  const url = URL.createObjectURL(new Blob(parts, {type:'application/pdf'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'certificaat-signal-rush.pdf';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+</script>
+</body>
+</html>
