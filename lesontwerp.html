@@ -45,9 +45,12 @@
     article table { border-collapse: collapse; }
     article th, article td { border: 1px solid #aaa; padding: .4rem .65rem; text-align: left; }
     iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-    .layout > article:has(iframe) { padding: clamp(.75rem, 1.4vw, 1.5rem);
+    .layout > article:has(iframe, video) { padding: clamp(.75rem, 1.4vw, 1.5rem);
       border: 1px solid #d6deed; border-radius: 1rem; align-self: start; }
-    #inhoud iframe { border-radius: .8rem; background: #101837; }
+    #inhoud video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+    #inhoud a[download] { display: inline-block; padding: .7rem 1rem; color: white; background: #244cd5; border-radius: .6rem; font-weight: bold; }
+    #inhoud a[download]:hover { background: var(--paars); }
+    #inhoud iframe, #inhoud video { border-radius: .8rem; background: #101837; }
     .video-op-telefoon { margin: 0; padding: 1rem; background: #f0edff; color: #111939;
       border: 1px solid #dbd5fa; border-radius: 1rem; text-align: center;
       display: grid; justify-items: center; gap: .5rem; align-self: start;
@@ -57,7 +60,7 @@
     .video-op-telefoon a { color: var(--paars); font-weight: bold; text-underline-offset: .2em; }
     @media (width > 48rem) {
       .layout:has(> .video-op-telefoon) { grid-template-rows: auto 1fr; }
-      .layout > article:has(iframe) { grid-area: 1 / 2 / 3 / 3; }
+      .layout > article:has(iframe, video) { grid-area: 1 / 2 / 3 / 3; }
       .video-op-telefoon { grid-area: 2 / 1; }
     }
     footer { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem;
@@ -2552,7 +2555,7 @@ var qrcode = function() {
       }
       const onderdelen = blokken.map((blok, index) => ({
         titel: blok.titel,
-        ...leesBlok(blok.regels, index ? ['icoon', 'youtube', 'link', 'afbeelding', 'alt', 'nieuwtabblad'] : ['link', 'cursus', 'module', 'categorie', 'subcategorie', 'volgorde', 'kleur', 'icoon', 'afbeelding', 'alt', 'omschrijving', 'categoriekleur', 'categorieicoon', 'subcategoriekleur', 'subcategorieicoon'])
+        ...leesBlok(blok.regels, index ? ['icoon', 'video', 'youtube', 'link', 'afbeelding', 'alt', 'nieuwtabblad'] : ['link', 'cursus', 'module', 'categorie', 'subcategorie', 'volgorde', 'kleur', 'icoon', 'afbeelding', 'alt', 'omschrijving', 'categoriekleur', 'categorieicoon', 'subcategoriekleur', 'subcategorieicoon'])
       }));
       return { titel, onderdelen };
     }
@@ -2579,8 +2582,7 @@ var qrcode = function() {
       return /^[\w-]{11}$/.test(id ?? '') ? id : null;
     }
 
-    function videoOpTelefoon(id) {
-      const url = 'https://www.youtube.com/watch?v=' + id;
+    function videoOpTelefoon(url, label) {
       const blok = document.createElement('figure');
       blok.className = 'video-op-telefoon';
 
@@ -2591,13 +2593,13 @@ var qrcode = function() {
       code.make();
       const afbeelding = document.createElement('img');
       afbeelding.src = code.createDataURL(6, 24);
-      afbeelding.alt = 'QR-code naar deze YouTube-video';
+      afbeelding.alt = 'QR-code naar deze video';
 
       const link = document.createElement('a');
       link.href = url;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.textContent = 'Open op YouTube';
+      link.textContent = label;
       const scan = document.createElement('span');
       scan.textContent = 'Scan met je camera.';
       blok.append(uitleg, afbeelding, scan, link);
@@ -2700,14 +2702,24 @@ var qrcode = function() {
       if (onderdeel.tekst) inhoud.append(maakMarkdown(onderdeel.tekst));
 
       const video = youtubeId(onderdeel.velden.youtube);
-      if (video) {
+      const lokaal = lesMedia(onderdeel.velden.video);
+      if (lokaal?.origin === location.origin && lokaal.pathname.endsWith('.mp4')) {
+        const speler = document.createElement('video');
+        speler.src = lokaal.href;
+        speler.controls = true;
+        speler.playsInline = true;
+        speler.preload = 'metadata';
+        speler.setAttribute('aria-label', onderdeel.titel);
+        inhoud.append(speler);
+        inhoud.after(videoOpTelefoon(lokaal.href, 'Open de video ↗'));
+      } else if (video) {
         const speler = document.createElement('iframe');
         speler.src = 'https://www.youtube-nocookie.com/embed/' + video;
         speler.title = onderdeel.titel;
         speler.allowFullscreen = true;
         speler.referrerPolicy = 'strict-origin-when-cross-origin';
         inhoud.append(speler);
-        inhoud.after(videoOpTelefoon(video));
+        inhoud.after(videoOpTelefoon("https://www.youtube.com/watch?v=" + video, "Open op YouTube"));
       } else if (onderdeel.velden.youtube) {
         const fout = document.createElement('p');
         fout.textContent = 'Controleer de YouTube-link bij dit onderdeel.';
