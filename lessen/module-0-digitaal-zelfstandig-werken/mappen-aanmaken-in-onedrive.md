@@ -39,8 +39,8 @@ Kies één route. In elke route maak je dezelfde vier mappen.
 
 #### 1. Open OneDrive
 
-1. Open [Microsoft 365](https://www.microsoft365.com/) in je browser.
-2. Meld je aan met je **schoolaccount**.
+1. Open [mia.rocmondriaan.nl](https://mia.rocmondriaan.nl/) in je browser.
+2. Meld je eventueel aan met je **schoolaccount**.
 3. Klik linksboven op de **negen puntjes** en kies **OneDrive**. Zie je OneDrive daar niet? Kijk bij **Apps**.
 4. Klik op **Mijn bestanden**.
 
