@@ -58,9 +58,9 @@ Maak in **Digitale vaardigheden** deze vier mappen. Klik voor elke map opnieuw o
 
 | Map | Wat bewaar je daar? |
 | --- | --- |
-| **Muis gebruiken** | Bestanden waarmee je oefent. |
-| **Toetsenbord gebruiken** | Schoolopdrachten waaraan je werkt. |
-| **Internet gebruiken** | Plaatjes en foto's voor je schoolwerk. |
+| **Muis gebruiken** | Hier leer je de muis en het touchpad gebruiken. |
+| **Toetsenbord gebruiken** | Leer hier alles over het toetsenbord |
+| **Internet gebruiken** | Leer het internet gebruiken |
 | **Google** | Google
 
 Blijf in **Digitale vaardigheden** terwijl je de drie submappen maakt. Heb je een submap geopend? Klik bovenaan op **Digitale vaardigheden** om één map terug te gaan.
