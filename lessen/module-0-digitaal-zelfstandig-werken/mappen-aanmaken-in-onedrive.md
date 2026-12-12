@@ -41,7 +41,7 @@ Kies één route. In elke route maak je dezelfde vier mappen.
 
 1. Open [mia.rocmondriaan.nl](https://mia.rocmondriaan.nl/) in je browser.
 2. Meld je eventueel aan met je **schoolaccount**.
-3. Klik linksboven op de **negen puntjes** en kies **OneDrive**. Zie je OneDrive daar niet? Kijk bij **Apps**.
+3. Klik bij **Microsoft Apps** op **OneDrive**.
 4. Klik op **Mijn bestanden**.
 
 #### 2. Maak je hoofdmap
