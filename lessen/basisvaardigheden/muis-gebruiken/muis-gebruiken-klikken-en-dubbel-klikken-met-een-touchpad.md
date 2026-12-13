@@ -2,6 +2,6 @@
 
 module: Muis gebruiken
 volgorde: 30
-kleur: mint
-icoon: mouse-pointer-click
+kleur: oranje
+icoon: touchpad
 link: https://xerte.summacollege.nl/play.php?template_id=17687#page1

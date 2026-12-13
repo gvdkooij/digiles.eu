@@ -2,6 +2,6 @@
 
 module: PowerPoint
 volgorde: 380
-kleur: roze
-icoon: presentation
+kleur: paars
+icoon: wand-sparkles
 link: https://xerte.summacollege.nl/play.php?template_id=17555

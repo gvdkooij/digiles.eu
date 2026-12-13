@@ -1,4 +1,6 @@
 # Aframe
+kleur: oranje
+icoon: box
 
 module: Virtual reality
 volgorde: 980

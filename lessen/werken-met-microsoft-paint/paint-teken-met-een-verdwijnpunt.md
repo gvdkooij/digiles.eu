@@ -1,8 +1,9 @@
 # Teken met één verdwijnpunt
+kleur: lichtblauw
 
 module: Werken met Microsoft Paint
 volgorde: 820
-icoon: palette
+icoon: focus
 
 Open Microsoft Paint en maak de opdracht.
 

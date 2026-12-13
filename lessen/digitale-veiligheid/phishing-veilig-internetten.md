@@ -2,6 +2,6 @@
 
 module: Digitale Veiligheid
 volgorde: 580
-kleur: geel
+kleur: oranje
 icoon: mail-warning
 link: https://xerte.summacollege.nl/play.php?template_id=17543#page1

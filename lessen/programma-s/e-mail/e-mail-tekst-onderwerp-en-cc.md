@@ -2,6 +2,6 @@
 
 module: E-mail
 volgorde: 280
-kleur: mint
-icoon: mail
+kleur: oranje
+icoon: mail-open
 link: https://xerte.summacollege.nl/play.php?template_id=17453

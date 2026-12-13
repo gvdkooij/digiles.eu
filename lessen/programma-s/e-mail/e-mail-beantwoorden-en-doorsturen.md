@@ -2,6 +2,6 @@
 
 module: E-mail
 volgorde: 290
-kleur: donkerblauw
-icoon: mail
+kleur: lichtgroen
+icoon: reply-all
 link: https://xerte.summacollege.nl/play.php?template_id=17454

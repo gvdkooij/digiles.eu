@@ -2,6 +2,6 @@
 
 module: E-mail
 volgorde: 300
-kleur: roze
-icoon: mail
+kleur: paars
+icoon: paperclip
 link: https://xerte.summacollege.nl/play.php?template_id=17455

@@ -2,8 +2,8 @@
 
 module: Canva
 volgorde: 410
-kleur: lila
-icoon: globe
+kleur: blauw
+icoon: shuffle
 
 Kies een onderwerp voor je presentatie.
 

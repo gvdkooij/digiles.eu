@@ -2,6 +2,6 @@
 
 module: Canva
 volgorde: 420
-kleur: mint
-icoon: book-open
+kleur: oranje
+icoon: presentation
 link: https://xerte.summacollege.nl/play.php?template_id=17574#page1

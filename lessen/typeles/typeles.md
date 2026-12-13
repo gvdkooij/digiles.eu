@@ -1,4 +1,6 @@
 # Typeles
+kleur: blauw
+icoon: keyboard
 
 module: Typeles
 volgorde: 950

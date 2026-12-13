@@ -2,6 +2,6 @@
 
 module: Toetsenbord gebruiken
 volgorde: 60
-kleur: roze
+kleur: blauw
 icoon: keyboard
 link: https://xerte.summacollege.nl/play.php?template_id=17429

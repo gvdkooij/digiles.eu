@@ -1,4 +1,6 @@
 # Delightex Edu
+kleur: blauw
+icoon: blocks
 
 module: Virtual reality
 volgorde: 970

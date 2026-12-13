@@ -2,6 +2,6 @@
 
 module: Canva
 volgorde: 460
-kleur: geel
-icoon: book-open
+kleur: petrol
+icoon: image-plus
 link: https://xerte.summacollege.nl/play.php?template_id=17571#page1

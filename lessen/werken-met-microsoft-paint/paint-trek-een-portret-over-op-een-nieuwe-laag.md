@@ -1,8 +1,9 @@
 # Trek een portret over op een nieuwe laag
+kleur: rood
 
 module: Werken met Microsoft Paint
 volgorde: 810
-icoon: palette
+icoon: pen-tool
 
 Open Microsoft Paint en maak de opdracht.
 

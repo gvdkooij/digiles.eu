@@ -1,4 +1,6 @@
 # Programmeren met een micro:bit
+kleur: paars
+icoon: circuit-board
 
 module: Engeneering
 volgorde: 920

@@ -1,8 +1,9 @@
 # Eindopdracht — ontwerp voor de laser
+kleur: licht koraalroze
 
 module: Werken met Microsoft Paint
 volgorde: 880
-icoon: palette
+icoon: scan-line
 
 Open Microsoft Paint en maak de opdracht.
 

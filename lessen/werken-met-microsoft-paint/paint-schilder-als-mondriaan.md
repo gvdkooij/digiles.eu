@@ -2,8 +2,8 @@
 
 module: Werken met Microsoft Paint
 volgorde: 740
-kleur: geel
-icoon: paintbrush
+kleur: blauw
+icoon: panels-top-left
 
 Open Microsoft Paint en maak de opdracht.
 

@@ -1,4 +1,6 @@
 # Computers hacken
+kleur: blauw
+icoon: square-terminal
 
 module: Computers hacken
 volgorde: 1000

@@ -2,6 +2,6 @@
 
 module: PowerPoint
 volgorde: 360
-kleur: mint
-icoon: presentation
+kleur: oranje
+icoon: gallery-horizontal-end
 link: https://xerte.summacollege.nl/play.php?template_id=17553

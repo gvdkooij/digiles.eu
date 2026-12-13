@@ -2,6 +2,6 @@
 
 module: Toetsenbord gebruiken
 volgorde: 70
-kleur: mint
-icoon: keyboard
+kleur: oranje
+icoon: command
 link: https://xerte.summacollege.nl/play.php?template_id=17400

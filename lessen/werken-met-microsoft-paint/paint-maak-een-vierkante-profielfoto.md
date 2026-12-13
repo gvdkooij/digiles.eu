@@ -1,8 +1,9 @@
 # Maak een vierkante profielfoto
+kleur: petrol
 
 module: Werken met Microsoft Paint
 volgorde: 790
-icoon: palette
+icoon: square-user-round
 
 Open Microsoft Paint en maak de opdracht.
 

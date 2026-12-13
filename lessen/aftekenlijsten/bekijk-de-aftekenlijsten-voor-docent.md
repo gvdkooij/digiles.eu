@@ -2,6 +2,6 @@
 
 module: Aftekenlijsten
 volgorde: 730
-kleur: mint
-icoon: list-checks
+kleur: blauw
+icoon: clipboard-list
 link: https://xerte.summacollege.nl/play.php?template_id=17699

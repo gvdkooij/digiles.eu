@@ -2,6 +2,6 @@
 
 module: Canva
 volgorde: 470
-kleur: lila
-icoon: book-open
+kleur: lichtroze
+icoon: download
 link: https://xerte.summacollege.nl/play.php?template_id=17577#page1

@@ -2,6 +2,6 @@
 
 module: Word (de basis)
 volgorde: 250
-kleur: mint
-icoon: layers
+kleur: magenta
+icoon: list-ordered
 link: https://xerte.summacollege.nl/play.php?template_id=17444

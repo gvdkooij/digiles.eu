@@ -2,8 +2,8 @@
 
 module: Programma's
 volgorde: 1010
-kleur: mint
-icoon: presentation
+kleur: lila
+icoon: users
 
 Open het lesmateriaal over Teams.
 

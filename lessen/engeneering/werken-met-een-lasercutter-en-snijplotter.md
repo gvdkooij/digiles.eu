@@ -1,4 +1,6 @@
 # Werken met een lasercutter en snijplotter
+kleur: lichtgroen
+icoon: scan-line
 
 module: Engeneering
 volgorde: 910

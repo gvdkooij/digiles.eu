@@ -2,8 +2,8 @@
 
 module: Programma's
 volgorde: 1020
-kleur: mint
-icoon: presentation
+kleur: geel
+icoon: folder-search
 
 Open het lesmateriaal over Windows Verkenner.
 

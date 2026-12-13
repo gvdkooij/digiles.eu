@@ -2,6 +2,6 @@
 
 module: Internet gebruiken
 volgorde: 90
-kleur: lila
-icoon: globe
+kleur: blauw
+icoon: languages
 link: https://xerte.summacollege.nl/play.php?template_id=17396

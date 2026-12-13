@@ -2,6 +2,6 @@
 
 module: Muis gebruiken
 volgorde: 40
-kleur: donkerblauw
-icoon: mouse-pointer-click
+kleur: lichtgroen
+icoon: move
 link: https://xerte.summacollege.nl/play.php?template_id=17399

@@ -2,6 +2,6 @@
 
 module: Projecten
 volgorde: 700
-kleur: geel
-icoon: lock
+kleur: oranje
+icoon: lock-keyhole
 link: https://xerte.summacollege.nl/play.php?template_id=17637#page1

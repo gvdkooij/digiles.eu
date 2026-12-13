@@ -1,8 +1,9 @@
 # Maak een isometrische kubus
+kleur: magenta
 
 module: Werken met Microsoft Paint
 volgorde: 840
-icoon: palette
+icoon: box
 
 Open Microsoft Paint en maak de opdracht.
 

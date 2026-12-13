@@ -1,4 +1,6 @@
 # 3d ontwerpen en 3d printen
+kleur: oranje
+icoon: box
 
 module: Engeneering
 volgorde: 900

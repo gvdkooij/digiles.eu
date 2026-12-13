@@ -2,6 +2,6 @@
 
 module: E-mail
 volgorde: 320
-kleur: geel
-icoon: mail
+kleur: petrol
+icoon: trash-2
 link: https://xerte.summacollege.nl/play.php?template_id=17457

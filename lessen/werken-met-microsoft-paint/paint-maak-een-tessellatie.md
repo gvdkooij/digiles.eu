@@ -2,8 +2,8 @@
 
 module: Werken met Microsoft Paint
 volgorde: 780
-kleur: rood
-icoon: palette
+kleur: geel
+icoon: grid-3x3
 
 Open Microsoft Paint en maak de opdracht.
 

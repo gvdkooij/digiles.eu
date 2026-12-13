@@ -2,8 +2,8 @@
 
 module: Aftekenlijsten
 volgorde: 1040
-kleur: donkerblauw
-icoon: list-checks
+kleur: oranje
+icoon: clipboard-check
 
 Open de bijbehorende pagina.
 

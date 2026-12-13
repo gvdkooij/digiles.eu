@@ -2,6 +2,6 @@
 
 module: Word (de basis)
 volgorde: 210
-kleur: lila
+kleur: lichtroze
 icoon: file-down
 link: https://xerte.summacollege.nl/play.php?template_id=17441

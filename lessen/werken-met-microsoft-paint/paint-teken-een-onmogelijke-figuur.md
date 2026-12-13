@@ -1,8 +1,9 @@
 # Teken een onmogelijke figuur
+kleur: lila
 
 module: Werken met Microsoft Paint
 volgorde: 860
-icoon: palette
+icoon: triangle
 
 Open Microsoft Paint en maak de opdracht.
 

@@ -2,6 +2,6 @@
 
 module: Word (de basis)
 volgorde: 150
-kleur: lila
-icoon: book-open
+kleur: blauw
+icoon: save
 link: https://xerte.summacollege.nl/play.php?template_id=17401

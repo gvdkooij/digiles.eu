@@ -2,6 +2,6 @@
 
 module: Artificiële Intelligentie (A.I.)
 volgorde: 630
-kleur: lila
-icoon: message-circle
+kleur: blauw
+icoon: newspaper
 link: https://xerte.summacollege.nl/play.php?template_id=17476#page1

@@ -1,8 +1,9 @@
 # Mappen aanmaken in OneDrive
+kleur: geel
 
 module: Digitaal zelfstandig werken
 volgorde: 10
-icoon: folder
+icoon: folder-plus
 
 Maak mappen voor je schoolwerk. Dan weet je straks waar je je opdrachten kunt bewaren en terugvinden.
 

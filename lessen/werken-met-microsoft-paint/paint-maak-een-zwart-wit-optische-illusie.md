@@ -2,8 +2,8 @@
 
 module: Werken met Microsoft Paint
 volgorde: 750
-kleur: rood
-icoon: palette
+kleur: oranje
+icoon: eye
 
 Open Microsoft Paint en maak de opdracht.
 

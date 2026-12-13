@@ -2,8 +2,8 @@
 
 module: Werken met Microsoft Paint
 volgorde: 760
-kleur: blauw
-icoon: palette
+kleur: lichtgroen
+icoon: type
 
 Open Microsoft Paint en maak de opdracht.
 

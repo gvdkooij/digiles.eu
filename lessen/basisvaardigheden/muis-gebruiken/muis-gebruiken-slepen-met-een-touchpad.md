@@ -2,6 +2,6 @@
 
 module: Muis gebruiken
 volgorde: 50
-kleur: roze
-icoon: mouse-pointer-click
+kleur: paars
+icoon: hand
 link: https://xerte.summacollege.nl/play.php?template_id=17686#page1

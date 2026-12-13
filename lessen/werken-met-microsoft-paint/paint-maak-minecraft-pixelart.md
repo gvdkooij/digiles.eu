@@ -2,8 +2,8 @@
 
 module: Werken met Microsoft Paint
 volgorde: 770
-kleur: geel
-icoon: palette
+kleur: paars
+icoon: blocks
 
 Open Microsoft Paint en maak de opdracht.
 

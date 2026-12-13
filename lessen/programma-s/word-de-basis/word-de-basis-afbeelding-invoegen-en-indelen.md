@@ -2,6 +2,6 @@
 
 module: Word (de basis)
 volgorde: 180
-kleur: roze
-icoon: image
+kleur: paars
+icoon: image-plus
 link: https://xerte.summacollege.nl/play.php?template_id=17432

@@ -2,6 +2,6 @@
 
 module: Excel (de basis)
 volgorde: 510
-kleur: roze
-icoon: file-spreadsheet
+kleur: paars
+icoon: grid-3x3
 link: https://xerte.summacollege.nl/play.php?template_id=17537#page1

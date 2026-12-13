@@ -2,6 +2,6 @@
 
 module: E-mail
 volgorde: 330
-kleur: lila
-icoon: mail
+kleur: lichtroze
+icoon: file-pen
 link: https://xerte.summacollege.nl/play.php?template_id=17458

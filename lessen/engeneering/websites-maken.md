@@ -1,4 +1,6 @@
 # Websites maken
+kleur: petrol
+icoon: panels-top-left
 
 module: Engeneering
 volgorde: 940

@@ -1,8 +1,9 @@
 # Teken de Seed of Life
+kleur: groen
 
 module: Werken met Microsoft Paint
 volgorde: 830
-icoon: palette
+icoon: flower
 
 Open Microsoft Paint en maak de opdracht.
 

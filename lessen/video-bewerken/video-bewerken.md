@@ -1,4 +1,6 @@
 # Video bewerken
+kleur: blauw
+icoon: clapperboard
 
 module: Video bewerken
 volgorde: 960

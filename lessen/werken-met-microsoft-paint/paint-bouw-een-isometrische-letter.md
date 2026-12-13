@@ -1,8 +1,9 @@
 # Bouw een isometrische letter
+kleur: lichtoranje
 
 module: Werken met Microsoft Paint
 volgorde: 850
-icoon: palette
+icoon: drafting-compass
 
 Open Microsoft Paint en maak de opdracht.
 

@@ -1,8 +1,9 @@
 # Een screenshot maken in Windows
+kleur: groen
 
 module: Digitaal zelfstandig werken
 volgorde: 30
-icoon: folder
+icoon: scan
 
 Maak een foto van een deel van je scherm. Bewaar die foto in OneDrive.
 

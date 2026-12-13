@@ -2,6 +2,6 @@
 
 module: Google
 volgorde: 120
-kleur: mint
-icoon: notebook
+kleur: oranje
+icoon: images
 link: https://xerte.summacollege.nl/play.php?template_id=17641#page1

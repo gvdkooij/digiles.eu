@@ -1,4 +1,6 @@
 # Oefenen.nl
+kleur: blauw
+icoon: book-open-check
 
 module: Oefenen.nl
 volgorde: 990

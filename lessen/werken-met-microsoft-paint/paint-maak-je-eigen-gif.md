@@ -1,8 +1,9 @@
 # Maak je eigen GIF
+kleur: lichtturquoise
 
 module: Werken met Microsoft Paint
 volgorde: 870
-icoon: palette
+icoon: film
 
 Open Microsoft Paint en maak de opdracht.
 

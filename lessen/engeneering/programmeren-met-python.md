@@ -1,4 +1,6 @@
 # Programmeren met Python
+kleur: geel
+icoon: code-xml
 
 module: Engeneering
 volgorde: 930

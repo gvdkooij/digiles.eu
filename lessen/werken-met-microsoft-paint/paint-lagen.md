@@ -1,8 +1,9 @@
 # Werken met lagen
+kleur: lichtroze
 
 module: Werken met Microsoft Paint
 volgorde: 800
-icoon: palette
+icoon: layers
 afbeelding: paint-lagen.png
 alt: Drie tekenlagen boven elkaar, met een huis op de bovenste laag.
 

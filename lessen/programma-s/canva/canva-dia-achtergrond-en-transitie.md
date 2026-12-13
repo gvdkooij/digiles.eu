@@ -2,6 +2,6 @@
 
 module: Canva
 volgorde: 440
-kleur: roze
-icoon: book-open
+kleur: paars
+icoon: blend
 link: https://xerte.summacollege.nl/play.php?template_id=17576#page1

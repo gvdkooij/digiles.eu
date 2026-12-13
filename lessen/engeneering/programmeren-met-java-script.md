@@ -1,4 +1,6 @@
 # Programmeren met Java script
+kleur: blauw
+icoon: braces
 
 module: Engeneering
 volgorde: 890

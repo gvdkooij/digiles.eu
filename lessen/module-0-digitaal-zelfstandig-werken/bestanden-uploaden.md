@@ -1,8 +1,9 @@
 # Een bestand uploaden naar OneDrive
+kleur: blauw
 
 module: Digitaal zelfstandig werken
 volgorde: 20
-icoon: folder
+icoon: upload
 
 Je haalt een plaatje van deze website. Daarna zet je het in je eigen OneDrive.
 
