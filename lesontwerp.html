@@ -40,6 +40,12 @@
     article img { display: block; width: auto; max-width: 100%; max-height: 52vh; object-fit: contain; }
     .lesafbeelding { margin: 0 auto 1.25rem; }
     .layout.startpagina article:has(.lesafbeelding) { padding-top: clamp(1rem, 4vw, 5.25rem); }
+    .toetsen { display: inline-flex; align-items: center; gap: .28em; vertical-align: middle;
+      max-width: 100%; flex-wrap: wrap; margin-block: .16em .28em; }
+    .toetsen kbd { display: inline-grid; place-items: center; min-width: 2em; min-height: 2em;
+      padding: .18em .45em; background: #fff; color: #141c42; border: 2px solid currentColor;
+      border-radius: .36em; box-shadow: 0 .13em 0 #9daac5; font: bold .95em/1.2 Arial, sans-serif; }
+    .toetsen svg { width: 1.12em; height: 1.12em; fill: currentColor; }
     article a { color: #20126e; }
     article pre { overflow: auto; }
     article table { border-collapse: collapse; }
@@ -2610,9 +2616,36 @@ var qrcode = function() {
       return webAdres(waarde, lesAdres);
     }
 
+    function toonToetsen(tekst) {
+      // Vetgedrukte sneltoetsen en expliciete <kbd>-labels in de les.
+      const toets = /^(?:Windows(?:-toets|-logo)?|Win|Ctrl|Control|Shift|Alt(?:Gr)?|Enter|Esc(?:ape)?|Tab|Spatie(?:balk)?|Backspace|Delete|Home|End|Caps Lock|Print Screen|PrtSc|F(?:[1-9]|1[0-2])|[A-Z0-9]|[↑↓←→])$/i;
+      for (const bron of tekst.querySelectorAll('strong, kbd')) {
+        if (bron.childElementCount || bron.closest('pre, code, .toetsen')) continue;
+        const namen = bron.textContent.trim().split(/\s*\+\s*/);
+        if (!namen.every(naam => toets.test(naam))) continue;
+        // Windows kan ook de naam van het besturingssysteem zijn.
+        if (bron.matches('strong') && namen.length === 1 && /^(Windows|Win)$/i.test(namen[0])) continue;
+        const groep = document.createElement('span');
+        groep.className = 'toetsen';
+        namen.forEach((naam, i) => {
+          if (i) groep.append(' + ');
+          const knop = document.createElement('kbd');
+          if (/^win/i.test(naam)) {
+            knop.title = 'Windows-toets';
+            knop.innerHTML = '<svg viewBox="0 0 22 22" role="img" aria-label="Windows-toets"><path d="M0 0h10v10H0z M12 0h10v10H12z M0 12h10v10H0z M12 12h10v10H12z"/></svg>';
+          } else {
+            knop.textContent = naam;
+          }
+          groep.append(knop);
+        });
+        bron.replaceWith(groep);
+      }
+    }
+
     function maakMarkdown(markdown) {
       const tekst = document.createElement('div');
       tekst.innerHTML = DOMPurify.sanitize(marked.parse(markdown));
+      toonToetsen(tekst);
       for (const element of tekst.querySelectorAll('a[href], img[src]')) {
         const attribuut = element.matches('a') ? 'href' : 'src';
         const waarde = element.getAttribute(attribuut);
