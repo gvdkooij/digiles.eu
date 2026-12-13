@@ -41,7 +41,7 @@ Maak een screenshot van **alleen het schilderij**. Laat de zwarte rand staan. Zo
 ### Route 1 · Stap voor stap
 
 1. Zorg dat je het hele schilderij ziet.
-2. Houd de toets met het **Windows-logo** en **Shift** ingedrukt. Druk op **S**. Laat de toetsen los.
+2. Houd **Windows-toets** en **Shift** ingedrukt. Druk op **S**. Laat alle toetsen los.
 3. Kies bovenaan **Rechthoek** bij de knipvormen.
 4. Zet de muis net buiten de linkerbovenhoek van het schilderij. Sleep naar de rechteronderhoek. Laat los.
 5. Klik op de melding van het **Knipprogramma**. Zie je geen melding? Open **Paint** via Start en druk op **Ctrl + V**.
