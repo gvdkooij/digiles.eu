@@ -1,5 +1,5 @@
 # Toetsenbord gebruiken
 
-kleur: geel
+kleur: groen
 icoon: keyboard
 volgorde: 60

@@ -1,5 +1,5 @@
 # Virtual reality
 
-kleur: blauw
+kleur: petrol
 icoon: glasses
 volgorde: 970

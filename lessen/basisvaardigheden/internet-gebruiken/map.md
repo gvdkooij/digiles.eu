@@ -1,5 +1,5 @@
 # Internet gebruiken
 
-kleur: lila
+kleur: petrol
 icoon: globe
 volgorde: 90

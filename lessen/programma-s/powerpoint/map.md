@@ -1,5 +1,5 @@
 # PowerPoint
 
-kleur: lila
+kleur: oranje
 icoon: presentation
 volgorde: 350

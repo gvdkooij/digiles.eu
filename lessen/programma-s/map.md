@@ -1,5 +1,5 @@
 # Programma's
 
-kleur: roze
+kleur: paars
 icoon: app-window
 volgorde: 150

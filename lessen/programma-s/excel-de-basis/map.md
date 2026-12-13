@@ -1,5 +1,5 @@
 # Excel (de basis)
 
-kleur: donkerblauw
+kleur: groen
 icoon: file-spreadsheet
 volgorde: 480

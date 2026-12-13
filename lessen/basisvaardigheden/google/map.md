@@ -1,5 +1,5 @@
 # Google
 
-kleur: mint
+kleur: geel
 icoon: search
 volgorde: 110

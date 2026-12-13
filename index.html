@@ -50,7 +50,7 @@
 
   .tile, .card {
     position: relative; display: flex; flex-direction: column; justify-content: space-between;
-    padding: 20px; border-radius: 20px; color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    padding: 20px; border-radius: 20px; color: #000; box-shadow: 0 8px 20px rgba(0,0,0,.12);
     border: none; text-align: left;
   }
   .tile { min-height: 212px; cursor: pointer; transition: transform .2s, box-shadow .2s; }
@@ -62,7 +62,7 @@
     width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,.2);
     display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
   }
-  .icon-box img { width: 26px; height: 26px; filter: brightness(0) invert(1); }
+  .icon-box img { width: 26px; height: 26px; filter: brightness(0); }
 
   .tile h2, .card h2 {
     font-family: 'Merriweather', Georgia, serif; font-weight: 700; font-size: 1.15rem;
@@ -146,31 +146,24 @@
 </main>
 <footer><div>Lesoverzicht gebaseerd op <a href="https://digiles.nu/lessen/">Digiles</a> en het aangeleverde lesmenu.</div></footer>
 <script>
+// De 16 mapkleuren van OneDrive
 const PALETTE = {
-  // Bovenste rij uit menu.txt
-  geel:            ['#FFCE3C', '#F3A51C'],
-  rood:            ['#E73E29', '#F87959'],
-  oranje:          ['#EE7110', '#FFAB43'],
-  groen:           ['#3F9F4A', '#257A43'],
-  petrol:          ['#27938E', '#166B76'],
-  blauw:           ['#1E84D0', '#345BC1'],
-  paars:           ['#9A61C7', '#7242AD'],
-  magenta:         ['#CC53B4', '#A53891'],
-
-  // Onderste rij uit menu.txt
-  grijs:           ['#B0B7BA', '#8795A3'],
-  'licht koraalroze': ['#FFBCB2', '#F58E9A'],
-  lichtoranje:     ['#FFBF84', '#F49758'],
-  lichtgroen:      ['#8ED290', '#59B681'],
-  lichtturquoise:  ['#7AD1CD', '#40AAA9'],
-  lichtblauw:      ['#86C8F7', '#5C9BEB'],
-  lila:            ['#D4AFF6', '#AF82E0'],
-  lichtroze:       ['#F7AAE7', '#E17AC8'],
-
-  // Namen die al in gebruik zijn
-  roze:            ['#F58AC0', '#E0245E'],
-  mint:            ['#16D18B', '#0A8462'],
-  donkerblauw:     ['#1565C8', '#8D82E0']
+  "geel": "#FFCE3C",
+  "rood": "#E73E29",
+  "oranje": "#EE7110",
+  "groen": "#3F9F4A",
+  "petrol": "#27938E",
+  "blauw": "#1E84D0",
+  "paars": "#9A61C7",
+  "magenta": "#CC53B4",
+  "grijs": "#B0B7BA",
+  "licht koraalroze": "#FFBCB2",
+  "lichtoranje": "#FFBF84",
+  "lichtgroen": "#8ED290",
+  "lichtturquoise": "#7AD1CD",
+  "lichtblauw": "#86C8F7",
+  "lila": "#D4AFF6",
+  "lichtroze": "#F7AAE7"
 };
 
 const map = new URL('lessen/', location.href);
@@ -222,11 +215,8 @@ function maak(tag, klasse, tekst) {
 function kaart(item, href, groepKaart, startscherm) {
   const link = maak('a', startscherm ? 'tile' : 'card card-lesson');
   link.href = href;
-  const kleuren = item.kleur?.split(',').map(kleur => kleur.trim());
-  const paar = kleuren?.length === 2 && kleuren.every(kleur => /^#[0-9a-f]{6}$/i.test(kleur))
-    ? kleuren : Object.hasOwn(PALETTE, item.kleur?.toLowerCase())
-      ? PALETTE[item.kleur.toLowerCase()] : PALETTE.blauw;
-  link.style.background = 'linear-gradient(135deg, ' + paar.join(', ') + ')';
+  const naam = item.kleur?.trim().toLowerCase();
+  link.style.backgroundColor = Object.hasOwn(PALETTE, naam) ? PALETTE[naam] : PALETTE.blauw;
   const tekst = maak('div');
   if (/^[a-z0-9-]+$/.test(item.icoon || '')) {
     const vak = maak('div', 'icon-box');

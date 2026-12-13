@@ -1,5 +1,5 @@
 # E-mail
 
-kleur: geel
+kleur: licht koraalroze
 icoon: mail
 volgorde: 270

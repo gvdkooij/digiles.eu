@@ -1,5 +1,5 @@
 # Werken met Microsoft Paint
 
-kleur: blauw
+kleur: lichtroze
 icoon: palette
 volgorde: 740

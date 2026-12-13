@@ -1,5 +1,5 @@
 # Word (de basis)
 
-kleur: groen
+kleur: blauw
 icoon: file-text
 volgorde: 150

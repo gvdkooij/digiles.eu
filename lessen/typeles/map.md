@@ -1,5 +1,5 @@
 # Typeles
 
-kleur: blauw
+kleur: lichtblauw
 icoon: text-cursor-input
 volgorde: 950

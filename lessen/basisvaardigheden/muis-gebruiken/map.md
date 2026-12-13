@@ -1,5 +1,5 @@
 # Muis gebruiken
 
-kleur: groen
+kleur: blauw
 icoon: mouse-pointer-click
 volgorde: 20

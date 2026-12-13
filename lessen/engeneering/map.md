@@ -1,5 +1,5 @@
 # Engeneering
 
-kleur: blauw
+kleur: lichtoranje
 icoon: drafting-compass
 volgorde: 890

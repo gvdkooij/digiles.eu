@@ -1,5 +1,5 @@
 # Oefenen.nl
 
-kleur: blauw
+kleur: lichtturquoise
 icoon: book-open-check
 volgorde: 990

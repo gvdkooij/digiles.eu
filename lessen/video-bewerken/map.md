@@ -1,5 +1,5 @@
 # Video bewerken
 
-kleur: blauw
+kleur: magenta
 icoon: clapperboard
 volgorde: 960

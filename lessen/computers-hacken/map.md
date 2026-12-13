@@ -1,5 +1,5 @@
 # Computers hacken
 
-kleur: blauw
+kleur: rood
 icoon: square-terminal
 volgorde: 1000

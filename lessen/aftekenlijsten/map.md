@@ -1,5 +1,5 @@
 # Aftekenlijsten
 
-kleur: donkerblauw
+kleur: licht koraalroze
 icoon: list-checks
 volgorde: 730

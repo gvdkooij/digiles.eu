@@ -1,5 +1,5 @@
 # Canva
 
-kleur: mint
+kleur: lichtturquoise
 icoon: pen-tool
 volgorde: 410

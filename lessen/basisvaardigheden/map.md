@@ -1,5 +1,5 @@
 # Basisvaardigheden
 
-kleur: blauw
+kleur: lichtgroen
 icoon: monitor
 volgorde: 20
