@@ -24,7 +24,7 @@ icoon: gesprek
 
 ## Uitlegvideo
 icoon: video
-video: uploaden.mp4
+youtube: https://www.youtube.com/watch?v=7Mbn6NcsNao
 
 Kijk waar het plaatje naartoe gaat. Eerst naar **Downloads** op je computer. Daarna naar **Internet gebruiken** in OneDrive.
 
