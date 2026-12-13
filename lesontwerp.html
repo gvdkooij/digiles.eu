@@ -2486,6 +2486,8 @@ var qrcode = function() {
 }));
 
   </script>
+<link rel="stylesheet" href="vertalen.css">
+<script src="vertalen.js" defer></script>
 </head>
 <body>
   <main class="les">
@@ -2495,6 +2497,9 @@ var qrcode = function() {
         <h1 id="titel" tabindex="-1">Les laden…</h1>
       </div>
       <div class="merk"><img src="./logomondriaanwit.png" width="1953" height="805" alt="ROC Mondriaan"></div>
+<button id="taalknop" type="button" translate="no" aria-haspopup="dialog" aria-controls="taalkeuze" title="Vertalen / Translate">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+<span>Vertalen</span><small aria-hidden="true">▾</small></button>
     </header>
     <div class="layout">
       <nav id="menu" aria-label="Lesonderdelen" hidden></nav>
@@ -2851,5 +2856,11 @@ var qrcode = function() {
       inhoud.textContent = fout.message;
     });
   </script>
+<dialog id="taalkeuze" translate="no" aria-labelledby="taaltitel">
+  <form method="dialog"><h2 id="taaltitel">Vertalen / Translate</h2><button aria-label="Sluiten / Close">×</button></form>
+  <div class="talen"></div>
+  <p role="status"></p>
+  <div class="alternatief"></div>
+</dialog>
 </body>
 </html>

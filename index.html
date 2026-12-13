@@ -134,9 +134,13 @@
   .nav a { display: inline-flex; }
   #status { margin-bottom: 1rem; }
 </style>
+<link rel="stylesheet" href="vertalen.css">
+<script src="vertalen.js" defer></script>
 </head>
 <body>
-<header><div class="header-inner"><h1>Digiva Lesmateriaal</h1></div></header>
+<header><div class="header-inner"><h1>Digiva Lesmateriaal</h1><button id="taalknop" type="button" translate="no" aria-haspopup="dialog" aria-controls="taalkeuze" title="Vertalen / Translate">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+<span>Vertalen</span><small aria-hidden="true">▾</small></button></div></header>
 <main>
   <div class="container">
     <nav class="nav" id="nav" aria-label="Lesmenu"></nav>
@@ -378,5 +382,11 @@ laadMenu().catch(fout => {
 });
 
 </script>
+<dialog id="taalkeuze" translate="no" aria-labelledby="taaltitel">
+  <form method="dialog"><h2 id="taaltitel">Vertalen / Translate</h2><button aria-label="Sluiten / Close">×</button></form>
+  <div class="talen"></div>
+  <p role="status"></p>
+  <div class="alternatief"></div>
+</dialog>
 </body>
 </html>
