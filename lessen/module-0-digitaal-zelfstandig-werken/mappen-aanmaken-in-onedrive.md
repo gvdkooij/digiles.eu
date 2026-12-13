@@ -1,17 +1,19 @@
 # Mappen aanmaken in OneDrive
 kleur: geel
 
-module: Digitaal zelfstandig werken
+module: Digitaal Zelfstandig werken
 volgorde: 10
 icoon: folder-plus
 
-Maak mappen voor je schoolwerk. Dan weet je straks waar je je opdrachten kunt bewaren en terugvinden.
+Maak in OneDrive de map **DIV**. Maak daarin een map met de naam van deze module. Hier bewaar je straks je werk.
+
+**OneDrive → DIV → Digitaal Zelfstandig werken**
 
 ## Wat ga je leren?
 icoon: boek
 
 - Je opent OneDrive in de browser met je schoolaccount.
-- Je maakt een map en drie submappen.
+- Je maakt de map **DIV** en daarin de map **Digitaal Zelfstandig werken**.
 - Je opent een map en gaat terug naar **Mijn bestanden**.
 
 ## Moeilijke woorden
@@ -28,13 +30,17 @@ icoon: gesprek
 icoon: video
 youtube: https://www.youtube.com/watch?v=GyO0rL0ipL0
 
-Bekijk hoe je in OneDrive de map **Digitale vaardigheden** maakt en daar drie submappen in zet.
+**Let op de mapnamen.** In de video zie je nog andere namen. Gebruik voor deze les **OneDrive → DIV → Digitaal Zelfstandig werken**.
 
 ## De opdracht
 icoon: potlood
 nieuwtabblad: ja
 
-Kies één route. In elke route maak je dezelfde vier mappen.
+Kies één route. Dit is het resultaat van elke route:
+
+**OneDrive → DIV → Digitaal Zelfstandig werken**
+
+Bestaat een map al? Open die dan.
 
 ### Route 1 · Stap voor stap
 
@@ -45,42 +51,37 @@ Kies één route. In elke route maak je dezelfde vier mappen.
 3. Klik bij **Microsoft Apps** op **OneDrive**.
 4. Klik op **Mijn bestanden**.
 
-#### 2. Maak je hoofdmap
+#### 2. Maak de map DIV
 
 1. Klik op **Nieuw** of **Nieuw toevoegen**.
 2. Kies **Map**.
-3. Typ **Digitale vaardigheden**.
-4. Klik op **Maken**. Heb je deze map al? Open dan die map.
-5. Klik op **Digitale vaardigheden** om de map te openen.
+3. Typ **DIV** en klik op **Maken**.
+4. Open **DIV**.
 
-#### 3. Maak drie submappen
+#### 3. Maak de map voor deze module
 
-Maak in **Digitale vaardigheden** deze vier mappen. Klik voor elke map opnieuw op **Nieuw** of **Nieuw toevoegen** en daarna op **Map**.
-
-| Map | Wat bewaar je daar? |
-| --- | --- |
-| **Muis gebruiken** | Hier leer je de muis en het touchpad gebruiken. |
-| **Toetsenbord gebruiken** | Leer hier alles over het toetsenbord |
-| **Internet gebruiken** | Leer het internet gebruiken |
-| **Google** | Google
-
-Blijf in **Digitale vaardigheden** terwijl je de drie submappen maakt. Heb je een submap geopend? Klik bovenaan op **Digitale vaardigheden** om één map terug te gaan.
+1. Kijk bovenaan of je in **DIV** bent.
+2. Kies opnieuw **Nieuw → Map**.
+3. Typ **Digitaal Zelfstandig werken**.
+4. Klik op **Maken** en open de map.
 
 ### Route 2 · Met een korte uitleg
 
-1. Open OneDrive met je schoolaccount en ga naar **Mijn bestanden**.
-2. Maak met **Nieuw** → **Map** de map **Digitale vaardigheden**.
-3. Open die map. Maak daarin **Oefeningen**, **Opdrachten** en **Afbeeldingen**.
-4. Controleer of de drie submappen naast elkaar staan.
+1. Ga in OneDrive naar **Mijn bestanden**.
+2. Maak de map **DIV** en open die.
+3. Maak daarin de map **Digitaal Zelfstandig werken**.
 
 ### Route 3 · Zelfstandig
 
-Maak in OneDrive de map **Digitale vaardigheden** en zet daarin de submappen **Oefeningen**, **Opdrachten** en **Afbeeldingen**. Ga terug naar **Mijn bestanden** en open de hoofdmap opnieuw. Laat je docent zien waar jij een opdracht zou bewaren.
+Maak in OneDrive de map **DIV** met daarin de submap **Digitaal Zelfstandig werken**. Open de submap.
 
 ## Controleer je werk
 icoon: boek
 
-1. Klik op **Mijn bestanden**.
-2. Open **Digitale vaardigheden** opnieuw.
-3. Controleer of je **Oefeningen**, **Opdrachten** en **Afbeeldingen** naast elkaar ziet.
-4. Laat de drie mappen aan je docent zien.
+1. Ga in OneDrive terug naar **Mijn bestanden**.
+2. Open **DIV**. Zie je **Digitaal Zelfstandig werken**? Open die map.
+3. Laat je docent zien waar je je werk voor deze module bewaart.
+
+**OneDrive → DIV → Digitaal Zelfstandig werken**
+
+De map mag nu nog leeg zijn. In de volgende les zet je er een plaatje in.

@@ -1,11 +1,11 @@
 # Een screenshot maken in Windows
 kleur: groen
 
-module: Digitaal zelfstandig werken
+module: Digitaal Zelfstandig werken
 volgorde: 30
 icoon: scan
 
-Maak een foto van een deel van je scherm. Bewaar die foto in OneDrive.
+Maak een foto van een deel van je scherm. Bewaar die foto in **OneDrive → DIV → Digitaal Zelfstandig werken**.
 
 ## Wat ga je leren?
 icoon: boek
@@ -30,9 +30,15 @@ youtube: https://www.youtube.com/watch?v=pqQcggQ_t7E
 
 Let op de muis. Je begint linksboven en stopt rechtsonder. Zo krijg je alleen het schilderij op de foto.
 
+**Let op de mapnamen.** In de video zie je nog andere namen. Gebruik voor deze les **OneDrive → DIV → Digitaal Zelfstandig werken**.
+
 ## De opdracht
 icoon: potlood
 nieuwtabblad: ja
+
+**Bewaar je werk in OneDrive → DIV → Digitaal Zelfstandig werken.**
+
+Mis je een map? Maak die eerst met de les **Mappen aanmaken in OneDrive**.
 
 Maak een screenshot van **alleen het schilderij**. Laat de zwarte rand staan. Zorg dat je naam en andere vensters buiten de foto blijven.
 
@@ -47,7 +53,7 @@ Maak een screenshot van **alleen het schilderij**. Laat de zwarte rand staan. Zo
 5. Klik op de melding van het **Knipprogramma**. Zie je geen melding? Open **Paint** via Start en druk op **Ctrl + V**.
 6. Druk op **Ctrl + S**. Kies zo nodig **PNG**. Kies **Downloads** en typ **screenshot.png**. Klik op **Opslaan**.
 7. Open je school-OneDrive via **mia.rocmondriaan.nl → Microsoft Apps → OneDrive**.
-8. Ga naar **Mijn bestanden → Digitale vaardigheden**. Open **Toetsenbord gebruiken**. Ontbreekt die map? Maak hem met **Nieuw → Map** en open hem.
+8. Klik op **Mijn bestanden**. Open **DIV** en daarna **Digitaal Zelfstandig werken**.
 9. Klik op **Maken of uploaden** of **Nieuw toevoegen**. Kies **Bestanden uploaden**.
 10. Kies **Downloads → screenshot.png**. Klik op **Openen** en wacht tot het bestand in de lijst staat.
 
@@ -55,16 +61,16 @@ Maak een screenshot van **alleen het schilderij**. Laat de zwarte rand staan. Zo
 
 1. Druk op **Windows + Shift + S**. Sleep een rechthoek om het schilderij.
 2. Klik op de melding. Bewaar de foto met **Ctrl + S** in **Downloads** als **screenshot.png**.
-3. Upload de foto naar **Digitale vaardigheden → Toetsenbord gebruiken** in OneDrive.
+3. Upload de foto naar **DIV → Digitaal Zelfstandig werken** in OneDrive.
 
 ### Route 3 · Zelfstandig
 
-Maak een screenshot van het schilderij. Zet **screenshot.png** in **Digitale vaardigheden → Toetsenbord gebruiken** in je school-OneDrive.
+Maak een screenshot van het schilderij. Zet **screenshot.png** in **DIV → Digitaal Zelfstandig werken** in je school-OneDrive.
 
 ## Controleer je werk
 icoon: boek
 
-Open **screenshot.png** in OneDrive in de map **Digitale vaardigheden → Toetsenbord gebruiken**.
+Open **screenshot.png** in OneDrive in de map **DIV → Digitaal Zelfstandig werken**.
 
 - Zie je het rode, het gele en het blauwe vlak?
 - Zie je de hele zwarte rand?

@@ -1,4 +1,4 @@
-# Module 0: Digitaal zelfstandig werken
+# Digitaal Zelfstandig werken
 
 kleur: blauw
 icoon: cloud-upload
