@@ -1,5 +1,5 @@
 # Engeneering
 
 kleur: blauw
-icoon: folder
+icoon: drafting-compass
 volgorde: 890

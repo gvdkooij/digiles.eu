@@ -1,5 +1,5 @@
 # Virtual reality
 
 kleur: blauw
-icoon: folder
+icoon: glasses
 volgorde: 970

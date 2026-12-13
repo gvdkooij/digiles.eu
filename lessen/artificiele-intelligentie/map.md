@@ -1,5 +1,5 @@
 # Artificiële Intelligentie
 
 kleur: lila
-icoon: eye
+icoon: brain-circuit
 volgorde: 630

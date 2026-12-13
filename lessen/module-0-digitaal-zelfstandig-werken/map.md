@@ -1,5 +1,5 @@
 # Module 0: Digitaal zelfstandig werken
 
 kleur: blauw
-icoon: folder
+icoon: cloud-upload
 volgorde: 10

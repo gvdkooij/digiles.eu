@@ -1,5 +1,5 @@
 # Oefenen.nl
 
 kleur: blauw
-icoon: folder
+icoon: book-open-check
 volgorde: 990

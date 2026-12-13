@@ -1,5 +1,5 @@
 # Projecten
 
 kleur: mint
-icoon: presentation
+icoon: clipboard-list
 volgorde: 690

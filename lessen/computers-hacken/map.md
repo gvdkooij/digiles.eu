@@ -1,5 +1,5 @@
 # Computers hacken
 
 kleur: blauw
-icoon: folder
+icoon: square-terminal
 volgorde: 1000

@@ -1,5 +1,5 @@
 # Typeles
 
 kleur: blauw
-icoon: folder
+icoon: text-cursor-input
 volgorde: 950

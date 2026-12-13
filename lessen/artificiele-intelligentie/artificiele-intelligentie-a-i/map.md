@@ -1,5 +1,5 @@
 # Artificiële Intelligentie (A.I.)
 
 kleur: lila
-icoon: message-circle
+icoon: bot
 volgorde: 630

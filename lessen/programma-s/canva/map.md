@@ -1,5 +1,5 @@
 # Canva
 
 kleur: mint
-icoon: presentation
+icoon: pen-tool
 volgorde: 410

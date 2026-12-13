@@ -1,5 +1,5 @@
 # Google
 
 kleur: mint
-icoon: notebook
+icoon: search
 volgorde: 110

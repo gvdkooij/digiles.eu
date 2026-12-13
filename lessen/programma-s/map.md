@@ -1,5 +1,5 @@
 # Programma's
 
 kleur: roze
-icoon: layers
+icoon: app-window
 volgorde: 150

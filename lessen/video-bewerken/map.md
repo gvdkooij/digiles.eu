@@ -1,5 +1,5 @@
 # Video bewerken
 
 kleur: blauw
-icoon: folder
+icoon: clapperboard
 volgorde: 960
