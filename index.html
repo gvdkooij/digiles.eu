@@ -27,12 +27,12 @@
     background: #20126E; color: #fff; padding: 16px 24px;
     box-shadow: 0 2px 6px rgba(0,0,0,.2); flex-shrink: 0;
   }
-  .header-inner { max-width: 1780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  .header-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
   header h1 {  font-weight: 900; font-size: 1.5rem; letter-spacing: -0.01em; }
   .update { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10px; color: rgba(255,255,255,.4); }
 
   main { flex: 1; overflow-y: auto; padding: 24px; }
-  .container { max-width: 1780px; margin: 0 auto; }
+  .container { max-width: 1280px; margin: 0 auto; }
 
   .nav { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; font-size: 15px; flex-wrap: wrap; }
   .back {
@@ -62,6 +62,7 @@
     background: linear-gradient(135deg, var(--a), var(--b));
   }
   .foto img { display: block; position: absolute; max-width: none; pointer-events: none; }
+  .foto.lesfoto img { max-height: none; }
   .foto.eigen { background: #f3f6ff; }
   .foto.eigen img { width: 100%; height: 85%; object-fit: contain; top: 2%; }
   .band {
@@ -112,6 +113,7 @@
   #status { margin-bottom: 1rem; }
 </style>
 <link rel="stylesheet" href="vertalen.css">
+<script src="leskaarten/kaarten.js"></script>
 <script src="vertalen.js" defer></script>
 </head>
 <body>
@@ -227,7 +229,7 @@ const subkaarten = new Map([
   ['e-mail',[3,'Lees, schrijf en verstuur e-mails.']]
 ]);
 
-function kaartFoto(item, nummer) {
+function kaartFoto(item, nummer, fotoId) {
   const vak = maak('div', 'foto');
   const img = maak('img');
   img.alt = '';
@@ -238,8 +240,9 @@ function kaartFoto(item, nummer) {
     vak.classList.add('eigen');
     const pad = item.pad || item.naam.split('/').slice(0, -1);
     img.src = new URL([...pad, item.afbeelding].map(encodeURIComponent).join('/'), map).href;
-    img.onerror = () => vak.replaceWith(kaartFoto({...item, afbeelding: null}, nummer));
+    img.onerror = () => vak.replaceWith(kaartFoto({...item, afbeelding: null}, nummer, fotoId));
   } else {
+    if (fotoId != null) return window.DigilesKaarten.foto(fotoId);
     const eerste = nummer < 4;
     const i = nummer - 4;
     const breedte = eerste ? 456 : 470;
@@ -285,13 +288,15 @@ function kaart(item, href, groepKaart, startscherm) {
   vak.append(icoon);
   band.append(vak, maak('h2', item.titel.split(/\s/).some(w => w.length >= 16) ? 'lang' : '', item.titel));
   const onder = maak('div','kaart-info');
-  const beschrijving = item.omschrijving || (groepKaart ? uitleg : '');
+  const sleutel = item.naam.split('/').pop();
+  const [fotoId, kort] = (!startscherm && window.DigilesKaarten?.gegevens.get(sleutel)) || [];
+  const beschrijving = item.omschrijving || kort || (groepKaart ? uitleg : '');
   if (beschrijving) onder.append(maak('p','',beschrijving));
   const knop = maak('span','btn');
   knop.append(maak('span','',groepKaart ? 'Bekijk lessen' : 'Open les'));
   knop.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h27m-9-9 9 9-9 9"/></svg>');
   onder.append(knop);
-  link.append(kaartFoto(item,nummer),band,onder);
+  link.append(kaartFoto(item,nummer,fotoId),band,onder);
   return link;
 }
 

@@ -16,7 +16,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--achtergrond); color: #141414; font: 1.25rem/1.5 Arial, sans-serif; }
     [hidden] { display: none !important; }
-    .les { width: min(90.4%, 108rem); min-height: calc(100svh - 4.25rem); margin: 2rem auto;
+    .les { width: min(90.4%, 1280px); min-height: calc(100svh - 4.25rem); margin: 2rem auto;
       display: flex; flex-direction: column; background: var(--wit); border-radius: 1.55rem; overflow: hidden; }
     header { min-height: 5.5rem; display: flex; justify-content: space-between; align-items: center;
       gap: 1rem; padding: .5rem 1.5rem .65rem .75rem; background: var(--paars); color: var(--wit); }
@@ -38,6 +38,12 @@
     article { min-width: 0; overflow-wrap: anywhere; }
     article > :first-child, article > div > :first-child { margin-top: 0; }
     article img { display: block; width: auto; max-width: 100%; max-height: 52vh; object-fit: contain; }
+    .lesfoto {
+      position: relative; overflow: hidden; width: min(100%, 30rem);
+      aspect-ratio: 100 / 55; margin: 0 auto 1.25rem; border-radius: 1rem;
+      clip-path: polygon(0 0,100% 0,100% 89%,50% 100%,0 89%);
+    }
+    .lesfoto img { position: absolute; max-width: none; max-height: none; }
     .lesafbeelding { margin: 0 auto 1.25rem; }
     .layout.startpagina article:has(.lesafbeelding) { padding-top: clamp(1rem, 4vw, 5.25rem); }
     .toetsen { display: inline-flex; align-items: center; gap: .28em; vertical-align: middle;
@@ -2487,6 +2493,7 @@ var qrcode = function() {
 
   </script>
 <link rel="stylesheet" href="vertalen.css">
+<script src="leskaarten/kaarten.js"></script>
 <script src="vertalen.js" defer></script>
 </head>
 <body>
@@ -2735,6 +2742,10 @@ var qrcode = function() {
       inhoud.replaceChildren();
 
       const afbeelding = lesMedia(onderdeel.velden.afbeelding);
+      if (onderdeel.isStart && !afbeelding) {
+        const [fotoId] = window.DigilesKaarten?.gegevens.get(pad[pad.length - 1]) || [];
+        if (fotoId != null) inhoud.append(window.DigilesKaarten.foto(fotoId));
+      }
       if (afbeelding) {
         const img = document.createElement('img');
         img.className = 'lesafbeelding';
