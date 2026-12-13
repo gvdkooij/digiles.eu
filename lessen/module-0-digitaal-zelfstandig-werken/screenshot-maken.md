@@ -25,7 +25,7 @@ icoon: gesprek
 
 ## Uitlegvideo
 icoon: video
-video: screenshot.mp4
+youtube: https://www.youtube.com/watch?v=pqQcggQ_t7E
 
 Let op de muis. Je begint linksboven en stopt rechtsonder. Zo krijg je alleen het schilderij op de foto.
 
