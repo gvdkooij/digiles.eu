@@ -2642,9 +2642,15 @@ var qrcode = function() {
       }
     }
 
-    function maakMarkdown(markdown) {
+    function maakMarkdown(markdown, onderdeelTitel = '') {
       const tekst = document.createElement('div');
       tekst.innerHTML = DOMPurify.sanitize(marked.parse(markdown));
+      // Alleen de begrippen blijven Nederlands. De koppen en uitleg mogen vertaald worden.
+      if (/^moeilijke\s+woorden$/i.test(onderdeelTitel.trim())) {
+        for (const begrip of tekst.querySelectorAll('tbody > tr > :first-child, dt')) {
+          begrip.setAttribute('translate', 'no');
+        }
+      }
       toonToetsen(tekst);
       for (const element of tekst.querySelectorAll('a[href], img[src]')) {
         const attribuut = element.matches('a') ? 'href' : 'src';
@@ -2704,11 +2710,11 @@ var qrcode = function() {
           kop.textContent = omschrijving;
           tekst.append(kop);
         }
-        tekst.append(maakMarkdown(route.tekst));
+        tekst.append(maakMarkdown(route.tekst, onderdeel.titel));
       }
 
       paneel.append(keuze);
-      if (intro.trim()) paneel.append(maakMarkdown(intro));
+      if (intro.trim()) paneel.append(maakMarkdown(intro, onderdeel.titel));
       paneel.append(tekst);
       inhoud.append(paneel);
       openRoute(0);
@@ -2732,7 +2738,7 @@ var qrcode = function() {
         inhoud.append(img);
       }
 
-      if (onderdeel.tekst) inhoud.append(maakMarkdown(onderdeel.tekst));
+      if (onderdeel.tekst) inhoud.append(maakMarkdown(onderdeel.tekst, onderdeel.titel));
 
       const video = youtubeId(onderdeel.velden.youtube);
       const lokaal = lesMedia(onderdeel.velden.video);
