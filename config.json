@@ -1,0 +1,9 @@
+{
+  "website": { "naam": "Lessen digitale vaardigheden" },
+  "ontwerp": { "menu": "klassiek", "lesontwerp": "huidig" },
+  "functionaliteiten": {
+    "leerdoelen": true,
+    "docentenhandleidingen": true
+  },
+  "lessen": { "uitgeslotenMappen": ["archief"] }
+}

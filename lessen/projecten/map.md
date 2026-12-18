@@ -1,5 +1,5 @@
 # Projecten
 
-kleur: oranje
-icoon: clipboard-list
-volgorde: 690
+volgorde: 60
+kleur: #19E196, #008273
+icoon: presentation

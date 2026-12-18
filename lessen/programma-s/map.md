@@ -1,5 +1,5 @@
 # Programma's
 
-kleur: paars
-icoon: app-window
-volgorde: 150
+volgorde: 20
+kleur: #F491C8, #DC1E50
+icoon: layers

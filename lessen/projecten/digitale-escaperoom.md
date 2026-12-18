@@ -1,7 +1,13 @@
 # Digitale escaperoom
 
+volgorde: 20
+kleur: #FFC800, #FF8F1C
 module: Projecten
-volgorde: 700
-kleur: oranje
-icoon: lock-keyhole
+icoon: lock
 link: https://xerte.summacollege.nl/play.php?template_id=17637#page1
+handleiding: https://xerte.summacollege.nl/play.php?template_id=17637#PG1765460811830
+beschikbaar: 2026-03-31
+
+## Wat ga je leren?
+
+Dit is een spel. Je gaat gebruiken wat je hebt geleerd in de lessen. Maak de zes spellen en verzamel de letters. Schrijf de letters ook op een papier.

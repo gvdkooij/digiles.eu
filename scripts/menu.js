@@ -1,0 +1,110 @@
+"use strict";
+const root = new URL("lessen/", location.href);
+const view = document.querySelector("#view"), nav = document.querySelector("#nav"), status = document.querySelector("#status");
+const dialog = document.querySelector("#modal");
+const collator = new Intl.Collator("nl", {numeric:true});
+const validName = /^[\p{L}\p{N}][\p{L}\p{N}_. -]*$/u;
+const palette = {
+  geel:["#ffce3c","#f3a51c"], rood:["#e73e29","#f87959"], oranje:["#ee7110","#ffab43"], groen:["#3f9f4a","#257a43"],
+  petrol:["#27938e","#166b76"], blauw:["#1e84d0","#345bc1"], paars:["#9a61c7","#7242ad"], magenta:["#cc53b4","#a53891"],
+  grijs:["#b0b7ba","#8795a3"], lichtoranje:["#ffbf84","#f49758"], lichtgroen:["#8ed290","#59b681"], lichtturquoise:["#7ad1cd","#40aaa9"],
+  lichtblauw:["#86c8f7","#5c9beb"], lila:["#d4aff6","#af82e0"], lichtroze:["#f7aae7","#e17ac8"], "licht koraalroze":["#ffbcb2","#f58e9a"]
+};
+let config, sequence=0;
+const cache=new Map();
+function make(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt)el.textContent=txt;return el}
+function safeExternal(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u:null}catch{return null}}
+function excluded(name){return name.toLowerCase()==="archief" || config.lessen.uitgeslotenMappen.some(n=>n.toLowerCase()===name.toLowerCase())}
+function address(path,dir=true){return new URL(path.map(encodeURIComponent).join("/")+(dir&&path.length?"/":""),root)}
+function href(path){const q=new URLSearchParams();if(path.length)q.set("categorie",path[0]);if(path.length>=2)q.set("subcategorie",path[1]);if(path.length>2)q.set("pad",path.join("/"));return "index.html"+(q.size?"#"+q:"")}
+function selected(){const q=new URLSearchParams(location.hash.slice(1));return (q.get("pad")||[q.get("categorie"),q.get("subcategorie")].filter(Boolean).join("/")).split("/").filter(Boolean)}
+async function get(url){const res=await fetch(url,{cache:"no-cache"});if(!res.ok)throw Error(url.pathname+" geeft HTTP "+res.status);return res.text()}
+function parse(text){
+ const lines=text.replace(/^\uFEFF/,"").trimStart().split(/\r?\n/);const title=lines.shift()?.match(/^#\s+(.+)$/)?.[1]?.trim();if(!title)throw Error("Titel ontbreekt");
+ const data={titel:title}, fields=new Set(["module","cursus","volgorde","kleur","icoon","afbeelding","alt","omschrijving","link","handleiding","beschikbaar","zichtbaar"]);
+ let i=0;for(;i<lines.length;i++){if(!lines[i].trim())continue;const m=lines[i].match(/^([a-z]+):\s*(.*)$/i);if(!m||!fields.has(m[1].toLowerCase()))break;data[m[1].toLowerCase()]=m[2].trim()}
+ // Extract the entire section, not just its first paragraph.
+ const section=lines.slice(i).join("\n").split(/^##\s+/m).find(x=>x.startsWith("Wat ga je leren?"));
+ if(section)data.doelen=section.split("\n").slice(1).join("\n").replace(/^icoon:.*\n/m,"").trim();
+ return data;
+}
+async function listing(path){
+ const url=address(path),html=new DOMParser().parseFromString(await get(url),"text/html"), entries=new Map();
+ if(!/^(?:index of|directory listing for)\s/i.test(html.title.trim())) throw Error("Geen openbare maplijst voor "+url.pathname+". Controleer Nginx autoindex.");
+ for(const link of html.querySelectorAll("a[href]")){
+  try{const u=new URL(link.getAttribute("href"),url);if(u.origin!==url.origin||!u.pathname.startsWith(url.pathname))continue;
+   const dir=u.pathname.endsWith("/"),name=decodeURIComponent(u.pathname.slice(url.pathname.length).replace(/\/$/,""));
+   if(!validName.test(name)||excluded(name)||(!dir&&(!name.endsWith(".md")||name==="map.md")))continue;
+   entries.set(name,{name,dir,path:[...path,name]});
+  }catch{}
+ }
+ return [...entries.values()];
+}
+async function readEntry(entry){
+ const file=entry.dir?[...entry.path,"map.md"]:entry.path;
+ try{return {...entry,...parse(await get(address(file,false)))}}
+ catch(e){if(entry.dir)return {...entry,titel:entry.name};throw e}
+}
+function sort(a,b){const rank=x=>x.volgorde&&Number.isFinite(Number(x.volgorde))?Number(x.volgorde):Infinity;return rank(a)-rank(b)||collator.compare(a.titel,b.titel)}
+async function folder(path){
+ const key=path.join("/");
+ if(!cache.has(key))cache.set(key,(async()=>{
+  const results=await Promise.allSettled((await listing(path)).map(readEntry));
+  const failures=results.filter(r=>r.status==="rejected");
+  return {items:results.filter(r=>r.status==="fulfilled").map(r=>r.value).filter(x=>!["nee","false"].includes(x.zichtbaar?.toLowerCase())).sort(sort), failures};
+ })().catch(e=>{cache.delete(key);throw e}));
+ return cache.get(key);
+}
+function icon(item){
+ const box=make("div","icon"),img=make("img");img.alt="";
+ if(/^assets\/menu\/[a-z0-9-]+\.png$/i.test(item.afbeelding||""))img.src=item.afbeelding;
+ else if(/^[a-z0-9-]+$/.test(item.icoon||"")){img.src="assets/menu/"+item.icoon+".svg";img.className="lucide"}
+ else return null;
+ img.addEventListener("error",()=>{img.src="assets/menu/book-open.svg";img.className="lucide"},{once:true});box.append(img);return box
+}
+function color(item){
+ const pair=item.kleur?.split(",").map(x=>x.trim());if(pair?.length===2&&pair.every(x=>/^#[0-9a-f]{6}$/i.test(x)))return pair;
+ return palette[item.kleur?.toLowerCase()]||palette.blauw;
+}
+function button(link,label,external=false){const a=make("a","btn",label);a.href=link;if(external){a.target="_blank";a.rel="noopener noreferrer"}return a}
+function showModal(title,content){document.querySelector("#modal-titel").textContent=title;document.querySelector("#modal-inhoud").replaceChildren(content);dialog.showModal()}
+function goals(item){const b=make("button","btn","Wat ga je leren?");b.type="button";b.onclick=()=>showModal("Wat ga je leren?",make("div","",item.doelen));return b}
+function teacher(item){const b=make("button","btn","Docentenhandleiding");b.type="button";b.onclick=()=>{const content=make("div");content.append(make("p","","Voor de docentenhandleiding kan een wachtwoord nodig zijn."),button(safeExternal(item.handleiding).href,"Ga naar de docentenhandleiding",true));showModal("Docentenhandleiding",content)};return b}
+function card(item,depth){
+ const top=depth===0&&item.dir,el=make(top?"a":"article","card"+(top?" topic":""));
+ if(top)el.href=href(item.path);
+ el.style.background="linear-gradient(135deg,"+color(item).join(",")+")";
+ const pict=icon(item);if(pict)el.append(pict);
+ el.append(make("h2","",item.titel));if(item.omschrijving)el.append(make("p","",item.omschrijving));
+ if(top){el.append(make("div","buttons", "Bekijk lessen →"));return el}
+ const buttons=make("div","buttons");
+ if(config.functionaliteiten.leerdoelen&&item.doelen)buttons.append(goals(item));
+ if(item.dir)buttons.append(button(href(item.path),"Start de les →"));
+ else {
+  const external=safeExternal(item.link);const url=external?.href||"lesontwerp.html?"+new URLSearchParams({les:item.path.join("/").slice(0,-3)});
+  buttons.append(button(url,"Start het onderdeel →",!!external));
+  if(config.functionaliteiten.docentenhandleidingen&&safeExternal(item.handleiding))buttons.append(teacher(item));
+ }
+ el.append(buttons);return el
+}
+async function render(){
+ const id=++sequence, path=selected();status.hidden=false;status.textContent="Lessen laden…";
+ try {
+  if(path.some(n=>!validName.test(n)||excluded(n)))throw Error("Deze map staat niet in het lesmenu.");
+  // Resolve each segment against the visible directory entries; no hidden paths through a hash.
+  let current=[],crumbs=[];
+  for(const name of path){const data=await folder(current);const match=data.items.find(x=>x.dir&&x.name===name);if(!match)throw Error("Deze map bestaat niet of is verborgen.");current.push(name);crumbs.push(match)}
+  const data=await folder(path);if(id!==sequence)return;
+  nav.replaceChildren();if(path.length){const back=make("a","back","← Terug");back.href=href(path.slice(0,-1));nav.append(back);
+   crumbs.forEach((c,i)=>{const a=make("a","",c.titel);a.href=href(path.slice(0,i+1));if(i===crumbs.length-1)a.setAttribute("aria-current","page");nav.append(a)})}
+  const grid=make("div","grid"+(path.length===1?" detail":path.length>1?" parts":""));data.items.forEach(x=>grid.append(card(x,path.length)));view.replaceChildren(grid);
+  status.textContent=data.failures.length?"Niet alle lessen konden worden geladen.":data.items.length?"":"Geen lessen gevonden.";status.hidden=!status.textContent;
+ }catch(e){if(id!==sequence)return;status.textContent=e.message;view.replaceChildren(button(href([]),"Terug naar alle lessen"));nav.replaceChildren()}
+}
+async function init(){
+ config=JSON.parse(await get(new URL("config.json",location.href)));
+ if(config.ontwerp.menu!=="klassiek")throw Error("Dit menuontwerp is nog niet beschikbaar. Kies klassiek in config.json.");
+ document.querySelector("#site-titel").textContent=config.website.naam;
+ window.addEventListener("hashchange",render);await render();
+}
+init().catch(e=>{status.hidden=false;status.textContent=e.message});

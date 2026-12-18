@@ -1,5 +1,5 @@
 # Digitale Veiligheid
 
-kleur: groen
-icoon: shield-check
-volgorde: 570
+volgorde: 30
+kleur: #008273, #47D7AC
+icoon: shield

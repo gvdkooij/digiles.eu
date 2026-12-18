@@ -1,5 +1,5 @@
 # Denken als een computer
 
-kleur: geel
+volgorde: 40
+kleur: #FFC800, #FF8F1C
 icoon: cpu
-volgorde: 610

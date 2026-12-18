@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klikstap</title>
   <style>
@@ -2537,7 +2538,7 @@ var qrcode = function() {
 
     const les = new URLSearchParams(location.search).get('les') ?? '';
     const pad = les.split('/');
-    const geldigPad = pad.length <= 3 && pad.every(deel => /^[\p{L}\p{N}][\p{L}\p{N}_. -]*$/u.test(deel));
+    const geldigPad = pad.length >= 1 && pad.every(deel => /^[\p{L}\p{N}][\p{L}\p{N}_. -]*$/u.test(deel));
     const lesAdres = geldigPad ? new URL('lessen/' + pad.map(encodeURIComponent).join('/') + '.md', location.href) : null;
 
     function leesBlok(regels, toegestaneVelden) {
@@ -2804,7 +2805,8 @@ var qrcode = function() {
       cursus.textContent = lespagina.titel;
       if (pad.length > 1) {
         const route = new URLSearchParams({ categorie: pad[0] });
-        if (pad.length === 3) route.set('subcategorie', pad[1]);
+        if (pad.length >= 3) route.set('subcategorie', pad[1]);
+        if (pad.length > 3) route.set('pad', pad.slice(0, -1).join('/'));
         document.querySelector('#terug').href = 'index.html#' + route;
       }
       const [startpagina, ...onderdelen] = lespagina.onderdelen;
