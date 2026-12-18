@@ -52,7 +52,13 @@ function markdown(text){
 }
 const knownIcons=new Set(['book-open','book','message-circle','video','file-text','presentation','keyboard','cpu','list-checks','eye','image','globe','cloud','lock','layers','notebook-text','shield']);
 const iconAliases={book:'book-open',comments:'message-circle',video:'file-text',opdracht:'file-text',gamepad:'keyboard'};
-function menuIcon(name){const im=el('img','menu-icon'),valid=iconAliases[name]||name;im.src='../assets/menu/'+(knownIcons.has(valid)&&valid!=='video'?valid:'book-open')+'.svg';im.alt='';return im;}
+const faIcons={
+  'book-open':'fa-solid fa-book',book:'fa-solid fa-book',
+  'message-circle':'fa-regular fa-comments',comments:'fa-regular fa-comments',
+  video:'fa-regular fa-file-video',opdracht:'fa-regular fa-pen-to-square',
+  gamepad:'fa-solid fa-gamepad'
+};
+function menuIcon(name){if(Object.hasOwn(faIcons,name)){const icon=el('span','fa-menu-icon '+faIcons[name]);icon.setAttribute('aria-hidden','true');return icon;}const im=el('img','menu-icon'),valid=iconAliases[name]||name;im.src='../assets/menu/'+(knownIcons.has(valid)&&valid!=='video'?valid:'book-open')+'.svg';im.alt='';return im;}
 function go(id){if(id===active)return render();location.hash=id;}
 function renderStart(main){const start=el('div','start'),nav=el('nav','start-menu');nav.setAttribute('aria-label','Lesonderdelen');for(const page of lesson.pages){let b;if(page.type==='link'){const u=allowedURL(page.url);if(!u)continue;b=openLink(u,'');b.className='menu-button';}else{b=el('button','menu-button');b.type='button';b.addEventListener('click',()=>go(page.id));}b.append(menuIcon(page.icon),el('span','',page.menu));nav.append(b);}start.append(nav);
   const hero=allowedURL(lesson.meta.afbeelding||'');if(lesson.meta.afbeelding&&hero){const im=el('img','hero'+(lesson.meta.startbeeld==='achtergrond'?' background':''));im.src=hero.href;im.alt=lesson.meta.alt||'';im.referrerPolicy='no-referrer';start.append(im);}if(lesson.intro){const p=el('div','hero-text');p.append(markdown(lesson.intro));start.append(p);}main.append(start);}
