@@ -83,8 +83,8 @@ function card(item,depth){
  else {
   const external=safeExternal(item.link);const url=external?.href||"lesontwerp.html?"+new URLSearchParams({les:item.path.join("/").slice(0,-3)});
   buttons.append(button(url,"Start het onderdeel →",!!external));
-  if(config.functionaliteiten.docentenhandleidingen&&safeExternal(item.handleiding))buttons.append(teacher(item));
  }
+ if(config.functionaliteiten.docentenhandleidingen&&safeExternal(item.handleiding))buttons.append(teacher(item));
  el.append(buttons);return el
 }
 async function render(){

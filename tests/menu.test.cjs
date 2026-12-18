@@ -2,11 +2,11 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const fs=require("node:fs");
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROMIUM || "/usr/bin/chromium",headless:true,args:["--no-sandbox"]});
+ const browser=await chromium.launch({...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {}),headless:true,args:["--no-sandbox"]});
  const page=await browser.newPage({viewport:{width:1440,height:900}});
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.route("**/*",route=>route.request().url().startsWith("http://127.0.0.1:8765/")?route.continue():route.abort());
- const load=async(path="")=>{await page.goto("http://127.0.0.1:8765/index.html"+path);await page.locator("#view .card").first().waitFor();await page.waitForFunction(()=>document.querySelector("#status").hidden)};
+ const load=async(path="")=>{await page.goto("http://127.0.0.1:8765/index.html"+path);await page.reload();await page.locator("#view .card").first().waitFor();await page.waitForFunction(()=>document.querySelector("#status").hidden)};
  await load();
  assert.equal(await page.locator("#view .card").count(),7);
  assert.deepEqual(await page.locator("#view h2").allTextContents(),["Basisvaardigheden","Programma's","Digitale Veiligheid","Denken als een computer","Artificiële Intelligentie","Projecten","Aftekenlijsten"]);
