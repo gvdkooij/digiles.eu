@@ -95,6 +95,7 @@ function card(item,depth){
 }
 async function render(){
  const id=++sequence, path=selected();status.hidden=false;status.textContent="Lessen laden…";
+ const footer=document.querySelector(".site-footer");if(footer)footer.hidden=path.length>0;
  try {
   if(path.some(n=>!validName.test(n)||excluded(n)))throw Error("Deze map staat niet in het lesmenu.");
   // Resolve each segment against the visible directory entries; no hidden paths through a hash.
