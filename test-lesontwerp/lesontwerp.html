@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Digiles — les</title>
+  <link rel="stylesheet" href="lesontwerp.css?v=1">
+  <script defer src="lesontwerp.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#hoofdinhoud">Ga naar de inhoud</a>
+  <div class="lesson">
+    <header class="top">
+      <div class="titles"><p id="les-titel">Les laden…</p><h1 id="pagina-titel">Startpagina</h1></div>
+      <img class="brand" src="../logomondriaanwit.png" alt="ROC Mondriaan">
+    </header>
+    <main id="hoofdinhoud" tabindex="-1"><p role="status">Les laden…</p></main>
+    <footer class="controls">
+      <button id="help" class="info" type="button" title="Hulpvideo bekijken" aria-label="Hulpvideo bekijken">ℹ</button>
+      <div class="page-controls">
+        <button id="home" class="home" type="button" title="Home" aria-label="Home">☰</button>
+        <button id="prev" class="arrow" type="button" title="Vorige" aria-label="Vorige" disabled>‹</button>
+        <button id="next" class="arrow" type="button" title="Volgende" aria-label="Volgende" disabled>›</button>
+      </div>
+    </footer>
+  </div>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-header"><h2 id="help-title">Hulpvideo</h2><button id="close-help" type="button" aria-label="Sluiten">×</button></div>
+    <div id="help-content"></div>
+  </dialog>
+</body>
+</html>
