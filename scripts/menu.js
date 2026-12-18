@@ -84,7 +84,8 @@ function card(item,depth){
   const arrow=document.createElementNS(svg.namespaceURI,"path");arrow.setAttribute("d","M4 12h15m-7-7 7 7-7 7");svg.append(arrow);label.append(svg);buttons.append(label);el.append(buttons);return el
  }
  const buttons=make("div","buttons");
- if(config.functionaliteiten.leerdoelen&&item.doelen)buttons.append(goals(item));
+ // Leerdoelen horen bij de les, niet bij losse lesonderdelen in een submap.
+ if(config.functionaliteiten.leerdoelen&&item.doelen&&(item.dir||depth===1))buttons.append(goals(item));
  if(item.dir)buttons.append(button(href(item.path),"Start de les →"));
  else {
   const external=safeExternal(item.link);const url=external?.href||"lesontwerp.html?"+new URLSearchParams({les:item.path.join("/").slice(0,-3)});
