@@ -5,7 +5,7 @@ Open `lesontwerp.html?les=les.md#page1`. De map staat buiten `/lessen/` en versc
 ## Markdown-formaat
 
 - Eerste regel: `# Lestitel`.
-- Optionele metadata vóór de eerste `##`: `afbeelding:`, `alt:`, `navigatie: menu` of `volgorde`, `hulp:`, `bron:`, `makers:`, `licentie:`.
+- Optionele metadata vóór de eerste `##`: `afbeelding:`, `startbeeld: achtergrond` (volledig beeld in plaats van losse illustratie), `alt:`, `navigatie: menu` of `volgorde`, `hulp:`, `bron:`, `makers:`, `licentie:`.
 - Elke `##` is een zelfstandig scherm of een externe link. Metadata direct eronder: `pagina:` (uniek, bijvoorbeeld `page2`), `type:` (`tekst`, `tabs`, `video`, `link`, `embed`), `menu:` (optionele afwijkende knopnaam), `icoon:`, `url:`. `titel:` kan de koptekst van de pagina aanpassen.
 - Bij `type: tabs` begint elk tabblad met `### Route 1` of een andere naam. Het aantal routes is vrij. De introductie vóór de eerste tab is gedeelde tekst.
 - Ondersteunde Markdown: alinea's, koppen, vet/cursief, afbeeldingen, links, lijsten, citaten, eenvoudige tabellen, codeblokken. Ruwe HTML wordt niet uitgevoerd.

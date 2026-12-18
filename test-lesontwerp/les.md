@@ -1,6 +1,7 @@
 # Word openen, opslaan en sluiten
 
-afbeelding: ../assets/menu/h9z605e1w.png
+afbeelding: https://xerte.summacollege.nl/USER-FILES/17401-sark-Nottingham/media/Browser_(9).png
+startbeeld: achtergrond
 alt: Microsoft Word
 navigatie: menu
 hulp: https://xerte.summacollege.nl/play.php?template_id=17396

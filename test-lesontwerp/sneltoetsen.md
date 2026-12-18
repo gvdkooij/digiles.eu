@@ -1,6 +1,7 @@
 # Sneltoetsen gebruiken
 
-afbeelding: ../assets/menu/keyboard.svg
+afbeelding: https://xerte.summacollege.nl/USER-FILES/17400-sark-Nottingham/media/Browser_(7).png
+startbeeld: achtergrond
 alt: Toetsenbord
 navigatie: menu
 hulp: https://xerte.summacollege.nl/play.php?template_id=17396
@@ -23,6 +24,12 @@ icoon: book-open
 
 ### Route 3
 - Je kiest zelf handige sneltoetsen en legt uit wanneer je ze gebruikt.
+
+## Moeilijke woorden
+pagina: woorden
+type: link
+icoon: message-circle
+url: https://digiles.nu/woordenschatsets/#set/525fe32a-c231-4675-9544-9abb9aa6249c
 
 ## Video 2: Sneltoetsen gebruiken
 pagina: page5
