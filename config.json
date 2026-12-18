@@ -1,9 +1,27 @@
 {
-  "website": { "naam": "Lessen digitale vaardigheden", "laatsteUpdate": "18-12-2026" },
-  "ontwerp": { "menu": "klassiek", "lesontwerp": "huidig" },
+  "website": {
+    "naam": "Lessen digitale vaardigheden",
+    "laatsteUpdate": "18-12-2026"
+  },
+  "ontwerp": {
+    "menu": "klassiek",
+    "lesontwerp": "huidig"
+  },
   "functionaliteiten": {
     "leerdoelen": true,
     "docentenhandleidingen": true
   },
-  "lessen": { "uitgeslotenMappen": ["archief"] }
+  "lessen": {
+    "uitgeslotenMappen": [
+      "archief"
+    ]
+  },
+  "contact": {
+    "zichtbaar": true,
+    "titel": "Contact",
+    "email": "digitalevaardigheden@summacollege.nl",
+    "makers": "Rik Santegoets en Waldo van Hemert",
+    "kleur": "#F491C8, #DC1E50",
+    "icoon": "mail"
+  }
 }

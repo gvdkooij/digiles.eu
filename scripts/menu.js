@@ -70,6 +70,34 @@ function button(link,label,external=false){const a=make("a","btn",label);a.href=
 function showModal(title,content){document.querySelector("#modal-titel").textContent=title;document.querySelector("#modal-inhoud").replaceChildren(content);dialog.showModal()}
 function goals(item){const b=make("button","btn","Wat ga je leren?");b.type="button";b.onclick=()=>showModal("Wat ga je leren?",make("div","",item.doelen));return b}
 function teacher(item){const b=make("button","btn","Docentenhandleiding");b.type="button";b.onclick=()=>{const content=make("div");content.append(make("p","","Voor de docentenhandleiding kan een wachtwoord nodig zijn."),button(safeExternal(item.handleiding).href,"Ga naar de docentenhandleiding",true));showModal("Docentenhandleiding",content)};return b}
+
+function contactCard(){
+ const info=config.contact;
+ if(!info?.zichtbaar)return null;
+ const el=make("article","card topic contact-card");
+ el.style.background="linear-gradient(to bottom right,"+color(info).join(",")+")";
+ const pict=icon(info);if(pict)el.append(pict);
+ el.append(make("h2","",info.titel||"Contact"));
+ const buttons=make("div","buttons"),b=make("button","btn","Zoek contact");b.type="button";
+ b.onclick=()=>openContact(info);buttons.append(b);el.append(buttons);
+ el.addEventListener("click",e=>{if(!b.contains(e.target))b.click()});
+ return el;
+}
+function openContact(info){
+ const content=make("div","contact-info");
+ const paragraph=text=>make("p","",text);
+ const email=()=>{const a=make("a","",info.email);a.href="mailto:"+info.email;return a};
+ const contact=paragraph("Vragen, opmerkingen of suggesties over het oorspronkelijke lesmateriaal? Neem contact op met de makers via ");contact.append(email(),document.createTextNode("."));
+ const attribution=paragraph("Het oorspronkelijke lesmateriaal is ontwikkeld door "+info.makers+". Het wordt gratis aangeboden voor educatief gebruik onder de licentie ");
+ const license=make("strong","","CC BY-NC-SA");attribution.append(license,document.createTextNode(" (Naamsvermelding – NietCommercieel – GelijkDelen)."));
+ const list=make("ul");
+ for(const [label,body] of [["Naamsvermelding","Vermeld bij gebruik en verspreiding altijd de oorspronkelijke makers: "+info.makers+"."],["Niet-commercieel","Het materiaal is bedoeld voor gebruik binnen scholen en onderwijsinstellingen, niet voor commerciële doeleinden of verkoop met winstoogmerk."],["GelijkDelen","Deel aangepaste of afgeleide versies onder dezelfde licentievoorwaarden."]]){
+  const li=make("li");li.append(make("strong","",label+": "),document.createTextNode(body));list.append(li)
+ }
+ const source=paragraph("Het lesmateriaal bevat ook externe bronnen. Heb je vragen over de bronvermelding of rechten op materiaal, neem dan contact op via ");source.append(email(),document.createTextNode("."));
+ content.append(make("h3","","Over het lesmateriaal"),contact,attribution,list,make("h3","","Disclaimer"),paragraph("Het lesmateriaal is zorgvuldig samengesteld, maar kan fouten bevatten of verouderde links hebben. Gebruik is op eigen verantwoordelijkheid."),make("h3","","Bronvermelding"),source);
+ showModal(info.titel||"Contact",content);
+}
 function card(item,depth){
  const top=depth===0&&item.dir,el=make(top?"a":"article","card"+(top?" topic":""));
  if(top)el.href=href(item.path);
@@ -105,7 +133,7 @@ async function render(){
   const data=await folder(path);if(id!==sequence)return;
   nav.replaceChildren();if(path.length){const back=make("a","back","← Terug");back.href=href(path.slice(0,-1));nav.append(back);
    crumbs.forEach((c,i)=>{const a=make("a","",c.titel);a.href=href(path.slice(0,i+1));if(i===crumbs.length-1)a.setAttribute("aria-current","page");nav.append(a)})}
-  const grid=make("div","grid"+(path.length===1?" detail":path.length>1?" parts":""));data.items.forEach(x=>grid.append(card(x,path.length)));view.replaceChildren(grid);
+  const grid=make("div","grid"+(path.length===1?" detail":path.length>1?" parts":""));data.items.forEach(x=>grid.append(card(x,path.length)));if(!path.length){const contact=contactCard();if(contact)grid.append(contact)}view.replaceChildren(grid);
   status.textContent=data.failures.length?"Niet alle lessen konden worden geladen.":data.items.length?"":"Geen lessen gevonden.";status.hidden=!status.textContent;
  }catch(e){if(id!==sequence)return;status.textContent=e.message;view.replaceChildren(button(href([]),"Terug naar alle lessen"));nav.replaceChildren()}
 }
