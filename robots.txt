@@ -1,2 +1,13 @@
+# Google must be able to read the server's X-Robots-Tag: noindex.
+# This allows crawling, not indexing. All other crawlers remain disallowed.
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-Video
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /
+
 User-agent: *
 Disallow: /
