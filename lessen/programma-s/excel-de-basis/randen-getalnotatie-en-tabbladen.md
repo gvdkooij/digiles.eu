@@ -1,7 +1,7 @@
 # Randen, getalnotatie en tabbladen
 
 volgorde: 40
-kleur: #0064B4, #9678DC
+kleur: #F491C8, #DC1E50
 module: Excel (de basis)
 afbeelding: assets/menu/g9rqdq2gy.png
 link: https://xerte.summacollege.nl/play.php?template_id=17537#page1

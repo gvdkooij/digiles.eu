@@ -1,7 +1,7 @@
 # Opslaan als PDF
 
 volgorde: 70
-kleur: #FFC800, #FF8F1C
+kleur: #9678DC, #F491C8
 module: Word (de basis)
 afbeelding: assets/menu/sgu7k3eya.png
 link: https://xerte.summacollege.nl/play.php?template_id=17441

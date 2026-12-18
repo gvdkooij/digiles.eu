@@ -1,7 +1,7 @@
 # Concepten (drafts)
 
 volgorde: 70
-kleur: #FFC800, #FF8F1C
+kleur: #9678DC, #F491C8
 module: E-mail
 afbeelding: assets/menu/537kr6pjt.png
 link: https://xerte.summacollege.nl/play.php?template_id=17458

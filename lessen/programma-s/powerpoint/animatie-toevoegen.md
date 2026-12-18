@@ -1,7 +1,7 @@
 # Animatie toevoegen
 
 volgorde: 40
-kleur: #0064B4, #9678DC
+kleur: #F491C8, #DC1E50
 module: PowerPoint
 icoon: book-open
 link: https://xerte.summacollege.nl/play.php?template_id=17555

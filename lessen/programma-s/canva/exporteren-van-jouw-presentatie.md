@@ -1,7 +1,7 @@
 # Exporteren van jouw presentatie
 
 volgorde: 70
-kleur: #FFC800, #FF8F1C
+kleur: #9678DC, #F491C8
 module: Canva
 icoon: book-open
 link: https://xerte.summacollege.nl/play.php?template_id=17577#page1

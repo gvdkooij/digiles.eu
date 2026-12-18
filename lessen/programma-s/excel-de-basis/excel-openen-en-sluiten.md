@@ -1,7 +1,7 @@
 # Excel openen en sluiten
 
 volgorde: 10
-kleur: #FFC800, #FF8F1C
+kleur: #9678DC, #F491C8
 module: Excel (de basis)
 afbeelding: assets/menu/hwvmnm8cr.png
 link: https://xerte.summacollege.nl/play.php?template_id=17534#page1

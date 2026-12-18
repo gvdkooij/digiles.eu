@@ -1,7 +1,7 @@
 # Tabel maken
 
 volgorde: 60
-kleur: #008273, #47D7AC
+kleur: #FFC800, #FF8F1C
 module: Word (de basis)
 afbeelding: assets/menu/3tkipxp6u.png
 link: https://xerte.summacollege.nl/play.php?template_id=17440

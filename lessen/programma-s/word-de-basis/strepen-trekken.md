@@ -1,7 +1,7 @@
 # Strepen trekken
 
 volgorde: 80
-kleur: #9678DC, #F491C8
+kleur: #19E196, #008273
 module: Word (de basis)
 afbeelding: assets/menu/jv695vhvt.png
 link: https://xerte.summacollege.nl/play.php?template_id=17442

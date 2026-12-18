@@ -1,7 +1,7 @@
 # Onderwerpkiezer
 
 volgorde: 10
-kleur: #FFC800, #FF8F1C
+kleur: #9678DC, #F491C8
 module: Canva
 icoon: globe
 link: https://diva.summacollege.nl/rad

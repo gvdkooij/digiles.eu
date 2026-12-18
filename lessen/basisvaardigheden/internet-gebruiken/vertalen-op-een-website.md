@@ -1,7 +1,7 @@
 # Vertalen op een website
 
 volgorde: 10
-kleur: #FFC800, #FF8F1C
+kleur: #9678DC, #F491C8
 module: Internet gebruiken
 afbeelding: assets/menu/p1.png
 omschrijving: De standaard opbouw van een zakelijke brief.

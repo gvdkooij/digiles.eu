@@ -1,7 +1,7 @@
 # Bijlage verzenden
 
 volgorde: 40
-kleur: #0064B4, #9678DC
+kleur: #F491C8, #DC1E50
 module: E-mail
 afbeelding: assets/menu/f4bt49njm.png
 link: https://xerte.summacollege.nl/play.php?template_id=17455

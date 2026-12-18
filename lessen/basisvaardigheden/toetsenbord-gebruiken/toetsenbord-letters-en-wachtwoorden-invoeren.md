@@ -1,7 +1,7 @@
 # Toetsenbord: Letters en wachtwoorden invoeren
 
 volgorde: 30
-kleur: #19E196, #008273
+kleur: #0064B4, #9678DC
 module: Toetsenbord gebruiken
 icoon: lock
 link: https://xerte.summacollege.nl/play.php?template_id=17430

@@ -1,7 +1,7 @@
 # Achtergrond en overgang
 
 volgorde: 30
-kleur: #19E196, #008273
+kleur: #0064B4, #9678DC
 module: PowerPoint
 icoon: book-open
 link: https://xerte.summacollege.nl/play.php?template_id=17554

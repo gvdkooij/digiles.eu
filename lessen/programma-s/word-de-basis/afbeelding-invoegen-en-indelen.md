@@ -1,7 +1,7 @@
 # Afbeelding invoegen en indelen
 
 volgorde: 40
-kleur: #0064B4, #9678DC
+kleur: #F491C8, #DC1E50
 module: Word (de basis)
 icoon: image
 link: https://xerte.summacollege.nl/play.php?template_id=17432

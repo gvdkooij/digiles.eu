@@ -1,7 +1,7 @@
 # Afbeelding of video invoegen
 
 volgorde: 60
-kleur: #008273, #47D7AC
+kleur: #FFC800, #FF8F1C
 module: Canva
 icoon: book-open
 link: https://xerte.summacollege.nl/play.php?template_id=17571#page1

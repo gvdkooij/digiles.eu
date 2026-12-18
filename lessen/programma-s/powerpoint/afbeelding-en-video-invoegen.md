@@ -1,7 +1,7 @@
 # Afbeelding en video invoegen
 
 volgorde: 50
-kleur: #F491C8, #DC1E50
+kleur: #008273, #47D7AC
 module: PowerPoint
 icoon: book-open
 link: https://xerte.summacollege.nl/play.php?template_id=17556

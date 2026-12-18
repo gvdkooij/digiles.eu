@@ -73,7 +73,7 @@ function teacher(item){const b=make("button","btn","Docentenhandleiding");b.type
 function card(item,depth){
  const top=depth===0&&item.dir,el=make(top?"a":"article","card"+(top?" topic":""));
  if(top)el.href=href(item.path);
- el.style.background="linear-gradient(135deg,"+color(item).join(",")+")";
+ el.style.background="linear-gradient(to bottom right,"+color(item).join(",")+")";
  const pict=icon(item);if(pict)el.append(pict);
  el.append(make("h2","",item.titel));if(item.omschrijving)el.append(make("p","",item.omschrijving));
  if(top){

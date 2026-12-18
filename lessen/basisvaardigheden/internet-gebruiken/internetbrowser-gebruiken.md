@@ -1,7 +1,7 @@
 # Internetbrowser gebruiken
 
 volgorde: 20
-kleur: #9678DC, #F491C8
+kleur: #19E196, #008273
 module: Internet gebruiken
 icoon: globe
 omschrijving: Oefen met vette tekst en koppen.

@@ -1,7 +1,7 @@
 # Het toetsenbord leren kennen
 
 volgorde: 10
-kleur: #FFC800, #FF8F1C
+kleur: #9678DC, #F491C8
 module: Toetsenbord gebruiken
 icoon: keyboard
 link: https://xerte.summacollege.nl/play.php?template_id=17429

@@ -1,7 +1,7 @@
 # Wat doet A.I. met jouw gezicht?
 
 volgorde: 20
-kleur: #9678DC, #F491C8
+kleur: #19E196, #008273
 module: Artificiële Intelligentie (A.I.)
 icoon: message-circle
 link: https://xerte.summacollege.nl/play.php?template_id=17488#page1

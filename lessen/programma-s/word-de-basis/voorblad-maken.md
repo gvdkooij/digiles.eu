@@ -1,7 +1,7 @@
 # Voorblad maken
 
 volgorde: 90
-kleur: #19E196, #008273
+kleur: #0064B4, #9678DC
 module: Word (de basis)
 icoon: file-text
 link: https://xerte.summacollege.nl/play.php?template_id=17443

@@ -1,7 +1,7 @@
 # Gemiddelde berekenen
 
 volgorde: 60
-kleur: #008273, #47D7AC
+kleur: #FFC800, #FF8F1C
 module: Excel (de basis)
 afbeelding: assets/menu/d0htpd1rd.png
 link: https://xerte.summacollege.nl/play.php?template_id=17541#page1

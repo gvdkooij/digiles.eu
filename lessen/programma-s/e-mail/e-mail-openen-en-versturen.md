@@ -1,7 +1,7 @@
 # E-mail openen en versturen
 
 volgorde: 10
-kleur: #FFC800, #FF8F1C
+kleur: #9678DC, #F491C8
 module: E-mail
 afbeelding: assets/menu/rvm6g8gdk.png
 link: https://xerte.summacollege.nl/play.php?template_id=17452

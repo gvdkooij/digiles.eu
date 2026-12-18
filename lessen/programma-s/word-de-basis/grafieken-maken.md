@@ -1,7 +1,7 @@
 # Grafieken maken
 
 volgorde: 100
-kleur: #0064B4, #9678DC
+kleur: #F491C8, #DC1E50
 module: Word (de basis)
 icoon: presentation
 link: https://xerte.summacollege.nl/play.php?template_id=17463

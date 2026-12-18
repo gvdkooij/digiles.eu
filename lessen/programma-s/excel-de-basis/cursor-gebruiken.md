@@ -1,7 +1,7 @@
 # Cursor gebruiken
 
 volgorde: 30
-kleur: #19E196, #008273
+kleur: #0064B4, #9678DC
 module: Excel (de basis)
 afbeelding: assets/menu/ojzhc43h3.png
 link: https://xerte.summacollege.nl/play.php?template_id=17536#page1
