@@ -1,6 +1,6 @@
 'use strict';
 // Lesson parser: metadata is deliberately separate from Markdown content.
-const META = new Set(['pagina','type','menu','icoon','url','titel','navigatie','afbeelding','alt','hulp','bron','makers','licentie','beschrijving','startbeeld','label','introductie','starttitel','breedte']);
+const META = new Set(['pagina','type','menu','icoon','url','titel','navigatie','afbeelding','alt','hulp','bron','makers','licentie','beschrijving','startbeeld','label','introductie','starttitel','breedte','certificaat']);
 const TYPES = new Set(['tekst','tabs','video','link','embed','quiz','slideshow','afbeelding-tekst']);
 function splitHeadings(text,level){
   const marker='#'.repeat(level)+' ';let blocks=[],current={title:'',lines:[]},fence=false;
@@ -83,9 +83,61 @@ function renderMedia(main,page){const u=allowedURL(page.url);if(!u)throw Error('
 
 function shuffle(a){const out=[...a];for(let i=out.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[out[i],out[k]]=[out[k],out[i]];}return out;}
 function actionButton(label,fn){const b=el('button','lesson-action',label);b.type='button';b.addEventListener('click',fn);return b;}
-function renderQuiz(main,page){const questions=page.tabs.map(t=>({title:t.title,answers:t.body.split('\n').map(l=>l.match(/^- \[([x ])\] (.+)$/i)).filter(Boolean).map(m=>({correct:m[1].toLowerCase()==='x',text:m[2]}))}));if(questions.some(q=>q.answers.filter(a=>a.correct).length!==1))throw Error('Ongeldige toetsvraag.');const wrap=el('div','quiz-panel plain');main.append(wrap);let seq=[],i=0,score=0,answered=false;
-function reset(){seq=shuffle(questions);i=0;score=0;draw();}
-function draw(){wrap.replaceChildren();answered=false;if(i===seq.length){wrap.append(el('p','','De oefening is afgerond'),el('p','','Dit is het einde van jouw toets.'),el('p','','Kijk goed in de opdracht wat je met jouw resultaat moet doen.'),el('h3','','De score is '+score+' van de '+seq.length),actionButton('Herstart',reset));return;}const q=seq[i],status=el('p','','Vraag '+(i+1)+' van '+seq.length),title=el('h3','',q.title),options=el('div','quiz-options'),feedback=el('div','quiz-feedback'),next=actionButton('Volgende',()=>{i++;draw();});feedback.setAttribute('aria-live','polite');next.disabled=true;const buttons=[];for(const a of shuffle(q.answers)){const b=actionButton(a.text,()=>{if(answered)return;answered=true;if(a.correct)score++;buttons.forEach(x=>x.disabled=true);b.classList.add(a.correct?'correct':'incorrect');feedback.append(el('h3','','Feedback'),el('p','',a.correct?'Het antwoord is helemaal goed!':'Dit antwoord is helaas niet juist'));next.disabled=false;next.focus();});buttons.push(b);options.append(b);}wrap.append(status,title,options,feedback,next);}
+
+function certificatePdf(jpeg,width,height){
+  // Embed one high-resolution page in a self-contained A4 PDF.
+  const encoder=new TextEncoder(),chunks=[],offsets=[0];let length=0;
+  const add=part=>{const bytes=typeof part==='string'?encoder.encode(part):part;chunks.push(bytes);length+=bytes.length;};
+  const obj=(n,body)=>{offsets[n]=length;add(n+' 0 obj\n'+body+'\nendobj\n');};
+  add('%PDF-1.4\n% Digiles\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  offsets[4]=length;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+width+' /Height '+height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n');add(jpeg);add('\nendstream\nendobj\n');
+  const stream='q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+  obj(5,'<< /Length '+encoder.encode(stream).length+' >>\nstream\n'+stream+'endstream');
+  const xref=length;add('xref\n0 6\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(chunks,{type:'application/pdf'});
+}
+function downloadQuizCertificate(result,name,group){
+  const canvas=document.createElement('canvas');canvas.width=1240;canvas.height=1754;
+  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Het certificaat kon niet worden gemaakt.');
+  const purple='#21166b',pink='#dc145c',muted='#50536a',w=canvas.width;
+  function text(value,x,y,size=28,color=purple,bold=false,max=1100){ctx.fillStyle=color;let s=size;ctx.font=(bold?'bold ':'')+s+'px Arial, sans-serif';while(ctx.measureText(value).width>max&&s>13){s--;ctx.font=(bold?'bold ':'')+s+'px Arial, sans-serif';}ctx.fillText(value,x,y,max);}
+  function box(x,y,ww,hh,color){ctx.fillStyle=color;ctx.fillRect(x,y,ww,hh);}
+  box(0,0,w,1754,'#ffffff');box(0,0,w,210,purple);box(0,210,w,12,pink);
+  text('DIGILES · DIGITALE VAARDIGHEDEN',80,72,26,'#ffffff',true);
+  text('Certificaat van voltooiing',80,151,53,'#ffffff',true);
+  text(result.title,80,293,39,purple,true);
+  text('Naam student',80,359,23,muted);text(name,80,404,46,purple,true);
+  if(group){text('Klas: '+group,80,451,27,muted,false);}
+  const percent=Math.round(100*result.score/result.total);
+  box(80,489,1080,171,'#f1eff9');
+  text('SCORE',110,533,23,purple,true);text(result.score+' van de '+result.total,110,610,58,purple,true,685);
+  text(percent+'%',850,606,58,pink,true,260);
+  const stamp=result.finished.toLocaleString('nl-NL',{dateStyle:'long',timeStyle:'short'}),duration=Math.max(0,Math.round((result.finished-result.started)/1000));
+  text('Datum: '+stamp,80,710,26,muted);text('Duur: '+Math.floor(duration/60)+' min '+duration%60+' sec',80,751,26,muted);
+  text('Gedetailleerde resultaten',80,821,34,purple,true);
+  box(80,849,1080,48,purple);text('Vraag',100,882,23,'#ffffff',true);text('Gegeven',793,882,21,'#ffffff',true);text('Juist',930,882,21,'#ffffff',true);text('Resultaat',1010,882,21,'#ffffff',true);
+  result.answers.forEach((row,i)=>{const y=897+i*63;box(80,y,1080,63,i%2?'#f1eff9':'#faf9fd');text((i+1)+'. '+row.title,100,y+39,24,purple,false,670);text(row.selected,810,y+39,25,purple,true);text(row.expected,942,y+39,25,purple,true);text(row.correct?'Juist':'Onjuist',1010,y+39,23,row.correct?'#087f62':'#a92849',true,130);});
+  text('De toets is voltooid. Dit document toont het behaalde resultaat.',80,1583,25,muted,false);
+  box(80,1623,1080,2,'#d9d5e8');text('digiles.eu',80,1680,23,purple,true);
+  const bytes=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.94).split(',')[1]),c=>c.charCodeAt(0));
+  const blob=certificatePdf(bytes,canvas.width,canvas.height),url=URL.createObjectURL(blob),a=el('a');
+  a.href=url;a.download='Certificaat-'+name.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')+'-MFA.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function certificateForm(result){
+  const form=el('form','certificate-form'),title=el('h3','','Certificaat downloaden'),nameLabel=el('label','','Naam student'),name=el('input'),classLabel=el('label','','Klas (optioneel)'),group=el('input'),button=el('button','lesson-action','Download certificaat (PDF)'),status=el('p','certificate-status');
+  name.type='text';name.name='student';name.required=true;name.maxLength=100;name.autocomplete='name';name.placeholder='Voor- en achternaam';nameLabel.append(name);
+  group.type='text';group.name='klas';group.maxLength=50;group.placeholder='Jouw klas';classLabel.append(group);
+  button.type='submit';status.setAttribute('role','status');
+  form.append(title,nameLabel,classLabel,button,status);
+  form.addEventListener('submit',e=>{e.preventDefault();if(!name.value.trim()){name.setCustomValidity('Vul je naam in.');name.reportValidity();return;}try{downloadQuizCertificate(result,name.value.trim(),group.value.trim());status.textContent='De download van het certificaat is gestart.';}catch(err){status.textContent='Het downloaden is niet gelukt. Probeer het opnieuw.';}});
+  name.addEventListener('input',()=>name.setCustomValidity(''));return form;
+}
+function renderQuiz(main,page){const questions=page.tabs.map(t=>({title:t.title,answers:t.body.split('\n').map(l=>l.match(/^- \[([x ])\] (.+)$/i)).filter(Boolean).map(m=>({correct:m[1].toLowerCase()==='x',text:m[2]}))}));if(questions.some(q=>q.answers.filter(a=>a.correct).length!==1))throw Error('Ongeldige toetsvraag.');const wrap=el('div','quiz-panel plain');main.append(wrap);let seq=[],i=0,score=0,answered=false,started,results=[];
+function reset(){seq=shuffle(questions);i=0;score=0;started=new Date();results=[];draw();}
+function draw(){wrap.replaceChildren();answered=false;if(i===seq.length){wrap.append(el('p','','De oefening is afgerond'),el('p','','Dit is het einde van jouw toets.'),el('p','','Kijk goed in de opdracht wat je met jouw resultaat moet doen.'),el('h3','','De score is '+score+' van de '+seq.length));if(page.meta.certificaat==='ja')wrap.append(certificateForm({title:lesson.title,score,total:seq.length,started,finished:new Date(),answers:results.slice()}));wrap.append(actionButton('Herstart',reset));return;}const q=seq[i],status=el('p','','Vraag '+(i+1)+' van '+seq.length),title=el('h3','',q.title),options=el('div','quiz-options'),feedback=el('div','quiz-feedback'),next=actionButton('Volgende',()=>{i++;draw();});feedback.setAttribute('aria-live','polite');next.disabled=true;const buttons=[],shuffled=shuffle(q.answers);for(const a of shuffled){const b=actionButton(a.text,()=>{if(answered)return;answered=true;if(a.correct)score++;results.push({title:q.title,correct:a.correct,selected:String.fromCharCode(65+shuffled.indexOf(a)),expected:String.fromCharCode(65+shuffled.findIndex(x=>x.correct))});buttons.forEach(x=>x.disabled=true);b.classList.add(a.correct?'correct':'incorrect');feedback.append(el('h3','','Feedback'),el('p','',a.correct?'Het antwoord is helemaal goed!':'Dit antwoord is helaas niet juist'));next.disabled=false;next.focus();});buttons.push(b);options.append(b);}wrap.append(status,title,options,feedback,next);}
 reset();}
 function renderSlideshow(main,page){const outer=el('div','plain slideshow'),bar=el('div','slideshow-controls'),counter=el('span'),panel=el('div','slide-content');let i=0;const prev=actionButton('Vorige',()=>{i--;draw();}),next=actionButton('Volgende',()=>{i++;draw();});counter.setAttribute('aria-live','polite');bar.append(prev,counter,next);outer.append(bar,panel);main.append(outer);function draw(){counter.textContent='Slide '+(i+1)+' van '+page.tabs.length;prev.disabled=i===0;next.disabled=i===page.tabs.length-1;panel.replaceChildren(el('h3','',page.tabs[i].title),markdown(page.tabs[i].body));}draw();}
 function renderImageText(main,page){const outer=el('div','plain image-text'),body=el('div');body.append(markdown(page.body));outer.append(body);const u=allowedURL(page.meta.afbeelding||'');if(u){const btn=el('button','image-preview'),im=el('img');btn.type='button';btn.setAttribute('aria-label','Afbeelding vergroten');im.src=u.href;im.alt=page.meta.alt||'';btn.append(im);btn.addEventListener('click',()=>showImage(u,im.alt));outer.append(btn);}main.append(outer);}

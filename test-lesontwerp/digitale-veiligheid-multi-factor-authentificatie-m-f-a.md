@@ -54,6 +54,7 @@ pagina: page5
 menu: De opdracht
 icoon: opdracht
 type: quiz
+certificaat: ja
 
 ### Waarom moet je M.F.A. gebruiken bij het inloggen?
 - [ ] Om te zorgen dat je je wachtwoord nooit meer vergeet
