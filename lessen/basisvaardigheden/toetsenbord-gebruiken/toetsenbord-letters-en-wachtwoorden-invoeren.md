@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Toetsenbord gebruiken
 icoon: lock
-link: https://xerte.summacollege.nl/play.php?template_id=17430
+link: https://digiles.eu/test-lesontwerp/lesontwerp.html?les=wachtwoorden.md#page1
 handleiding: https://xerte.summacollege.nl/play.php?template_id=17430#PG1765460811830
 
 ## Wat ga je leren?
