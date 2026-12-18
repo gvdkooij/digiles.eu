@@ -42,7 +42,7 @@ type: tabs
 icoon: opdracht
 
 ### Route 1
-![](https://xerte.summacollege.nl/USER-FILES/17643-sark-Nottingham/media/Google_afbeeldingen.jfif "224x179")
+![Foto van het gebouw](https://xerte.summacollege.nl/USER-FILES/17643-sark-Nottingham/media/Google_afbeeldingen.jfif "224x179")
 
 **Stap 1:** Sla de foto van het gebouw hierboven op je computer op.
 
@@ -57,7 +57,7 @@ icoon: opdracht
 **Weet je niet meer waar het camera-icoontje staat? Bekijk de video nog eens.**
 
 ### Route 2
-![](https://xerte.summacollege.nl/USER-FILES/17643-sark-Nottingham/media/Google_afbeeldingen.jfif "224x179")
+![Foto van het gebouw](https://xerte.summacollege.nl/USER-FILES/17643-sark-Nottingham/media/Google_afbeeldingen.jfif "224x179")
 
 **Stap 1:** Sla de foto van het gebouw hierboven op.
 
@@ -72,7 +72,7 @@ icoon: opdracht
 **Vind je het lastig om de foto naar Google te slepen? Bekijk de video nog eens.**
 
 ### Route 3
-![](https://xerte.summacollege.nl/USER-FILES/17643-sark-Nottingham/media/Google_afbeeldingen.jfif "224x179")
+![Foto van het gebouw](https://xerte.summacollege.nl/USER-FILES/17643-sark-Nottingham/media/Google_afbeeldingen.jfif "224x179")
 
 **Stap 1:** Gebruik de foto van het gebouw hierboven en upload deze via het **camera-icoontje** in Google.
 
