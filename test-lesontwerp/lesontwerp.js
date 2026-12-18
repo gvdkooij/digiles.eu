@@ -45,7 +45,18 @@ function markdown(text){
     if(tableStart(i)){let t=el('table'),h=el('thead'),r=el('tr');for(const c of row(s))r.append(inline(el('th'),c));h.append(r);t.append(h);i+=2;let b=el('tbody');while(i<lines.length&&lines[i].includes('|')&&lines[i].trim()){r=el('tr');for(const c of row(lines[i++]))r.append(inline(el('td'),c));b.append(r);}t.append(b);frag.append(t);continue;}
     const heading=s.match(/^\s*(#{1,6})\s+(.+)/);if(heading){frag.append(inline(el('h'+Math.max(2,heading[1].length)),heading[2]));i++;continue;}
     if(/^\s*---\s*$/.test(s)){frag.append(el('hr'));i++;continue;}
-    if(ordered(s)||unordered(s)){const ord=ordered(s),list=el(ord?'ol':'ul');if(ord)list.start=Number(s.match(/\d+/)[0]);while(i<lines.length&&(ord?ordered(lines[i]):unordered(lines[i]))){let item=lines[i++].replace(/^\s*(?:\d+[.)]|[-+*])\s+/,'');list.append(inline(el('li'),item));}frag.append(list);continue;}
+    if(ordered(s)||unordered(s)){
+      const itemMatch=line=>line?.match(/^(\s*)(\d+[.)]|[-+*])\s+(.*)$/);
+      function listAt(indent){const first=itemMatch(lines[i]),ord=/^\d/.test(first[2]),list=el(ord?'ol':'ul');if(ord)list.start=parseInt(first[2],10);
+        let last=null;
+        while(i<lines.length){const match=itemMatch(lines[i]);if(!match)break;const depth=match[1].length,isOrdered=/^\d/.test(match[2]);if(depth<indent)break;
+          if(depth>indent){if(!last)break;last.append(listAt(depth));continue;}
+          if(isOrdered!==ord)break;
+          last=inline(el('li'),match[3]);list.append(last);i++;
+        }return list;
+      }
+      frag.append(listAt(itemMatch(s)[1].length));continue;
+    }
     if(/^\s*>/.test(s)){let arr=[];while(i<lines.length&&/^\s*>/.test(lines[i]))arr.push(lines[i++].replace(/^\s*>\s?/,''));frag.append(inline(el('blockquote'),arr.join(' ')));continue;}
     let p=[s.trim()];i++;while(i<lines.length&&lines[i].trim()&&!special(lines[i],i))p.push(lines[i++].trim());frag.append(inline(el('p'),p.join(' ')));
   }return frag;
@@ -55,7 +66,7 @@ const iconAliases={book:'book-open',comments:'message-circle',video:'file-text',
 const faIcons={
   'book-open':'fa-solid fa-book',book:'fa-solid fa-book',
   'message-circle':'fa-regular fa-comments',comments:'fa-regular fa-comments',
-  video:'fa-regular fa-file-video',opdracht:'fa-regular fa-pen-to-square',
+  video:'fa-regular fa-file-video','video-camera':'fa-solid fa-video',opdracht:'fa-regular fa-pen-to-square',
   gamepad:'fa-solid fa-gamepad'
 };
 function menuIcon(name){if(Object.hasOwn(faIcons,name)){const icon=el('span','fa-menu-icon '+faIcons[name]);icon.setAttribute('aria-hidden','true');return icon;}const im=el('img','menu-icon'),valid=iconAliases[name]||name;im.src='../assets/menu/'+(knownIcons.has(valid)&&valid!=='video'?valid:'book-open')+'.svg';im.alt='';return im;}
