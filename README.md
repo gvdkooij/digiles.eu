@@ -3,11 +3,11 @@ Deze ontwikkelversie is gebaseerd op het openbare lesmenu van https://digiles.nu
 De site werkt zonder database, PHP, npm-build of API. De aaPanel-webhook hoeft niet te veranderen.
 
 ## Menu beheren
-- `index.html` is de ingang; `lesontwerp.html` is de bestaande lesviewer (zelfde vormgeving).
+- `index.html` is de ingang; `test-lesontwerp/lesontwerp.html` is de viewer voor samengevoegde lessen. Het bestaande `lesontwerp.html` blijft beschikbaar voor het oorspronkelijke formaat.
 - `config.json` bevat de sitekop, het menuontwerp (voorlopig alleen `klassiek`), opties voor leerdoelen en docentenhandleidingen en uitgesloten mappen.
 - Iedere zichtbare submap krijgt een `map.md`. De mapstructuur is leidend; het menu leest Nginx-maplijsten bij het openen van een map.
 - Lesbestanden eindigen op `.md`. Titels en volgorde staan in de Markdown-kop.
-- Externe links worden rechtstreeks geopend, net als in het originele lesmenu. Zonder `link:` gaat een les naar de lesviewer.
+- Externe links worden rechtstreeks geopend. Een samengevoegde les heeft bovenaan de menugegevens en daarna de volledige lesinhoud onder `<!-- lesinhoud -->`. Het menu koppelt automatisch aan ditzelfde bestand.
 - De QR-code, taalkeuze, vormgeving en lesfunctionaliteit van de bestaande lesviewer zijn behouden.
 - Kleur kan een bestaande OneDrive-kleurnaam zijn of twee hexadecimale kleuren, gescheiden door een komma.
 - `afbeelding: assets/menu/naam.png` voor een bijpassend lokaal pictogram of `icoon: book-open` voor een Lucide-pictogram. Lokale iconen staan in `assets/menu`.
@@ -53,6 +53,9 @@ Maak een map.
 Voor een Xerte-les: voeg `link: https://...` toe in de kop; voor een handleiding `handleiding: https://...`.
 Met `zichtbaar: nee` kan een map of les ook buiten het archief worden verborgen.
 
+## Les aanpassen
+Open het juiste `.md`-bestand direct in de betreffende map onder `lessen/`. Boven `<!-- lesinhoud -->` staan de menugegevens en eventuele samenvatting voor de tegel; eronder staan de lestitel, routes, opdrachten, video's en andere lesinhoud. Laat de scheidingsregel staan. Externe onderdelen blijven gewone `link:`-verwijzingen. Oude testviewerlinks met alleen een bestandsnaam worden automatisch naar het juiste samengevoegde bestand geleid via `test-lesontwerp/leskoppelingen.json`.
+
 ## Archief
 `lessen/archief/` bevat de vorige Markdown-lessen inclusief hun oorspronkelijke mappen en bijbehorende media. Ook de oude versies van lessen die in het originele menu staan, zijn daar bewaard, zodat uitgewerkte inhoud niet verloren gaat. Verplaats een map (inclusief media) terug naar `lessen/` om deze te activeren; bij een gelijknamige map voeg je de gewenste afzonderlijke bestanden samen. Controleer relatieve links na verplaatsing. Extra zelfstandige HTML-bestanden staan in `lessen/archief/extra-bestanden/`; zet die zo nodig op hun oorspronkelijke locatie terug.
 Het archief is **alleen verborgen in het menu**, geen toegangsbeveiliging: directe URL's blijven bereikbaar, evenals de openbare GitHub-repository. De oude HTML-menuversie en oorspronkelijke zipbestanden staan in de volledige back-upbranch.
@@ -68,7 +71,7 @@ Open http://localhost:8000. Zonder geldige maplijst geeft het menu een duidelijk
 De bestaande robots-meta is uitgebreid naar beide HTML-ingangen; `robots.txt` vraagt crawlers weg te blijven. Voor alle bestandstypen, ook Markdown, voeg desgewenst op de server `add_header X-Robots-Tag "noindex, nofollow, noarchive" always;` toe aan de toepasselijke Nginx-location(s). Robots-instellingen zijn geen garantie tegen indexering; gebruik authenticatie als toegang daadwerkelijk beperkt moet zijn. De bestaande serverauthenticatie is niet gewijzigd.
 
 ## Inventarisatie
-7 hoofdcategorieën, 10 submappen, 71 directe lesbestanden (59 onderdelen en 12 losse lessen), 71 startlinks en 68 docentenhandleidingen. Titels, volgorde en links komen uit het originele openbare menu. Alle 71 actieve lessen zijn externe doorverwijzingen, waaronder Xerte en de onderwerpkiezers. Voor lokaal geschreven lessen blijft de lesviewer beschikbaar.
+7 hoofdcategorieën, 10 submappen, 71 directe lesbestanden (59 onderdelen en 12 losse lessen), 71 startlinks en 68 docentenhandleidingen. Titels, volgorde en links komen uit het originele openbare menu. 68 actieve lessen bevatten nu hun volledige Markdown-lesinhoud in dezelfde lesmap; 3 externe onderdelen verwijzen rechtstreeks door.
 
 ## Terugzetten
 `backup-2026-12-18` verwijst naar de oorspronkelijke main-commit `58be609feaa3abbf0c146b19bc796712ba2bea91`. De nieuwe versie staat op `herbouw-klassiek`; merge pas na goedkeuring. Behoud de webhook gericht op main.

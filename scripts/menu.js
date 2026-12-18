@@ -20,8 +20,9 @@ function href(path){const q=new URLSearchParams();if(path.length)q.set("categori
 function selected(){const q=new URLSearchParams(location.hash.slice(1));return (q.get("pad")||[q.get("categorie"),q.get("subcategorie")].filter(Boolean).join("/")).split("/").filter(Boolean)}
 async function get(url){const res=await fetch(url,{cache:"no-cache"});if(!res.ok)throw Error(url.pathname+" geeft HTTP "+res.status);return res.text()}
 function parse(text){
- const lines=text.replace(/^\uFEFF/,"").trimStart().split(/\r?\n/);const title=lines.shift()?.match(/^#\s+(.+)$/)?.[1]?.trim();if(!title)throw Error("Titel ontbreekt");
- const data={titel:title}, fields=new Set(["module","cursus","volgorde","kleur","icoon","afbeelding","alt","omschrijving","link","handleiding","beschikbaar","zichtbaar"]);
+ const parts=text.split(/^<!-- lesinhoud -->[ \t]*$/m,2),hasLesson=parts.length===2;
+ const lines=parts[0].replace(/^\uFEFF/,"").trimStart().split(/\r?\n/);const title=lines.shift()?.match(/^#\s+(.+)$/)?.[1]?.trim();if(!title)throw Error("Titel ontbreekt");
+ const data={titel:title,hasLesson}, fields=new Set(["module","cursus","volgorde","kleur","icoon","afbeelding","alt","omschrijving","link","handleiding","beschikbaar","zichtbaar"]);
  let i=0;for(;i<lines.length;i++){if(!lines[i].trim())continue;const m=lines[i].match(/^([a-z]+):\s*(.*)$/i);if(!m||!fields.has(m[1].toLowerCase()))break;data[m[1].toLowerCase()]=m[2].trim()}
  // Extract the entire section, not just its first paragraph.
  const section=lines.slice(i).join("\n").split(/^##\s+/m).find(x=>x.startsWith("Wat ga je leren?"));
@@ -145,8 +146,8 @@ function card(item,depth){
  if(config.functionaliteiten.leerdoelen&&item.doelen&&(item.dir||depth===1))buttons.append(goals(item));
  if(item.dir)buttons.append(button(href(item.path),"Start de les →"));
  else {
-  const external=safeExternal(item.link);const url=external?.href||"lesontwerp.html?"+new URLSearchParams({les:item.path.join("/").slice(0,-3)});
-  buttons.append(button(url,"Start het onderdeel →",!!external));
+  const external=safeExternal(item.link);const url=item.hasLesson?"test-lesontwerp/lesontwerp.html?"+new URLSearchParams({les:"lessen/"+item.path.join("/")})+"#page1":external?.href||"lesontwerp.html?"+new URLSearchParams({les:item.path.join("/").slice(0,-3)});
+  buttons.append(button(url,"Start het onderdeel →",item.hasLesson||!!external));
  }
  if(config.functionaliteiten.docentenhandleidingen&&safeExternal(item.handleiding))buttons.append(teacher(item));
  el.append(buttons);return el

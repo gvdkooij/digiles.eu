@@ -17,6 +17,7 @@ function readMeta(text){
   return {meta,body:lines.slice(i).join('\n').trim()};
 }
 function parseLesson(text){
+  const parts=text.split(/^<!-- lesinhoud -->[ \t]*$/m,2);if(parts.length===2)text=parts[1];
   text=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trimStart();const first=text.match(/^#\s+([^\n]+)\n?/);if(!first)throw Error('De les moet beginnen met een titel (# Titel).');
   const sections=splitHeadings(text.slice(first[0].length),2), top=readMeta(sections.shift().body), used=new Set(['page1']);
   const pages=sections.map((s,i)=>{const a=readMeta(s.body),id=a.meta.pagina||'page'+(i+2);if(!/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(id)||used.has(id))throw Error('Ongeldige of dubbele pagina: '+id);used.add(id);const tabParts=splitHeadings(a.body,3),tabs=tabParts.slice(1).map(x=>({title:x.title,body:x.body}));
@@ -146,6 +147,21 @@ function showIntro(){const d=$('help-dialog'),content=$('help-content');$('help-
 function render(){const main=$('hoofdinhoud'),id=location.hash.slice(1)||'page1',page=lesson.pages.find(p=>p.id===id&&p.type!=='link');active=page?.id||'page1';$('pagina-titel').textContent=page?.title||lesson.meta.starttitel||'Startpagina';document.title=$('pagina-titel').textContent+' - '+lesson.title;main.replaceChildren();main.scrollTop=0;try{if(!page)renderStart(main);else if(page.type==='tabs')renderTabs(main,page);else if(page.type==='quiz')renderQuiz(main,page);else if(page.type==='slideshow')renderSlideshow(main,page);else if(page.type==='afbeelding-tekst')renderImageText(main,page);else if(['video','embed'].includes(page.type))renderMedia(main,page);else{const p=el('div','plain');p.append(markdown(page.body));main.append(p);}}catch(e){main.append(el('p','error',e.message));}
  const ids=['page1',...lesson.pages.filter(x=>x.type!=='link').map(x=>x.id)],pos=ids.indexOf(active),sequential=lesson.meta.navigatie==='volgorde';$('prev').disabled=!sequential||pos<=0;$('next').disabled=!sequential||pos>=ids.length-1;$('prev').onclick=()=>go(ids[pos-1]);$('next').onclick=()=>go(ids[pos+1]);main.focus({preventScroll:true});}
 function showHelp(){if(lesson.meta.introductie==='ja'){showIntro();return;}const d=$('help-dialog'),content=$('help-content');content.replaceChildren();let u=lesson.meta.hulp&&allowedURL(lesson.meta.hulp);if(u){content.append(iframeFor(u,'Hulpvideo'),openLink(u,'Open hulpvideo in een nieuw tabblad'));}else content.append(el('p','','Vraag de docent om hulp als een stap niet lukt.'));if(lesson.meta.makers){const credit=el('p','','Origineel lesmateriaal: '+lesson.meta.makers+' · '+(lesson.meta.licentie||''));const source=lesson.meta.bron&&allowedURL(lesson.meta.bron);if(source){credit.append(document.createTextNode(' · '),openLink(source,'Bron'));}content.append(credit);}d.showModal();}
-function lessonAddress(){const path=new URLSearchParams(location.search).get('les')||'les.md';if(!/^[\p{L}\p{N}_ -]+\.md$/u.test(path))throw Error('Kies een Markdown-bestand in deze testmap.');return new URL(encodeURIComponent(path),location.href);}
-async function init(){try{lessonURL=lessonAddress();const response=await fetch(lessonURL,{cache:'no-store'});if(!response.ok)throw Error('Les niet gevonden (HTTP '+response.status+').');lesson=parseLesson(await response.text());$('les-titel').textContent=lesson.title;$('home').onclick=()=>go('page1');$('help').onclick=showHelp;$('close-help').onclick=()=>$('help-dialog').close();$('help-dialog').addEventListener('close',()=>$('help-content').replaceChildren());$('help-dialog').addEventListener('click',e=>{if(e.target===$('help-dialog'))$('help-dialog').close();});if(!location.hash)history.replaceState(null,'','#page1');window.addEventListener('hashchange',render);render();if(lesson.meta.introductie==='ja'){ $('help').title='Introductie';$('help').setAttribute('aria-label','Introductie');if(active==='page1')showIntro();}}catch(e){$('les-titel').textContent='Digiles';$('pagina-titel').textContent='Les niet beschikbaar';$('hoofdinhoud').replaceChildren(el('p','error',e.message));$('help').disabled=true;$('home').disabled=true;}}
+function validLessonPath(path){
+  if(typeof path!=='string')return false;
+  const segments=path.split('/');
+  return segments.length>=3&&segments[0]==='lessen'&&segments.slice(1).every(s=>/^[\p{L}\p{N}][\p{L}\p{N}_. -]*$/u.test(s)&&s.toLowerCase()!=='archief')&&segments.at(-1).endsWith('.md')&&segments.at(-1)!=='map.md';
+}
+async function lessonAddress(){
+  let path=new URLSearchParams(location.search).get('les')||'les.md';
+  if(!validLessonPath(path)){
+    if(!/^[\p{L}\p{N}_ -]+\.md$/u.test(path))throw Error('Kies een lesbestand in de map lessen.');
+    const response=await fetch(new URL('leskoppelingen.json',location.href),{cache:'no-store'});
+    if(!response.ok)throw Error('Oude leskoppeling niet gevonden.');
+    const aliases=await response.json();path=Object.hasOwn(aliases,path)?aliases[path]:null;
+    if(!validLessonPath(path))throw Error('Les niet gevonden.');
+  }
+  return new URL('../'+path.split('/').map(encodeURIComponent).join('/'),location.href);
+}
+async function init(){try{lessonURL=await lessonAddress();const response=await fetch(lessonURL,{cache:'no-store'});if(!response.ok)throw Error('Les niet gevonden (HTTP '+response.status+').');lesson=parseLesson(await response.text());$('les-titel').textContent=lesson.title;$('home').onclick=()=>go('page1');$('help').onclick=showHelp;$('close-help').onclick=()=>$('help-dialog').close();$('help-dialog').addEventListener('close',()=>$('help-content').replaceChildren());$('help-dialog').addEventListener('click',e=>{if(e.target===$('help-dialog'))$('help-dialog').close();});if(!location.hash)history.replaceState(null,'','#page1');window.addEventListener('hashchange',render);render();if(lesson.meta.introductie==='ja'){ $('help').title='Introductie';$('help').setAttribute('aria-label','Introductie');if(active==='page1')showIntro();}}catch(e){$('les-titel').textContent='Digiles';$('pagina-titel').textContent='Les niet beschikbaar';$('hoofdinhoud').replaceChildren(el('p','error',e.message));$('help').disabled=true;$('home').disabled=true;}}
 if(typeof module!=='undefined'&&module.exports){module.exports={parseLesson,readMeta,splitHeadings};}else init();
