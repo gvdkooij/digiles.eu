@@ -5,12 +5,12 @@ body{font-size:clamp(17px,1.76vw,24px);line-height:1.55}
 [hidden]{display:none!important}
 .skip{position:fixed;top:-100px;left:1rem;background:#fff;color:var(--purple);padding:.5rem;z-index:5}
 .skip:focus{top:1rem}
-.lesson{display:flex;flex-direction:column;height:94vh;height:94dvh;min-height:320px;width:94%;margin:3vh auto;margin:3dvh auto;border-radius:20px;overflow:hidden;background:white}
+.lesson{display:flex;flex-direction:column;height:90vh;height:90dvh;min-height:320px;width:90%;margin:5vh auto;margin:5dvh auto;border-radius:20px;overflow:hidden;background:white}
 .top{background:var(--purple);color:white;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:8px 18px 10px 10px;flex-shrink:0;min-height:93px}
 .titles{min-width:0}
 #les-titel{margin:0 0 3px;font-size:clamp(14px,1.32vw,18px);font-weight:bold;line-height:1.4}
 #pagina-titel{font-size:clamp(23px,2.65vw,36px);line-height:1.2;margin:4px 0 0;overflow-wrap:anywhere}
-.brand{width:clamp(105px,12.5vw,175px);height:50px;object-fit:contain;object-position:right center;flex:none;margin-top:7px}
+.brand{width:clamp(135px,16vw,225px);height:65px;object-fit:contain;object-position:right center;flex:none;margin-top:7px}
 main{min-height:0;flex:1;overflow:auto;padding:26px;outline:none;display:flex;flex-direction:column}
 .start{position:relative;display:flex;align-items:flex-start;gap:20px;flex:1;min-height:100%;overflow:hidden;margin:-26px;padding:28px 26px}
 .start-menu{position:relative;z-index:1;display:grid;align-content:start;gap:5px;width:min(40%,540px);min-width:0}
@@ -56,5 +56,5 @@ button:focus-visible,a:focus-visible{outline:3px solid #1b79cc;outline-offset:3p
 dialog{border:0;padding:0;width:min(86vw,1160px);max-height:86dvh;background:#fff;box-shadow:0 10px 40px #0006;overflow:auto;border-radius:8px}
 dialog::backdrop{background:#000c}.dialog-header{display:flex;align-items:center;justify-content:space-between;color:#fff;background:var(--purple);padding:8px 16px;gap:8px}.dialog-header h2{font-size:1.25em;margin:0}.dialog-header button{background:transparent;border:0;color:white;font:inherit;cursor:pointer;font-size:1.5em}
 #help-content{padding:8px 12px 12px}#help-content iframe{display:block;width:100%;height:min(68dvh,670px);border:0}#help-content p{font-size:.8em;margin:8px 0}
-@media(max-width:700px){.lesson{width:100%;height:100dvh;margin:0;border-radius:0}.top{min-height:75px;padding:8px 10px}.brand{height:36px;width:100px;margin-top:3px}main{padding:16px}.start{margin:-16px;padding:18px 16px;flex-direction:column;gap:25px}.start-menu{width:100%;max-width:none}.menu-button{padding:10px 13px;min-height:47px}.hero{position:static;width:min(65%,320px);max-height:35vh;transform:none;align-self:center}.hero.background{position:static;width:100%;height:auto;max-height:40vh;object-fit:contain;transform:none}.hero-text{max-width:100%;margin:0}.tabpanel{padding:16px 10px}.tabs{padding:8px}.tab{min-height:42px;padding:9px 10px}.controls{height:52px}.media.embed iframe{min-height:380px}dialog{width:96vw}}
+@media(max-width:700px){.lesson{width:100%;height:100dvh;margin:0;border-radius:0}.top{min-height:75px;padding:8px 10px}.brand{height:43px;width:120px;margin-top:3px}main{padding:16px}.start{margin:-16px;padding:18px 16px;flex-direction:column;gap:25px}.start-menu{width:100%;max-width:none}.menu-button{padding:10px 13px;min-height:47px}.hero{position:static;width:min(65%,320px);max-height:35vh;transform:none;align-self:center}.hero.background{position:static;width:100%;height:auto;max-height:40vh;object-fit:contain;transform:none}.hero-text{max-width:100%;margin:0}.tabpanel{padding:16px 10px}.tabs{padding:8px}.tab{min-height:42px;padding:9px 10px}.controls{height:52px}.media.embed iframe{min-height:380px}dialog{width:96vw}}
 @media(prefers-reduced-motion:no-preference){.menu-button,.tab{transition:background .12s}}
