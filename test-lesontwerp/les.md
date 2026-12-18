@@ -17,26 +17,26 @@ icoon: book-open
 ### Route 1
 In deze les leer je de basis van **Microsoft Word**.
 
-- Je kunt Word openen.
-- Je kunt een adres netjes invoeren.
-- Je kunt een document een bestandsnaam geven.
-- Je kunt je document bewaren en Word sluiten.
+- Je leert hoe je het programma **opent**.
+- Je leert je adres netjes **typen**.
+- Je leert hoe je een bestand een **naam** geeft.
+- Je leert je werk **opslaan** en het programma afsluiten.
 
 ### Route 2
-Je leert hoe je documenten op je computer organiseert.
+In deze les leer je hoe je documenten goed organiseert op de computer.
 
-- Je voegt extra informatie toe, bijvoorbeeld een **telefoonnummer**.
-- Je leert met de knop **Bladeren** een map vinden.
-- Je bewaart een document in een gekozen map.
-- Je controleert of het document goed is opgeslagen.
+- Je leert hoe je extra informatie, zoals een **telefoonnummer**, toevoegt aan een tekst.
+- Je leert navigeren op de computer met de knop **Bladeren**.
+- Je leert hoe je een bestand in een **specifieke map** opslaat.
+- Je leert hoe je zelf kunt **controleren** of je werk goed is bewaard.
 
 ### Route 3
-Je oefent met het uitleggen van digitale handelingen.
+In deze les leer je hoe je digitale stappen aan iemand anders uitlegt.
 
-- Je schrijft een begrijpelijke instructie in Word.
-- Je gebruikt de woorden **Locatie**, **Opslaan als** en **Map**.
-- Je beschrijft hoe je een document veilig kunt bewaren.
-- Je slaat je uitleg op in een opdrachtenmap.
+- Je leert een **duidelijke instructie** schrijven in Word.
+- Je leert belangrijke woorden gebruiken zoals **Locatie**, **Opslaan als** en **Map**.
+- Je leert stap voor stap uitleggen hoe je bestanden veilig bewaart.
+- Je oefent met het opslaan van documenten in een speciale **opdrachtenmap**.
 
 ## Moeilijke woorden
 pagina: woorden
@@ -57,33 +57,33 @@ type: tabs
 icoon: opdracht
 
 ### Route 1
-1. Start **Microsoft Word** op.
-2. Kies een leeg document.
-3. Typ een adres met straat, huisnummer, postcode en woonplaats. Je mag een oefenadres gebruiken.
-4. Open **Bestand** en kies **Opslaan als**.
-5. Noem het document **Mijn Adres**.
-6. Sluit Word met het kruisje rechtsboven.
-7. Laat aan je docent zien waar het document staat.
+1. **Open** het programma Microsoft Word.
+2. Klik op 'Leeg document'.
+3. **Typ** jouw adres op het witte blad (Straat, huisnummer, postcode en woonplaats).
+4. Ga linksboven naar **Bestand** en klik op **Opslaan als**.
+5. Geef het bestand de naam: **Mijn Adres**.
+6. **Sluit** Word af door op het kruisje (X) te klikken.
+7. Laat de docent zien dat je bestand is opgeslagen.
 
-**Hulp nodig?** Bekijk de uitlegvideo opnieuw.
+**Weet je niet meer hoe het moet?** Bekijk het filmpje nog een keer!
 
 ### Route 2
-1. Open Word en maak een nieuw document.
-2. Vul een adres en een telefoonnummer in; oefengegevens mogen ook.
-3. Kies **Bestand** en **Opslaan als**.
-4. Klik op **Bladeren** om een opslaglocatie te kiezen.
-5. Open de map die je docent heeft aangewezen.
-6. Bewaar het bestand als **Adres_Naam**, met je eigen naam in de bestandsnaam.
-7. Sluit Word en open het opgeslagen document opnieuw om te controleren of het gelukt is.
+1. **Open** Microsoft Word en start een nieuw document.
+2. **Typ** je volledige adres en ook je telefoonnummer.
+3. Klik op **Bestand** en daarna op **Opslaan als**.
+4. Nu moet je een plek kiezen. Klik op **Bladeren** (of Browse).
+5. Zoek de map die de docent heeft aangewezen (bijvoorbeeld de map 'Documenten' of 'Klas 1').
+6. Geef het bestand de naam: **Adres_Naam** (vul je eigen naam in).
+7. **Sluit** het programma en open het daarna nog één keer om te controleren of het er nog staat.
 
-**Een stap vergeten?** Bekijk de video nog eens.
+**Ben je een stap vergeten?** Kijk dan nog eens naar de instructievideo voor hulp.
 
 ### Route 3
-1. Maak een leeg document in Word.
-2. Schrijf een instructie voor iemand die niet weet hoe je een document opslaat.
-3. Gebruik de woorden **Bestand**, **Opslaan als**, **Locatie** en **Map**.
-4. Leg in de juiste volgorde uit hoe iemand voorkomt dat werk verloren gaat.
-5. Bewaar het bestand in de map die je docent heeft aangewezen met de naam **Uitleg_Opslaan**.
-6. Sluit Word en laat je instructie aan de docent lezen.
+1. **Open** Word en maak een nieuw document aan.
+2. Stel je voor: een vriend weet niet hoe je een tekst moet bewaren. **Schrijf een duidelijke uitleg** voor deze vriend.
+3. Gebruik in je tekst woorden zoals: *Bestand*, *Opslaan als*, *Locatie* en *Map*.
+4. Leg stap voor stap uit wat hij moet doen om zijn werk niet kwijt te raken.
+5. **Sla dit document op** in de map die de docent heeft aangewezen (bijvoorbeeld de map 'Documenten' of 'Klas 1') met de titel: **Uitleg_Opslaan**.
+6. **Sluit** Word en laat je tekst daarna aan de docent lezen.
 
-**Extra uitleg nodig?** Bekijk de instructievideo opnieuw.
+**Heb je extra hulp nodig bij de uitleg?** Bekijk het filmpje nog een keer om te zien wat de juiste stappen zijn.
