@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #FFC800, #FF8F1C
 module: Denken als een computer
 icoon: notebook-text
-link: https://xerte.summacollege.nl/play.php?template_id=17613#page1
+link: https://digiles.eu/test-lesontwerp/lesontwerp.html?les=denken-als-een-computer-programeer-de-robot.md#page1
 handleiding: https://xerte.summacollege.nl/play.php?template_id=17613#PG1765460811830
 
 ## Wat ga je leren?

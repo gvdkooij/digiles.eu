@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #008273, #47D7AC
 module: Digitale Veiligheid
 icoon: notebook-text
-link: https://xerte.summacollege.nl/play.php?template_id=17682#page1
+link: https://digiles.eu/test-lesontwerp/lesontwerp.html?les=digitale-veiligheid-multi-factor-authentificatie-m-f-a.md#page1
 handleiding: https://xerte.summacollege.nl/play.php?template_id=17682#page4
 
 ## Wat ga je leren?

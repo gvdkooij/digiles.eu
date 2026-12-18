@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #19E196, #008273
 module: Projecten
 icoon: notebook-text
-link: https://xerte.summacollege.nl/play.php?template_id=17626#page1
+link: https://digiles.eu/test-lesontwerp/lesontwerp.html?les=projecten-voorbereiding-mbo-examen-k0022.md#page1
 handleiding: https://xerte.summacollege.nl/play.php?template_id=17626#PG1765460811830
 
 ## Wat ga je leren?

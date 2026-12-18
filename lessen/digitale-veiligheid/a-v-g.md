@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #19E196, #008273
 module: Digitale Veiligheid
 afbeelding: assets/menu/wnntq3wg5.png
-link: https://xerte.summacollege.nl/play.php?template_id=17588#page1
+link: https://digiles.eu/test-lesontwerp/lesontwerp.html?les=digitale-veiligheid-a-v-g.md#page1
 handleiding: https://xerte.summacollege.nl/play.php?template_id=17588#page6
 beschikbaar: 2026-02-28
 

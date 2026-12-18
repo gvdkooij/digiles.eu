@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #9678DC, #F491C8
 module: Digitale Veiligheid
 afbeelding: assets/menu/x872ud5y8.png
-link: https://xerte.summacollege.nl/play.php?template_id=17655#page1
+link: https://digiles.eu/test-lesontwerp/lesontwerp.html?les=digitale-veiligheid-fakenews.md#page1
 handleiding: https://xerte.summacollege.nl/play.php?template_id=17655#PG1765460811830
 beschikbaar: 2026-04-02
 

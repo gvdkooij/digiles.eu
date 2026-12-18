@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #008273, #47D7AC
 module: Projecten
 icoon: book-open
-link: https://xerte.summacollege.nl/play.php?template_id=17654#page1
+link: https://digiles.eu/test-lesontwerp/lesontwerp.html?les=projecten-jaarboek-maken.md#page1
 handleiding: https://xerte.summacollege.nl/play.php?template_id=17654#PG1765460811830
 beschikbaar: 2026-03-12
 
