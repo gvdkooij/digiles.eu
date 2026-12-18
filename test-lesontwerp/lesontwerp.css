@@ -1,7 +1,7 @@
 :root{--purple:#20126e;--button:#372a7d;--pink:#dc1e50;--hover:#e34b73;--gray:#efefef;--border:#b5b5b5}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:#202020;background:#bfbfbf}
-body{font-size:clamp(17px,1.76vw,24px);line-height:1.55}
+body{font-size:clamp(17px,1.54vw,21px);line-height:1.55}
 [hidden]{display:none!important}
 .skip{position:fixed;top:-100px;left:1rem;background:#fff;color:var(--purple);padding:.5rem;z-index:5}
 .skip:focus{top:1rem}
