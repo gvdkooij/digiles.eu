@@ -16,6 +16,7 @@ main{min-height:0;flex:1;overflow:auto;padding:26px;outline:none;display:flex;fl
 .start-menu{position:relative;z-index:1;display:grid;align-content:start;gap:5px;width:min(40%,540px);min-width:0}
 .menu-button{font:inherit;line-height:1.25;color:#fff;text-decoration:none;background:var(--button);border:1px solid #e8e8ed;border-radius:10px;text-align:left;display:flex;align-items:center;gap:9px;min-height:50px;padding:8px 24px;cursor:pointer;box-shadow:3px 3px 0 #aaa;overflow-wrap:anywhere}
 .menu-button:hover,.menu-button:active{background:var(--hover)}
+.fa-menu-icon{font-size:1em;width:24px;flex:none;text-align:center;color:inherit}
 .menu-icon{width:24px;height:24px;object-fit:contain;flex:none;filter:brightness(0) invert(1)}
 .hero{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(43%,600px);max-height:87%;object-fit:contain;object-position:right center;pointer-events:none}
 .hero.background{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center}
@@ -48,7 +49,7 @@ blockquote{border-left:4px solid var(--purple);padding-left:1em;margin-left:0}
 .page-controls{display:flex;align-items:center;gap:14px}
 .controls button{border:0;color:var(--pink);background:transparent;font:inherit;cursor:pointer;line-height:1;display:grid;place-items:center;min-width:26px;min-height:26px;padding:0}
 .controls .info{font-size:27px;font-weight:bold}.controls .home{font-size:27px;font-weight:bold}
-.controls .arrow{color:white;background:var(--pink);border-radius:50%;font-size:29px;height:26px;width:26px;font-weight:bold;line-height:20px}
+.controls .arrow{color:var(--pink);background:transparent;font-size:26px;height:26px;width:26px;line-height:1}
 .controls button:disabled{opacity:.35;cursor:default}
 .controls button:hover:not(:disabled){filter:brightness(.8)}
 button:focus-visible,a:focus-visible{outline:3px solid #1b79cc;outline-offset:3px}
