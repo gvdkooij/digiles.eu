@@ -83,20 +83,49 @@ function contactCard(){
  el.addEventListener("click",e=>{if(!b.contains(e.target))b.click()});
  return el;
 }
-function openContact(info){
- const content=make("div","contact-info");
- const paragraph=text=>make("p","",text);
- const email=()=>{const a=make("a","",info.email);a.href="mailto:"+info.email;return a};
- const contact=paragraph("Vragen, opmerkingen of suggesties over het oorspronkelijke lesmateriaal? Neem contact op met de makers via ");contact.append(email(),document.createTextNode("."));
- const attribution=paragraph("Het oorspronkelijke lesmateriaal is ontwikkeld door "+info.makers+". Het wordt gratis aangeboden voor educatief gebruik onder de licentie ");
- const license=make("strong","","CC BY-NC-SA");attribution.append(license,document.createTextNode(" (Naamsvermelding – NietCommercieel – GelijkDelen)."));
- const list=make("ul");
- for(const [label,body] of [["Naamsvermelding","Vermeld bij gebruik en verspreiding altijd de oorspronkelijke makers: "+info.makers+"."],["Niet-commercieel","Het materiaal is bedoeld voor gebruik binnen scholen en onderwijsinstellingen, niet voor commerciële doeleinden of verkoop met winstoogmerk."],["GelijkDelen","Deel aangepaste of afgeleide versies onder dezelfde licentievoorwaarden."]]){
-  const li=make("li");li.append(make("strong","",label+": "),document.createTextNode(body));list.append(li)
+// Contact text is editable in contact.md. Render its Markdown as safe DOM nodes.
+function contactInline(target,text){
+ const pattern=/(\[([^\]\n]+)\]\(([^)\n]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*)/g;
+ let offset=0;
+ for(const m of text.matchAll(pattern)){
+  target.append(document.createTextNode(text.slice(offset,m.index)));
+  if(m[2]!==undefined){
+   let url;try{url=new URL(m[3],location.href)}catch{}
+   if(url&&["http:","https:","mailto:"].includes(url.protocol)&&!url.username&&!url.password){
+    const a=make("a","",m[2]);a.href=url.href;
+    if(url.protocol!=="mailto:"&&url.origin!==location.origin){a.target="_blank";a.rel="noopener noreferrer"}
+    target.append(a);
+   }else target.append(document.createTextNode(m[2]));
+  }else if(m[4]!==undefined)target.append(make("strong","",m[4]));
+  else target.append(make("em","",m[5]));
+  offset=m.index+m[0].length;
  }
- const source=paragraph("Het lesmateriaal bevat ook externe bronnen. Heb je vragen over de bronvermelding of rechten op materiaal, neem dan contact op via ");source.append(email(),document.createTextNode("."));
- content.append(make("h3","","Over het lesmateriaal"),contact,attribution,list,make("h3","","Disclaimer"),paragraph("Het lesmateriaal is zorgvuldig samengesteld, maar kan fouten bevatten of verouderde links hebben. Gebruik is op eigen verantwoordelijkheid."),make("h3","","Bronvermelding"),source);
+ target.append(document.createTextNode(text.slice(offset)));
+}
+function contactMarkdown(markdown){
+ const fragment=document.createDocumentFragment();
+ let paragraph=[],list=null,listTag="";
+ const flush=()=>{if(paragraph.length){const p=make("p");contactInline(p,paragraph.join(" "));fragment.append(p);paragraph=[]}};
+ for(const raw of markdown.replace(/^\uFEFF/,"").split(/\r?\n/)){
+  const line=raw.trim(),heading=line.match(/^#{1,6}\s+(.+)$/),bullet=line.match(/^[-*+]\s+(.+)$/),numbered=line.match(/^\d+[.)]\s+(.+)$/);
+  if(!line){flush();list=null;continue}
+  if(heading){flush();list=null;const el=make("h3");contactInline(el,heading[1]);fragment.append(el);continue}
+  if(bullet||numbered){
+   flush();const tag=bullet?"ul":"ol";
+   if(!list||listTag!==tag){list=make(tag);listTag=tag;fragment.append(list)}
+   const li=make("li");contactInline(li,(bullet||numbered)[1]);list.append(li);continue
+  }
+  list=null;paragraph.push(line);
+ }
+ flush();return fragment;
+}
+async function openContact(info){
+ const content=make("div","contact-info");content.append(make("p","","Contactgegevens laden…"));
  showModal(info.titel||"Contact",content);
+ try{
+  const markdown=await get(new URL("contact.md",location.href));
+  if(content.isConnected)content.replaceChildren(contactMarkdown(markdown));
+ }catch(e){if(content.isConnected)content.replaceChildren(make("p","","De contactgegevens konden niet worden geladen. Probeer het opnieuw."))}
 }
 function card(item,depth){
  const top=depth===0&&item.dir,el=make(top?"a":"article","card"+(top?" topic":""));
