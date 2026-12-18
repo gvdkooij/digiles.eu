@@ -4,5 +4,5 @@ volgorde: 120
 kleur: #FFC800, #FF8F1C
 module: Word (de basis)
 icoon: notebook-text
-link: https://xerte.summacollege.nl/play.php?template_id=17528#page1
+link: https://digiles.eu/test-lesontwerp/lesontwerp.html?les=word-de-basis-eindoefening.md#page1
 beschikbaar: 2026-02-05

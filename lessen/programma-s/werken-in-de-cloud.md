@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #F491C8, #DC1E50
 module: Programma's
 icoon: cloud
-link: https://xerte.summacollege.nl/play.php?template_id=17635#page1
+link: https://digiles.eu/test-lesontwerp/lesontwerp.html?les=werken-in-de-cloud.md#page1
 handleiding: https://xerte.summacollege.nl/play.php?template_id=17635#PG1765460811830
 beschikbaar: 2026-03-18
 
