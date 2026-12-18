@@ -20,8 +20,8 @@ nav a{color:var(--indigo);text-decoration:none;font-weight:700}
 .grid.detail{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid.parts{grid-template-columns:repeat(4,minmax(0,1fr))}
 .card{display:flex;flex-direction:column;min-height:190px;padding:20px;border-radius:clamp(12px,3vw,22px);color:white;box-shadow:0 8px 20px #0002;overflow-wrap:anywhere;transition:transform .15s,box-shadow .15s}
-.grid.detail>.card,.grid.parts>.card{min-height:0;align-self:start}
-.grid.detail>.card .buttons,.grid.parts>.card .buttons{margin-top:0}
+.grid.detail>.card,.grid.parts>.card{min-height:0;align-self:stretch}
+.grid.detail>.card .buttons,.grid.parts>.card .buttons{margin-top:auto}
 .card.topic{min-height:184px;text-decoration:none}
 .card.topic .btn{min-height:36px;padding:8px 16px;justify-content:space-between;font:600 14px/20px "Open Sans",Arial,sans-serif}
 .card.topic .btn svg{width:16px;height:16px;flex:none}
