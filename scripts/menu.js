@@ -76,7 +76,13 @@ function card(item,depth){
  el.style.background="linear-gradient(135deg,"+color(item).join(",")+")";
  const pict=icon(item);if(pict)el.append(pict);
  el.append(make("h2","",item.titel));if(item.omschrijving)el.append(make("p","",item.omschrijving));
- if(top){el.append(make("div","buttons", "Bekijk lessen →"));return el}
+ if(top){
+  const buttons=make("div","buttons"),label=make("span","btn");
+  label.append(make("span","","Ga naar de lessen"));
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","2");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");svg.setAttribute("aria-hidden","true");
+  const arrow=document.createElementNS(svg.namespaceURI,"path");arrow.setAttribute("d","M4 12h15m-7-7 7 7-7 7");svg.append(arrow);label.append(svg);buttons.append(label);el.append(buttons);return el
+ }
  const buttons=make("div","buttons");
  if(config.functionaliteiten.leerdoelen&&item.doelen)buttons.append(goals(item));
  if(item.dir)buttons.append(button(href(item.path),"Start de les →"));
@@ -105,6 +111,8 @@ async function init(){
  config=JSON.parse(await get(new URL("config.json",location.href)));
  if(config.ontwerp.menu!=="klassiek")throw Error("Dit menuontwerp is nog niet beschikbaar. Kies klassiek in config.json.");
  document.querySelector("#site-titel").textContent=config.website.naam;
+ const update=document.querySelector("#laatste-update");
+ if(update&&config.website.laatsteUpdate){update.textContent="Laatste update: "+config.website.laatsteUpdate;update.hidden=false}
  window.addEventListener("hashchange",render);await render();
 }
 init().catch(e=>{status.hidden=false;status.textContent=e.message});

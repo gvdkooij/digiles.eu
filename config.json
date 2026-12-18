@@ -1,5 +1,5 @@
 {
-  "website": { "naam": "Lessen digitale vaardigheden" },
+  "website": { "naam": "Lessen digitale vaardigheden", "laatsteUpdate": "18-12-2026" },
   "ontwerp": { "menu": "klassiek", "lesontwerp": "huidig" },
   "functionaliteiten": {
     "leerdoelen": true,
