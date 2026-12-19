@@ -2,6 +2,17 @@
 Deze ontwikkelversie is gebaseerd op het openbare lesmenu van https://digiles.nu/lessen/ (inventarisatie 18 december 2026).
 De site werkt zonder database, PHP, npm-build of API. De aaPanel-webhook hoeft niet te veranderen.
 
+## Herkomst, makers en licentie
+
+Het oorspronkelijke lesmateriaal van Digiles is gemaakt door **Rik Santegoets en Waldo van Hemert**.
+
+- **Oorspronkelijke website:** [digiles.nu/lessen](https://digiles.nu/lessen/)
+- **Licentie van het oorspronkelijke lesmateriaal:** [Creative Commons Naamsvermelding – NietCommercieel – GelijkDelen (CC BY-NC-SA)](https://creativecommons.org/share-your-work/cclicenses/)
+
+Digiles.eu is een bewerkte versie van dat lesmateriaal. Bij gebruik, aanpassing en verspreiding van het materiaal moeten de oorspronkelijke makers en bron worden vermeld; commercieel gebruik is niet toegestaan en bewerkingen moeten onder dezelfde licentie worden gedeeld.
+
+De vermelding betreft het lesmateriaal van Digiles. Extern lesmateriaal, logo's, afbeeldingen en andere onderdelen van derden kunnen eigen licentievoorwaarden hebben. Raadpleeg daarvoor de betreffende bron.
+
 ## Menu beheren
 - `index.html` is de ingang; `test-lesontwerp/lesontwerp.html` is de viewer voor samengevoegde lessen. Het bestaande `lesontwerp.html` blijft beschikbaar voor het oorspronkelijke formaat.
 - `config.json` bevat de sitekop, het menuontwerp (voorlopig alleen `klassiek`), opties voor leerdoelen en docentenhandleidingen en uitgesloten mappen.
