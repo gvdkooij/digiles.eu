@@ -63,7 +63,7 @@ async function scan(){
  const cfg=JSON.parse(await get(new URL('config.json',location.href)));for(const name of cfg.lessen?.uitgeslotenMappen||[])closed.add(name.toLowerCase());
  const groups=[],failures=[];
  async function walk(path,folder,depth=0){if(depth>32)throw Error('Te diepe mappenstructuur');let entries;try{entries=await listing(path);}catch(e){failures.push(e.message);return;}
- const settled=await Promise.allSettled(entries.map(readEntry));const items=[];for(const r of settled){if(r.status==='fulfilled'){if(!hidden(r.value))items.push(r.value);}else failures.push(r.reason.message);}
+ const settled=await Promise.allSettled(entries.map(readEntry));const items=[];for(const r of settled){if(r.status==='fulfilled'){if(!hidden(r.value)&&!['nee','false'].includes(r.value.aftekenlijst?.toLowerCase()))items.push(r.value);}else failures.push(r.reason.message);}
  items.sort(sort);
  // Directe lesbestanden één tabel per map; dieper gelegen modules krijgen een eigen tabel.
  let pending=[];

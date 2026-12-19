@@ -63,6 +63,7 @@ Maak een map.
 
 Voor een Xerte-les: voeg `link: https://...` toe in de kop; voor een handleiding `handleiding: https://...`.
 Met `zichtbaar: nee` kan een map of les ook buiten het archief worden verborgen.
+Met `aftekenlijst: nee` blijft een les zichtbaar in het menu, maar wordt deze weggelaten uit de automatisch gegenereerde aftekenlijst. Zet deze instelling in de kop met menugegevens, vóór de eerste sectie. Gebruik dit in `map.md` om een hele map inclusief onderliggende lessen uit de aftekenlijst te houden. Zonder deze instelling worden zichtbare lessen standaard opgenomen.
 
 ## Les aanpassen
 Open het juiste `.md`-bestand direct in de betreffende map onder `lessen/`. Boven `<!-- lesinhoud -->` staan de menugegevens en eventuele samenvatting voor de tegel; eronder staan de lestitel, routes, opdrachten, video's en andere lesinhoud. Laat de scheidingsregel staan. Externe onderdelen blijven gewone `link:`-verwijzingen. Oude testviewerlinks met alleen een bestandsnaam worden automatisch naar het juiste samengevoegde bestand geleid via `test-lesontwerp/leskoppelingen.json`.

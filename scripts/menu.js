@@ -22,7 +22,7 @@ async function get(url){const res=await fetch(url,{cache:"no-cache"});if(!res.ok
 function parse(text){
  const parts=text.split(/^<!-- lesinhoud -->[ \t]*$/m,2),hasLesson=parts.length===2;
  const lines=parts[0].replace(/^\uFEFF/,"").trimStart().split(/\r?\n/);const title=lines.shift()?.match(/^#\s+(.+)$/)?.[1]?.trim();if(!title)throw Error("Titel ontbreekt");
- const data={titel:title,hasLesson}, fields=new Set(["module","cursus","volgorde","kleur","icoon","afbeelding","alt","omschrijving","link","handleiding","beschikbaar","zichtbaar"]);
+ const data={titel:title,hasLesson}, fields=new Set(["module","cursus","volgorde","kleur","icoon","afbeelding","alt","omschrijving","link","handleiding","beschikbaar","zichtbaar","aftekenlijst"]);
  let i=0;for(;i<lines.length;i++){if(!lines[i].trim())continue;const m=lines[i].match(/^([a-z]+):\s*(.*)$/i);if(!m||!fields.has(m[1].toLowerCase()))break;data[m[1].toLowerCase()]=m[2].trim()}
  // Extract the entire section, not just its first paragraph.
  const section=lines.slice(i).join("\n").split(/^##\s+/m).find(x=>x.startsWith("Wat ga je leren?"));
