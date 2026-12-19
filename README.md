@@ -71,7 +71,7 @@ Open http://localhost:8000. Zonder geldige maplijst geeft het menu een duidelijk
 De bestaande robots-meta is uitgebreid naar beide HTML-ingangen; `robots.txt` vraagt crawlers weg te blijven. Voor alle bestandstypen, ook Markdown, voeg desgewenst op de server `add_header X-Robots-Tag "noindex, nofollow, noarchive" always;` toe aan de toepasselijke Nginx-location(s). Robots-instellingen zijn geen garantie tegen indexering; gebruik authenticatie als toegang daadwerkelijk beperkt moet zijn. De bestaande serverauthenticatie is niet gewijzigd.
 
 ## Inventarisatie
-7 hoofdcategorieën, 10 submappen, 71 directe lesbestanden (59 onderdelen en 12 losse lessen), 71 startlinks en 68 docentenhandleidingen. Titels, volgorde en links komen uit het originele openbare menu. 68 actieve lessen bevatten nu hun volledige Markdown-lesinhoud in dezelfde lesmap; 3 externe onderdelen verwijzen rechtstreeks door.
+7 hoofdcategorieën, 10 submappen, 71 directe lesbestanden (59 onderdelen en 12 losse lessen), 71 startlinks en 68 docentenhandleidingen. Titels, volgorde en links komen uit het originele openbare menu. 69 actieve onderdelen bevatten nu hun volledige Markdown-lesinhoud in dezelfde lesmap; 2 externe onderwerpkiezers verwijzen rechtstreeks door.
 
 ## Terugzetten
 `backup-2026-12-18` verwijst naar de oorspronkelijke main-commit `58be609feaa3abbf0c146b19bc796712ba2bea91`. De nieuwe versie staat op `herbouw-klassiek`; merge pas na goedkeuring. Behoud de webhook gericht op main.
