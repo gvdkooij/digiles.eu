@@ -34,7 +34,7 @@ Oefening (HTML/JavaScript)
     -> Microsoft Lists / SharePoint of Excel Online in het schoolaccount
 ```
 
-Gedeelde interface, geïnstalleerd op de VPS en in deze repository. De Microsoft-bestemming is nog niet operationeel:
+Gedeelde interface, geïnstalleerd op de VPS en in deze repository. De Microsoft-bestemming is getest met fictieve gegevens; productie is nog niet ingeschakeld:
 
 - `/js/digiles-results.js`: herbruikbare JavaScript-client zonder geheimen.
 - `/api/results.php`: gedeeld PHP-endpoint voor validatie en beveiligde doorgifte.
@@ -56,7 +56,7 @@ await DigilesResults.submit({
 ```
 
 - Controleer bij iedere integratiewijziging of de gedeelde client, het endpoint en de ontvangende flow al bestaan en overeenkomen. Hergebruik de werkelijke interface; pas dit document aan als de definitieve interface afwijkt.
-- De eerdere proef met de Teams-webhooktrigger van Power Automate en Excel Online is geslaagd met fictieve gegevens. De proefstroom is daarna uitgezet. De lokale VPS-verbinding van PHP naar de geïsoleerde relay is inmiddels getest (HTTP 503 zoals bedoeld zolang de configuratie uitstaat). Een eenmalige, door de beheerder goedgekeurde fictieve HTTPS-test vanaf de VPS naar de Teams-webhook is geslaagd: alle acht velden zijn daadwerkelijk in `Digiles-testresultaten.xlsx` opgeslagen. De testflow is daarna weer uitgezet en de publieke relay bleef uit. De productieflow, Microsoft List, authenticatie en live doorgifte door de publieke relay zijn nog niet getest. Zie `scripts/digiles-results.md`.
+- De Teams-webhooktrigger en Excel Online zijn getest met fictieve gegevens. Op 20 december is ook de volledige route PHP → private Unix-socketrelay → Microsoft 365 → Excel `Digiles-testresultaten.xlsx` succesvol getest met de nieuwe velden (vier cijfers als tekst, laptopnummer; negen velden in totaal). De proefstroom en publieke relay zijn daarna weer uitgeschakeld. Voor productie moeten toegangscontrole, log-/WAF-controle, flowvalidatie en eventuele toestemming worden afgehandeld. Zie `scripts/digiles-results.md`.
 - Gebruik alleen de daadwerkelijk beschikbare licenties, connectoren en machtigingen van het schoolaccount. Omzeil geen DLP-, tenant-, authenticatie- of licentiebeperkingen. Gebruik een webhook met instelling Anyone uitsluitend indien schoolbeleid en risico's dat toestaan; de volledige webhook-URL is een geheim en de webhook biedt op zichzelf geen betrouwbare identificatie van een student.
 - Valideer server-side alle gegevens, typen, lengtes en toegestane oefening-ID's; beperk verzoekgrootte en frequentie en bescherm tegen misbruik, vervalsing, replay en waar toepasselijk CSRF. Gebruik passende toegangscontrole; CORS of een verborgen URL is geen authenticatie. Controleer TLS-certificaten, beperk uitgaande bestemmingen tot vooraf geconfigureerde Microsoft-endpoints en stel time-outs in.
 - Vraag expliciete toestemming voordat een werkelijke flow wordt aangezet, er echte gegevens worden opgeslagen of een productie-integratie wordt geactiveerd. Controleer eerst of de verwerking en bestemming binnen het schoolbeleid zijn toegestaan.
