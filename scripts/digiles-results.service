@@ -1,0 +1,32 @@
+[Unit]
+Description=Digiles private Microsoft 365 results relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+SupplementaryGroups=www
+RuntimeDirectory=digiles-results
+RuntimeDirectoryMode=0755
+LoadCredential=microsoft365.json:/etc/digiles/secrets/microsoft365.json
+ExecStart=/usr/bin/python3 -I /opt/digiles-results/relay.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+InaccessiblePaths=/www
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+UMask=0077
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target
