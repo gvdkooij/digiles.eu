@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="nl">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaasjacht – Digiles</title>
+<meta name="description" content="Stuur de muis met je cursor en vang vijf kaasjes.">
+<style>
+*{box-sizing:border-box} :root{font-family:ui-rounded,"Nunito",system-ui,-apple-system,sans-serif;color:#302b24;background:#f8f2e7}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 5%,#fffdf7,#f3e5d1);display:flex;flex-direction:column;align-items:center}
+button{font:inherit;cursor:pointer} button:focus-visible{outline:3px solid #296d59;outline-offset:3px}
+main{width:min(1200px,100%);padding:24px 28px 18px;display:flex;flex-direction:column;gap:14px;min-height:100dvh}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:53px;height:53px;border:2px solid #e8ad39;border-radius:16px;background:#ffdd75;display:grid;place-items:center;box-shadow:0 3px 0 #e6ac37;font-size:30px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-1.6px;margin:0;font-weight:900} .sub{font-size:14px;color:#78654d;margin:6px 0 0;font-weight:650}
+.controls{display:flex;align-items:center;gap:8px}.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#fffdf6;border:1px solid #ded0b8;padding:11px 15px;border-radius:12px;font-weight:750;color:#45382a;box-shadow:0 2px 0 #e3d6c3}
+.btn:hover{background:#ffefd0}.btn:active{transform:translateY(2px);box-shadow:none}.btn span{font-size:20px;line-height:1}
+.status{background:#fffaf0;border:1px solid #e1d3bb;border-radius:16px;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:0 3px 10px #6b4c1710}
+.instruction{font-weight:770;font-size:clamp(15px,2vw,18px)}.instruction small{display:block;color:#796b59;font-size:14px;font-weight:500;margin-top:3px}.score{display:flex;gap:14px;align-items:center;white-space:nowrap} .pieces{display:flex;gap:5px}.piece{width:26px;height:26px;opacity:.24;filter:grayscale(1);transition:transform .25s,opacity .2s,filter .2s}.piece.filled{opacity:1;filter:none;animation:pop .35s ease-out}.count{font-size:20px;font-weight:900;color:#a26900}.count em{font-size:14px; font-style:normal;color:#9c8b73;font-weight:700}
+@keyframes pop{50%{transform:scale(1.45) rotate(-12deg)}}
+.arena{position:relative;overflow:hidden;border:5px solid #8a5838;border-radius:24px;background:#f2d89e;box-shadow:0 7px 0 #593c29,0 16px 33px #5d442a27;min-height:0;flex:1;isolation:isolate;display:grid;place-items:center}
+canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 200px);min-height:280px;object-fit:fill;touch-action:none;cursor:none}
+.hint{position:absolute;z-index:2;pointer-events:none;left:50%;bottom:22px;transform:translateX(-50%);background:#fffdf1f0;border:1px solid #c99756;border-radius:40px;padding:12px 20px;font-weight:750;text-align:center;max-width:90%;width:max-content;box-shadow:0 4px 14px #5a312326;transition:opacity .25s}.hint.hidden{opacity:0}
+.win{position:absolute;inset:0;background:#3c2b1f66;backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;z-index:3}.win[hidden]{display:none}.win-card{background:#fffbee;border:4px solid #f4bc3e;border-radius:28px;padding:32px 38px;text-align:center;box-shadow:0 12px 30px #34200744;max-width:440px;width:100%;animation:arrive .35s ease-out}.win-card .trophy{font-size:64px;line-height:1}.win-card h2{margin:12px 0 7px;font-size:36px;letter-spacing:-1px}.win-card p{color:#675a45;font-size:17px;margin:0 0 24px}.play{border:0;border-bottom:4px solid #23664f;border-radius:15px;background:#378c6d;color:#fff;padding:14px 28px;font-size:18px;font-weight:850;width:100%}.play:hover{background:#287b5e}
+@keyframes arrive{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+footer{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#847058;padding:2px 3px 0;font-weight:600}
+@media(max-width:650px){main{padding:14px 10px;gap:10px} .logo{width:44px;height:44px;font-size:25px} .controls{gap:4px}.btn{padding:8px 10px}.btn .blabel{display:none}.status{padding:10px 12px;gap:5px}.instruction small{font-size:12px}.score{gap:5px}.pieces{gap:1px}.piece{width:19px;height:19px}.count{font-size:16px}.count em{display:none}.arena{border-width:3px;border-radius:15px}canvas{height:100%;max-height:none;min-height:380px}.hint{font-size:14px;bottom:15px}footer{font-size:12px}.win-card{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><div class="logo" aria-hidden="true">🧀</div><div><h1>Kaasjacht</h1><p class="sub">Oefenen met de muis of het touchpad</p></div></div><div class="controls"><button class="btn" id="sound" aria-label="Geluid aanzetten" aria-pressed="false"><span id="soundIcon">🔇</span><span class="blabel" id="soundText">Geluid uit</span></button><button class="btn" id="reset" aria-label="Opnieuw beginnen"><span>↻</span><span class="blabel">Opnieuw</span></button></div></header>
+<section class="status"><div class="instruction">Help de muis alle kaas te vinden!<small>Beweeg je cursor. Je hoeft niet te klikken.</small></div><div class="score" aria-live="polite"><div class="pieces" id="pieces" aria-hidden="true"></div><div class="count"><span id="count">0</span>/5 <em>kaasjes</em></div></div></section>
+<div class="arena" id="arena"><canvas id="game" aria-label="Speelveld met een muis en vijf stukken kaas. Beweeg je cursor of vinger om de muis te sturen."></canvas><div class="hint" id="hint">Beweeg je cursor naar een stukje kaas!</div>
+<div class="win" id="win" hidden><div class="win-card"><div class="trophy" aria-hidden="true">🏆</div><h2>Goed gedaan!</h2><p>De muis heeft alle 5 kaasjes opgegeten!</p><button class="play" id="replay">Nog een keer spelen</button></div></div></div>
+<footer><span>Digiles · Muisvaardigheid</span><span>Verzamel 5 stukken kaas</span></footer>
+</main>
+<script src="../bridge.js" data-game="kaasjacht"></script>
+<script>
+'use strict';
+const canvas=document.getElementById('game'), ctx=canvas.getContext('2d'), arena=document.getElementById('arena');
+const count=document.getElementById('count'), pieces=document.getElementById('pieces'), hint=document.getElementById('hint'), win=document.getElementById('win');
+const W=1120,H=650;
+let mouse,target,cheeses,particles,score,won,active,angle,last=0,phase=0,sound=false,audio,finishTime=0;
+const icon='<svg viewBox="0 0 32 32" width="100%" height="100%"><path d="M3 15 15 3 29 13 29 26 3 26Z" fill="#ffce50" stroke="#ad731c" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 15 29 13 29 26 3 26Z" fill="#f3a92b" stroke="#ad731c" stroke-width="1.2"/><g fill="#ce8421"><ellipse cx="12" cy="21" rx="3" ry="2.5"/><ellipse cx="23" cy="18" rx="2.4" ry="2"/><ellipse cx="18" cy="10" rx="2.6" ry="1.7"/></g></svg>';
+pieces.innerHTML=Array.from({length:5},()=>'<div class="piece">'+icon+'</div>').join('');
+const initial=[{x:170,y:130},{x:550,y:118},{x:935,y:180},{x:300,y:475},{x:820,y:490}];
+function reset(){mouse={x:560,y:325};target={x:560,y:325};angle=-Math.PI/2;cheeses=initial.map(p=>({...p,eaten:false}));particles=[];score=0;won=false;active=false;finishTime=0;win.hidden=true;hint.classList.remove('hidden');updateScore();}
+function updateScore(){count.textContent=score;[...pieces.children].forEach((el,i)=>el.classList.toggle('filled',i<score));}
+function ellipse(x,y,rx,ry,c){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();}
+function path(pts,fill,stroke,width=1){ctx.beginPath();ctx.moveTo(...pts[0]);for(const p of pts.slice(1))ctx.lineTo(...p);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineJoin='round';ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+function round(x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();}
+function line(x1,y1,x2,y2,c,w=1){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke();}
+function background(){
+ const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#f8e6bb');g.addColorStop(1,'#eac48b');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const tw=140,th=130;
+ for(let r=0;r<5;r++)for(let c=0;c<8;c++){let x=c*tw,y=r*th;ctx.fillStyle=(r+c)%2?'#ffffff0d':'#ac6b2610';ctx.fillRect(x,y,tw,th);ctx.strokeStyle='#c0995c55';ctx.lineWidth=2;ctx.strokeRect(x,y,tw,th);line(x+4,y+4,x+tw-4,y+4,'#fff5cf70',2);}
+ // Soft golden light and edge trim.
+ const light=ctx.createRadialGradient(320,80,40,360,140,800);light.addColorStop(0,'#fff8d66b');light.addColorStop(1,'#fff8d600');ctx.fillStyle=light;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#b7844e80';ctx.lineWidth=18;ctx.strokeRect(0,0,W,H);
+ ctx.strokeStyle='#fff0c096';ctx.lineWidth=2;ctx.strokeRect(14,14,W-28,H-28);
+ // Decorative edge details, outside the playing area.
+ for(const x of [36,W-36])for(const y of [35,H-35]){ellipse(x,y,8,7,'#c7985f55');ellipse(x,y-1,4,4,'#fff0c688');}
+}
+function cheese(x,y,i){
+ ctx.save();ctx.translate(x,y+Math.sin(phase*2+i)*3);
+ ellipse(1,23,42,12,'#80502026');
+ ctx.scale(1.04,1.04);
+ ctx.strokeStyle='#ffffffaa';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,44,0,Math.PI*2);ctx.stroke();
+ path([[-34,-7],[-8,-34],[35,-10],[35,20],[-34,20]],'#ffc743','#a76927',2.5);
+ path([[-34,-7],[-8,-34],[35,-10]],'#ffe48b','#b47726',2);
+ path([[-34,-7],[35,-10],[35,20],[-34,20]],'#f7b02f','#b47726',2);
+ path([[35,-10],[45,-4],[45,14],[35,20]],'#d88b22','#b47726',2);
+ for(const [a,b,rx,ry] of [[-18,6,6,4],[12,10,7,5],[25,-1,4,3],[-1,-19,7,3]]){ellipse(a,b,rx,ry,'#cc8827');ellipse(a,b+1,rx*.75,ry*.65,'#d9952c');}
+ line(-30,-4,30,-7,'#fff0ad',2.5);
+ ctx.restore();
+}
+function mouseArt(moving){
+ ctx.save();ctx.translate(mouse.x,mouse.y);ctx.rotate(angle);
+ const walk=moving?Math.sin(phase*16)*5:0;
+ ellipse(-5,9,38,26,'#5b40242d');
+ // Wiggling tail
+ ctx.beginPath();ctx.moveTo(-26,0);ctx.bezierCurveTo(-48,0,-53,17+walk,-70,8-walk/2);ctx.strokeStyle='#7d6268';ctx.lineCap='round';ctx.lineWidth=8;ctx.stroke();ctx.strokeStyle='#cfa3a8';ctx.lineWidth=5;ctx.stroke();
+ for(const [x,y,z] of [[-17,-15,walk],[-17,15,-walk],[11,-14,-walk],[11,14,walk]])ellipse(x+z,y,11,7,'#b4979e');
+ ctx.beginPath();ctx.ellipse(-5,0,35,23,0,0,Math.PI*2);const coat=ctx.createLinearGradient(0,-24,0,24);coat.addColorStop(0,'#a9a7ad');coat.addColorStop(.55,'#8e8995');coat.addColorStop(1,'#716a7a');ctx.fillStyle=coat;ctx.fill();ctx.strokeStyle='#625b6c';ctx.lineWidth=2;ctx.stroke();
+ ellipse(-9,-7,15,7,'#d4d0d44a');
+ // ears sitting on head
+ ellipse(11,-20,14,14,'#786f82');ellipse(11,20,14,14,'#786f82');ellipse(11,-20,10,10,'#edb1bd');ellipse(11,20,10,10,'#edb1bd');
+ ctx.beginPath();ctx.moveTo(6,-16);ctx.bezierCurveTo(23,-22,35,-11,42,0);ctx.bezierCurveTo(35,11,23,22,6,16);ctx.bezierCurveTo(-2,8,-2,-8,6,-16);ctx.fillStyle='#a5a1aa';ctx.fill();ctx.strokeStyle='#746b7b';ctx.lineWidth=1.6;ctx.stroke();
+ for(const s of [-1,1]){ellipse(25,7*s,4.8,4.8,'#2c2731');ellipse(26.5,8*s-1.6,1.6,1.6,'#fff');for(let j=0;j<3;j++)line(34,5*s,45+j*2,(12+j*4)*s,'#675d6a',1.25);}
+ ellipse(41,0,5.7,4.6,'#a75168');ellipse(42,-1.2,2,1.5,'#f7b8bf');ctx.restore();
+}
+function spark(x,y){for(let i=0;i<18;i++){let a=Math.random()*Math.PI*2,s=50+Math.random()*180;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.65+Math.random()*.4,size:3+Math.random()*5,color:['#fff9ce','#ffc342','#f39b2c','#fff'][i%4]});}}
+function playSound(final){if(!sound)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume();const notes=final?[523,659,784,1047]:[650,880];notes.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.09;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.2);});}catch{}}
+function cursor(){if(!active||won)return;ctx.beginPath();ctx.arc(target.x,target.y,12,0,Math.PI*2);ctx.strokeStyle='#fffef4';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#846542';ctx.lineWidth=2;ctx.stroke();ellipse(target.x,target.y,3.8,3.8,'#805e37');}
+function frame(t){let dt=Math.min((t-last)/1000||0,.05);last=t;phase+=dt;
+ let moving=false;
+ if(active&&!won){let dx=target.x-mouse.x,dy=target.y-mouse.y,d=Math.hypot(dx,dy);if(d>2){let desired=Math.atan2(dy,dx),delta=Math.atan2(Math.sin(desired-angle),Math.cos(desired-angle));angle+=delta*Math.min(1,dt*17);let step=Math.min(d,260*dt);mouse.x+=dx/d*step;mouse.y+=dy/d*step;moving=true;}
+ for(const c of cheeses){if(!c.eaten&&Math.hypot(mouse.x-c.x,mouse.y-c.y)<49){c.eaten=true;score++;spark(c.x,c.y);updateScore();playSound(score===5);if(score===5){won=true;finishTime=t+450;}}}}
+ background();cheeses.forEach((c,i)=>{if(!c.eaten)cheese(c.x,c.y,i);});mouseArt(moving);
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=140*dt;p.life-=dt;ctx.globalAlpha=Math.max(0,Math.min(1,p.life*2));ellipse(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);cursor();
+ if(won&&finishTime&&t>=finishTime){finishTime=0;win.hidden=false;window.training.finish({score,max:5,success:true,unit:'kaasjes'},'replay');document.getElementById('replay').focus();}
+ requestAnimationFrame(frame);
+}
+function input(e){if(won)return;const r=canvas.getBoundingClientRect();target.x=Math.max(46,Math.min(W-46,(e.clientX-r.left)/r.width*W));target.y=Math.max(45,Math.min(H-45,(e.clientY-r.top)/r.height*H));active=true;hint.classList.add('hidden');}
+canvas.addEventListener('pointermove',input);canvas.addEventListener('pointerdown',input);canvas.addEventListener('pointerleave',()=>{active=false;target={...mouse};});canvas.addEventListener('pointercancel',()=>{active=false;target={...mouse};});
+document.getElementById('reset').addEventListener('click',reset);document.getElementById('replay').addEventListener('click',reset);
+document.getElementById('sound').addEventListener('click',e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',String(sound));e.currentTarget.setAttribute('aria-label',sound?'Geluid uitzetten':'Geluid aanzetten');document.getElementById('soundIcon').textContent=sound?'🔊':'🔇';document.getElementById('soundText').textContent=sound?'Geluid aan':'Geluid uit';if(sound)playSound(false);});
+function size(){const dpr=Math.min(window.devicePixelRatio||1,2),r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);}
+canvas.width=W;canvas.height=H;reset();size();new ResizeObserver(size).observe(canvas);requestAnimationFrame(frame);
+</script>
+</body></html>

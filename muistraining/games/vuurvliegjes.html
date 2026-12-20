@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="nl">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vuurvliegjes – Digiles</title>
+<meta name="description" content="Vang tien vuurvliegjes en zie ze achter de cursor aan vliegen.">
+<style>
+*{box-sizing:border-box} :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#061b1c;color:#f1f7e5;color-scheme:dark}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#193e3d,#071d22 62%,#06171c)}
+main{margin:auto;min-height:100dvh;max-width:1450px;padding:22px 30px 16px;display:flex;flex-direction:column;gap:15px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:14px}.mark{width:53px;height:53px;display:grid;place-items:center;flex:none;background:#15413b;border:1px solid #47755b;border-radius:17px;box-shadow:0 0 24px #aee66012}.mark svg{width:39px;height:39px}h1{font-size:clamp(25px,3.8vw,40px);margin:0;line-height:1.04;letter-spacing:-1.6px;color:#f7f9ec;font-weight:840}.sub{color:#95baaa;margin:5px 0 0;font-size:14px;font-weight:550}
+button{color:#ecf7d8;border:1px solid #4d7461;font:inherit;font-weight:700;background:#21483e;padding:12px 17px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:8px}button:hover{background:#356252}button:focus-visible{outline:3px solid #e8ff9b;outline-offset:3px}.reset-symbol{font-size:23px;line-height:1}
+.status{background:#13332f;border:1px solid #34564a;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 20px;box-shadow:0 4px 20px #0002}.instruction{font-size:clamp(16px,2.4vw,20px);font-weight:770;line-height:1.2}.instruction small{display:block;color:#a6c4ac;font-size:14px;font-weight:500;margin-top:5px}
+.progress{display:flex;gap:10px;align-items:center;white-space:nowrap}.dots{display:grid;grid-template-columns:repeat(10,12px);gap:7px}.dot{width:12px;height:12px;border:1.5px solid #597c65;background:#213e34;border-radius:50%;transition:background .2s,box-shadow .3s}.dot.caught{background:#e8ff9d;border-color:#f5ffc4;box-shadow:0 0 10px 2px #cafa6680}.count{font-size:24px;color:#e3fba2;font-weight:850;font-variant-numeric:tabular-nums}.count span:last-child{font-size:16px;color:#97b9a2}
+.field{position:relative;overflow:hidden;border:1px solid #54765b;border-radius:24px;min-height:360px;flex:1;background:#071e2b;box-shadow:0 15px 50px #0006;isolation:isolate}
+canvas{display:block;width:100%;height:100%;min-height:360px;height:clamp(360px,calc(100dvh - 214px),1000px);touch-action:none;cursor:none}
+.tip{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);white-space:normal;width:max-content;max-width:90%;text-align:center;pointer-events:none;border:1px solid #5b8072;background:#102e2be8;border-radius:50px;padding:12px 18px;font-size:15px;color:#e7f6d5;font-weight:700;transition:opacity .25s}.tip.hidden{opacity:0}
+.success{display:flex;position:absolute;top:18px;left:50%;transform:translateX(-50%);align-items:center;gap:12px;padding:12px 16px;background:#d8f6a0;color:#163b28;border:1px solid #f1ffc8;box-shadow:0 5px 35px #cef99748;border-radius:16px;max-width:95%;z-index:2;animation:arrive .4s ease-out}.success[hidden]{display:none}.success b{font-size:17px}.success small{display:block;font-weight:550}.success button{white-space:nowrap;background:#22553d;border-color:#22553d;color:white;padding:9px 13px}.success-icon{font-size:28px}.success button:hover{background:#123d28}
+@keyframes arrive{from{opacity:0;translate:0 -8px}to{opacity:1;translate:0 0}}
+footer{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:#88b3a5;padding:0 3px}
+@media(max-width:680px){main{padding:12px 9px;gap:10px}.mark{width:44px;height:44px}.brand{gap:9px}.sub{font-size:12px}.status{gap:10px;padding:12px}.dots{grid-template-columns:repeat(5,9px);gap:4px}.dot{width:9px;height:9px}.count{font-size:20px}.count span:last-child{font-size:13px}.instruction small{font-size:12px}button{padding:9px 11px}.field{border-radius:16px;min-height:360px}canvas{height:clamp(360px,calc(100dvh - 190px),1000px)}.success{gap:7px;padding:10px}.success b{font-size:15px}.success small{font-size:12px}.success-icon{display:none}footer{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 44 44"><g transform="rotate(-32 22 22)"><ellipse cx="22" cy="27" rx="10" ry="12" fill="#caff7b" opacity=".18"/><ellipse cx="22" cy="26" rx="7" ry="11" fill="#eaff9b"/><ellipse cx="14" cy="17" rx="6" ry="10" fill="#d2ebd5" opacity=".72"/><ellipse cx="30" cy="17" rx="6" ry="10" fill="#d2ebd5" opacity=".72"/><ellipse cx="22" cy="14" rx="5.6" ry="6" fill="#577c47"/><path d="M19 11 15 5 M25 11 29 5" stroke="#d3e6b2" stroke-width="1.5" stroke-linecap="round"/></g></svg></div><div><h1>Vuurvliegjes</h1><p class="sub">Oefenen met de muis of het touchpad</p></div></div><button id="restart"><span class="reset-symbol" aria-hidden="true">↻</span> Opnieuw</button></header>
+<section class="status"><div class="instruction" id="instruction">Vang alle vuurvliegjes!<small>Raak ze aan met je cursor. Je hoeft niet te klikken.</small></div><div class="progress" aria-live="polite" aria-label="Gevangen vuurvliegjes"><div class="dots" id="dots" aria-hidden="true"></div><div class="count"><span id="score">0</span><span>/10</span></div></div></section>
+<div class="field"><canvas id="canvas" aria-label="Beweeg je cursor over de tien bewegende vuurvliegjes. Gevangen vliegjes volgen de cursor."></canvas><div class="tip" id="tip">Beweeg naar de lichtgevende vliegjes</div><div class="success" id="success" hidden><span class="success-icon" aria-hidden="true">✦</span><div><b>Goed gedaan!</b><small>Alle 10 zijn gevangen.</small></div><button id="again">Nog een keer</button></div></div>
+<footer><span>Digiles · Muisvaardigheid</span><span>Volg de beweging van de vliegjes</span></footer>
+</main><script src="../bridge.js" data-game="vuurvliegjes"></script>
+<script>
+'use strict';
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d'),bg=document.createElement('canvas'),b=bg.getContext('2d');
+const scoreEl=document.getElementById('score'),dots=document.getElementById('dots'),tip=document.getElementById('tip'),success=document.getElementById('success'),instruction=document.getElementById('instruction');
+const N=10;dots.innerHTML=Array.from({length:N},()=>'<span class="dot"></span>').join('');
+let W=1000,H=600,dpr=1,cursor={x:500,y:300},active=false,flies=[],caught=[],particles=[],history=[],elapsed=0,last=0,finished=false;
+function rand(a,b){return a+Math.random()*(b-a)}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function disk(c,x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=col;c.fill()}
+function glow(c,x,y,r,color){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#00000000');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+function paintBackground(){
+ b.setTransform(dpr,0,0,dpr,0,0);const sky=b.createLinearGradient(0,0,W*.3,H);sky.addColorStop(0,'#081d36');sky.addColorStop(.58,'#174448');sky.addColorStop(1,'#0a292d');b.fillStyle=sky;b.fillRect(0,0,W,H);
+ const moonX=W*.81,moonY=H*.135,moonR=Math.min(31,H*.055);glow(b,moonX,moonY,moonR*4,'#e1f4bd25');disk(b,moonX,moonY,moonR,moonR,'#d7e9be');disk(b,moonX+6,moonY-4,moonR*.84,moonR*.84,'#e8f4ce');
+ // Small, quiet stars are visually smaller than the playable insects.
+ let seed=8123;function pr(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+ for(let i=0;i<70;i++){let x=pr()*W,y=pr()*H*.66,r=.4+pr()*.9;disk(b,x,y,r,r,'rgba(188,220,212,'+(.09+pr()*.28)+')')}
+ function ridge(fill,base,amp,offset){b.beginPath();b.moveTo(0,H);b.lineTo(0,base);for(let x=0;x<=W;x+=10)b.lineTo(x,base+Math.sin(x/W*9+offset)*amp+Math.cos(x/W*16+offset)*amp*.36);b.lineTo(W,H);b.closePath();b.fillStyle=fill;b.fill()}
+ ridge('#163b3e',H*.74,H*.105,2);ridge('#113137',H*.85,H*.07,0);ridge('#0b272d',H*.94,H*.065,4);
+ // Forest silhouettes frame the field, leaving the central area open.
+ function tree(x,y,h,lean,col){b.save();b.translate(x,y);b.transform(1,0,lean,1,0,0);b.fillStyle=col;b.beginPath();b.moveTo(-h*.065,0);b.lineTo(-h*.025,-h*.67);b.lineTo(h*.045,-h*.7);b.lineTo(h*.08,0);b.fill();for(let j=0;j<4;j++){let yy=-h*(.41+j*.15),ww=h*(.28-j*.057);b.beginPath();b.moveTo(0,yy-h*.27);b.lineTo(-ww,yy+h*.1);b.quadraticCurveTo(0,yy+h*.02,ww,yy+h*.1);b.closePath();b.fill();}b.restore()}
+ for(let i=0;i<10;i++){let x=i<5?W*(.012+i*.034):W*(.84+(i-5)*.043);tree(x,H*.96,H*(.28+pr()*.29),pr()*.12-.06,'#0a292d')}
+ // Moss and long grasses at the edges.
+ for(let i=0;i<145;i++){let x=pr()*W,y=H*(.96+pr()*.045),h=10+pr()*H*.11,lean=(pr()-.5)*35;b.beginPath();b.moveTo(x,y);b.quadraticCurveTo(x+lean*.26,y-h*.65,x+lean,y-h);b.quadraticCurveTo(x+lean*.6+4,y-h*.45,x+5,y);b.fillStyle=i%3===0?'#285449':'#143c36';b.fill()}
+ const vignette=b.createRadialGradient(W/2,H*.45,Math.min(W,H)*.24,W/2,H*.45,Math.max(W,H)*.7);vignette.addColorStop(0,'#07121900');vignette.addColorStop(1,'#04101580');b.fillStyle=vignette;b.fillRect(0,0,W,H);
+}
+function fit(){let r=canvas.getBoundingClientRect(),ow=W,oh=H;W=Math.max(r.width,1);H=Math.max(r.height,1);dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);bg.width=canvas.width;bg.height=canvas.height;paintBackground();for(const f of flies){f.x*=W/ow;f.y*=H/oh}cursor.x*=W/ow;cursor.y*=H/oh;history=[];}
+function reset(){caught=[];particles=[];history=[];finished=false;active=false;elapsed=0;cursor={x:W*.5,y:H*.5};flies=Array.from({length:N},(_,i)=>{let col=i%5,row=Math.floor(i/5),a=rand(0,Math.PI*2),speed=rand(36,67);return {x:W*(.13+col*.185)+rand(-W*.035,W*.035),y:H*(.27+row*.43)+rand(-H*.07,H*.07),vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,dir:a,phase:rand(0,Math.PI*2),captured:false,index:i};});success.hidden=true;instruction.innerHTML='Vang alle vuurvliegjes!<small>Raak ze aan met je cursor. Je hoeft niet te klikken.</small>';tip.classList.remove('hidden');update();}
+function update(){scoreEl.textContent=caught.length;[...dots.children].forEach((el,i)=>el.classList.toggle('caught',i<caught.length));}
+function spark(x,y){for(let i=0;i<16;i++){let a=rand(0,6.283),s=rand(30,130);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.35,.8),size:rand(1,4)})}}
+function collect(f){f.captured=true;caught.push(f);spark(f.x,f.y);update();if(caught.length===N){finished=true;success.hidden=false;window.training.finish({score:caught.length,max:N,success:true,unit:'vuurvliegjes'},'again');instruction.innerHTML='Je hebt ze allemaal!<small>Beweeg verder en zie de hele zwerm je volgen.</small>';}}
+function distSegment(px,py,ax,ay,bx,by){let dx=bx-ax,dy=by-ay,d=dx*dx+dy*dy,t=d?clamp(((px-ax)*dx+(py-ay)*dy)/d,0,1):0;return Math.hypot(px-(ax+dx*t),py-(ay+dy*t))}
+function hit(a,z){for(const f of flies)if(!f.captured&&distSegment(f.x,f.y,a.x,a.y,z.x,z.y)<=19)collect(f);}
+function input(e){let r=canvas.getBoundingClientRect(),next={x:clamp(e.clientX-r.left,0,W),y:clamp(e.clientY-r.top,0,H)},prev=active?cursor:next;cursor=next;active=true;tip.classList.add('hidden');hit(prev,next);}
+canvas.addEventListener('pointermove',input);canvas.addEventListener('pointerdown',input);canvas.addEventListener('pointerleave',()=>{active=false;});canvas.addEventListener('pointercancel',()=>{active=false;});
+document.getElementById('restart').addEventListener('click',reset);document.getElementById('again').addEventListener('click',reset);
+function flight(f,dt){let a=f.phase+elapsed*.8;f.vx+=Math.cos(a)*22*dt;f.vy+=Math.sin(a*1.3)*27*dt;let s=Math.hypot(f.vx,f.vy);if(s>82){f.vx*=82/s;f.vy*=82/s}else if(s<27&&s>.1){f.vx*=27/s;f.vy*=27/s}f.x+=f.vx*dt;f.y+=f.vy*dt;const m=35;if(f.x<m){f.x=m;f.vx=Math.abs(f.vx)}if(f.x>W-m){f.x=W-m;f.vx=-Math.abs(f.vx)}if(f.y<m){f.y=m;f.vy=Math.abs(f.vy)}if(f.y>H-m){f.y=H-m;f.vy=-Math.abs(f.vy)}f.dir=Math.atan2(f.vy,f.vx)}
+function trailAt(t){if(!history.length)return cursor;for(let i=history.length-1;i>=0;i--){let a=history[i];if(a.t<=t){let z=history[i+1];if(!z)return a;let k=clamp((t-a.t)/(z.t-a.t||1),0,1);return {x:a.x+(z.x-a.x)*k,y:a.y+(z.y-a.y)*k}}}return history[0]}
+function follow(f,i,dt){let p=trailAt(elapsed-(.07+i*.068));let a=elapsed*3.1+f.phase,r=9+i*1.4;let tx=p.x+Math.cos(a)*r,ty=p.y+Math.sin(a)*r;let dx=tx-f.x,dy=ty-f.y;let k=1-Math.exp(-dt*(13-i*.25));f.x+=dx*k;f.y+=dy*k;f.dir=Math.atan2(dy,dx)}
+function drawFly(f){let pulse=.85+.15*Math.sin(elapsed*3.5+f.phase),wing=.6+.4*Math.sin(elapsed*34+f.phase),r=f.captured?31:37;glow(ctx,f.x,f.y,r,pulse>.8?(f.captured?'#c5fb6775':'#e5ff785e'):'#dbf77b45');ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.dir+Math.PI/2);
+ // translucent flapping wings, dark head, luminous abdomen
+ ctx.save();ctx.rotate(-.64-wing*.28);disk(ctx,-6,0,5.8,11,'#d9f0e2b0');ctx.restore();ctx.save();ctx.rotate(.64+wing*.28);disk(ctx,6,0,5.8,11,'#d9f0e2b0');ctx.restore();
+ disk(ctx,0,0,4.7,10,'#4d6745');disk(ctx,0,6,5.8,8.5,f.captured?'#e7ffad':'#f6ffbe');disk(ctx,0,7,3.9,5.2,'#ffffe6');disk(ctx,0,-6,5.3,4.8,'#264736');disk(ctx,-2.4,-7.2,1.15,1.15,'#b3cfa2');disk(ctx,2.4,-7.2,1.15,1.15,'#b3cfa2');ctx.lineWidth=1.1;ctx.strokeStyle='#c1deb0';ctx.beginPath();ctx.moveTo(-2,-9);ctx.quadraticCurveTo(-3,-13,-6,-14);ctx.moveTo(2,-9);ctx.quadraticCurveTo(3,-13,6,-14);ctx.stroke();ctx.restore();}
+function drawCursor(){if(!active)return;glow(ctx,cursor.x,cursor.y,36,'#c7ffe037');ctx.beginPath();ctx.arc(cursor.x,cursor.y,17,0,6.283);ctx.strokeStyle='#dcffd1ba';ctx.lineWidth=2;ctx.stroke();disk(ctx,cursor.x,cursor.y,3.7,3.7,'#f1ffdd');}
+function frame(t){let dt=Math.min(.05,(t-last)/1000||0);last=t;elapsed+=dt;history.push({x:cursor.x,y:cursor.y,t:elapsed});while(history.length>1&&history[1].t<elapsed-1.6)history.shift();for(const f of flies)if(!f.captured)flight(f,dt);if(active)hit(cursor,cursor);caught.forEach((f,i)=>follow(f,i,dt));
+ ctx.clearRect(0,0,W,H);ctx.drawImage(bg,0,0,W,H);
+ for(const f of flies)if(!f.captured)drawFly(f);for(let i=caught.length-1;i>=0;i--)drawFly(caught[i]);
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;ctx.globalAlpha=clamp(p.life*2,0,1);disk(ctx,p.x,p.y,p.size,p.size,'#f1ffb3');}ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);drawCursor();requestAnimationFrame(frame);}
+fit();reset();new ResizeObserver(fit).observe(canvas);requestAnimationFrame(frame);
+</script></body></html>
