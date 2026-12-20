@@ -14,7 +14,9 @@ Deze instructies gelden voor alle AI-assistenten en programmeeragents die in dez
 
 Wanneer een nieuwe digitale oefening, toets of game resultaten moet registreren, gebruik dan de centrale Digiles-resultatenkoppeling naar Microsoft 365. Bouw niet voor iedere oefening een aparte webhook, database of Microsoft-integratie.
 
-- Vraag alleen de studentgegevens die voor de opdracht noodzakelijk zijn (bij voorkeur een pseudonieme studentcode; alleen naam en klas wanneer nodig en toegestaan). Geen onnodige persoonsgegevens.
+- Standaard resultatenregistratie: vraag uitsluitend de laatste vier cijfers van het studentnummer (precies vier ASCII-cijfers als **tekst**, inclusief voorloopnullen) en het laptopnummer (positief geheel getal). Vraag nooit het volledige studentnummer voor deze koppeling en stuur geen naam, klas of andere identificerende gegevens naar de resultaten-API of Excel.
+- Voor een certificaat mag een oefening aan het begin de naam en klas vragen. Gebruik beide uitsluitend tijdelijk in het browsergeheugen om het certificaat/een PDF lokaal in de browser te genereren. Verstuur deze velden niet naar de VPS, Microsoft 365-resultatenkoppeling, externe PDF-diensten of analytics; bewaar ze niet in browseropslag of serverlogs. De student kan het certificaat zelf downloaden of opslaan. Maak een certificaat niet afhankelijk van het succesvol versturen van naam of klas.
+- De vier cijfers en het laptopnummer zijn mogelijk herleidbaar, niet altijd uniek en geen authenticatiebewijs. Zorg voor passende toegangscontrole voordat de publieke koppeling wordt ingeschakeld.
 - Gebruik een stabiele, unieke oefening-ID en een unieke poging-ID. Voeg bij iedere nieuwe oefening met resultatenregistratie de oefening-ID toe aan `results-registry/exercises.json` in dezelfde commit. De private relay leest dit niet-geheime register automatisch bij ieder verzoek via een read-only bind mount; de PHP-gebruiker kan het geheime configuratiebestand niet lezen. Pas de secretconfiguratie niet per oefening aan. Geef per afgeronde oefening de relevante score, maximale score, fouten, duur en eventueel voltooiingsstatus door. Gebruik de server voor de ontvangsttijd en valideer invoer.
 - Maak de gebruiker duidelijk of het resultaat is bevestigd, in behandeling of niet verzonden. Een HTTP 202 betekent alleen dat het verzoek is geaccepteerd, niet dat de gegevens daadwerkelijk in Excel of een List zijn opgeslagen. Bouw geen schijnbevestiging.
 - Voorkom dubbele inzendingen waar mogelijk. Houd rekening met netwerkproblemen en dubbele klikken. Resultaten die niet verzonden zijn mogen alleen tijdelijk in het geheugen blijven; maak geen permanente wachtrij op de VPS of in de browser.
@@ -44,7 +46,8 @@ Voorbeeld van het geïmplementeerde voorlopige contract (uitsluitend fictieve ge
 await DigilesResults.submit({
   exerciseId: "kaasjacht",
   attemptId: crypto.randomUUID(),
-  studentCode: "TEST-0001",
+  studentNumberLast4: "0042",
+  laptopNumber: 7,
   score: 95,
   maxScore: 100,
   mistakes: 2,
@@ -75,7 +78,7 @@ Digiles.eu draait op een VPS met Nginx en PHP; deze repository is openbaar. Sla 
 - Geen leerlinggegevens in lokale databases, bestanden, CSV's, caches, persistente sessies, tijdelijke uploadbestanden, permanente queues, back-ups, e-mailspools, Nginx/PHP-access- of errorlogs, analytics, debug-output of URL-querystrings. Controleer ook de feitelijke serverinstellingen en foutpaden.
 - Bewaar leerlinggegevens evenmin permanent in localStorage, IndexedDB, cookies of vergelijkbare browseropslag. Gebruik tijdelijke browserstate waar nodig. Deel studentgegevens nooit met ongerelateerde diensten.
 - Gebruik HTTPS voor alle gegevensoverdracht. Log alleen minimale technische, niet tot studenten herleidbare statusinformatie. Beperk toegang tot de resultaten in Microsoft 365 tot bevoegde personen.
-- Beschouw pseudonieme studentcodes ook als mogelijk herleidbare persoonsgegevens. Beperk gegevens tot wat nodig is. Technische beschikbaarheid van een connector is geen bewijs dat een verwerking is toegestaan.
+- Beschouw de laatste vier cijfers, het laptopnummer en de combinatie daarvan als mogelijk herleidbare persoonsgegevens. Beperk gegevens tot wat nodig is. Technische beschikbaarheid van een connector is geen bewijs dat een verwerking is toegestaan.
 
 ## 6. Werkwijze en controle
 

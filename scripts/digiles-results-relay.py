@@ -71,7 +71,7 @@ opener = urllib.request.build_opener(
 
 def validate(d):
     if not isinstance(d, dict) or set(d) != {
-        "exerciseId", "attemptId", "studentCode", "score", "maxScore",
+        "exerciseId", "attemptId", "studentNumberLast4", "laptopNumber", "score", "maxScore",
         "mistakes", "durationSeconds"
     }:
         return False
@@ -82,7 +82,9 @@ def validate(d):
             return False
     except (ValueError, TypeError, AttributeError):
         return False
-    if not isinstance(d["studentCode"], str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", d["studentCode"]):
+    if not isinstance(d["studentNumberLast4"], str) or not re.fullmatch(r"[0-9]{4}", d["studentNumberLast4"]):
+        return False
+    if type(d["laptopNumber"]) is not int or not 1 <= d["laptopNumber"] <= 9999:
         return False
     if any(type(d[k]) is not int for k in ("score", "maxScore", "mistakes", "durationSeconds")):
         return False

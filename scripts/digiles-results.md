@@ -15,7 +15,7 @@ Voer de echte webhook-URL uitsluitend rechtstreeks in op de server met de geïns
 
 Het private servicebestand is `/etc/systemd/system/digiles-results.service`; de root-beheerde uitvoerbare code is `/opt/digiles-results/relay.py`. De repo bevat alleen broncode en het unit-template. Werk de private installatie bewust bij bij wijzigingen; voer nooit root-code rechtstreeks uit vanuit de PHP-schrijfbare webroot.
 
-De Teams-webhook krijgt een Adaptive Card met JSON in de eerste TextBlock. De ontvangende flow moet de velden daaruit parsen en valideren, poging-ID's uniek behandelen en resultaten in een afgeschermde Microsoft List of Excel-tabel opslaan. Test dat de rij echt is opgeslagen. De relay beperkt inzendingen en houdt recente poging-ID's tijdelijk in RAM, maar de publieke site identificeert studenten niet betrouwbaar. Voor productie is passende toegangscontrole noodzakelijk. Geen persoonlijke namen of klasgegevens worden door dit voorlopige contract geaccepteerd.
+De Teams-webhook krijgt een Adaptive Card met JSON in de eerste TextBlock. De ontvangende flow moet de velden daaruit parsen en valideren, poging-ID's uniek behandelen en resultaten in een afgeschermde Microsoft List of Excel-tabel opslaan. Test dat de rij echt is opgeslagen. De relay beperkt inzendingen en houdt recente poging-ID's tijdelijk in RAM, maar de publieke site identificeert studenten niet betrouwbaar. Voor productie is passende toegangscontrole noodzakelijk. Het nieuwe contract accepteert alleen vier laatste studentnummercijfers als tekst en een positief geheel laptopnummer als identificatievelden. Naam en klas worden uitsluitend lokaal in tijdelijk browsergeheugen gebruikt om een certificaat te genereren; nooit doorsturen naar de resultaten-API of Excel. De cijfers en het laptopnummer zijn geen authenticatie.
 
 ## Installatiecontrole (20 december 2026)
 
@@ -28,7 +28,7 @@ De Teams-webhook krijgt een Adaptive Card met JSON in de eerste TextBlock. De on
 
 ```js
 await DigilesResults.submit({exerciseId:"kaasjacht",attemptId:crypto.randomUUID(),
-  studentCode:"TEST-0001",score:95,maxScore:100,mistakes:2,durationSeconds:45});
+  studentNumberLast4:"0042",laptopNumber:7,score:95,maxScore:100,mistakes:2,durationSeconds:45});
 ```
 
 ## Oefeningen registreren
@@ -38,3 +38,10 @@ Voeg bij een nieuwe resultatenoefening haar unieke ID toe aan `results-registry/
 ## Werkelijke Microsoft 365-proef
 
 Op 20 december is na toestemming een aparte eenmalige HTTPS-test vanuit de VPS uitgevoerd met een fictieve poging. Microsoft antwoordde HTTP 202; Power Automate-run `Succeeded` na twee seconden. In `Digiles-testresultaten.xlsx` verscheen de rij met acht velden, waaronder TEST-0002, kaasjacht, 87/100, 3 fouten, 39 seconden en UTC-ontvangsttijd. De testflow is uitgezet en de publieke relay bleef disabled. De flow heeft een testguard die alleen de gekozen fictieve poging verwerkt. Voor productie moeten toegangscontrole, beleid en flowvalidatie afzonderlijk worden ingericht. Een live browser-naar-M365-test is nog niet uitgevoerd.
+
+## Nieuwe identificatievelden (besluit beheerder)
+
+- `studentNumberLast4`: exact vier ASCII-cijfers als tekst; behoud voorloopnullen, bijvoorbeeld de fictieve waarde `0042`. Excel-kolom `StudentnummerLaatste4` als tekst.
+- `laptopNumber`: positief geheel getal, technisch toegestaan 1–9999. Excel-kolom `Laptopnummer`.
+- Naam en klas uitsluitend lokaal voor certificaatgeneratie. Geen transmissie of blijvende browseropslag. De student kiest zelf waar een lokaal gedownload certificaat wordt bewaard.
+- Het oudere testresultaat met `studentCode` blijft historisch bewijs. De uitgeschakelde Microsoft-testflow en tabel moeten vóór een volgende test worden aangepast aan dit contract. Geen productieactivatie zonder toegangscontrole, schoolbeleid en toestemming. De laatste vier cijfers en het laptopnummer kunnen samenvallen; ze zijn geen bewezen unieke identiteit.
