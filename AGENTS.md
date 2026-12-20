@@ -22,22 +22,23 @@ Wanneer een nieuwe digitale oefening, toets of game resultaten moet registreren,
 
 ## 3. Centrale Microsoft 365-integratie
 
-Beoogde architectuur:
+Geïnstalleerde architectuur (20 december 2026; verzending staat uit):
 
 ```text
 Oefening (HTML/JavaScript)
     -> Digiles PHP-resultatenendpoint op dezelfde website (HTTPS)
+    -> private systemd-relay via Unix-socket (afzonderlijke service-identiteit)
     -> Power Automate (server-to-server HTTPS)
     -> Microsoft Lists / SharePoint of Excel Online in het schoolaccount
 ```
 
-Voorgestelde gedeelde interface, pas gebruiken nadat de implementatie en configuratie zijn gecontroleerd:
+Gedeelde interface, geïnstalleerd op de VPS en in deze repository. De Microsoft-bestemming is nog niet operationeel:
 
 - `/js/digiles-results.js`: herbruikbare JavaScript-client zonder geheimen.
 - `/api/results.php`: gedeeld PHP-endpoint voor validatie en beveiligde doorgifte.
 - Gebruik bij voorkeur Microsoft Lists / SharePoint indien beschikbaar en toegestaan, anders een goedgekeurde Excel Online-tabel.
 
-Voorbeeld van het beoogde contract (uitsluitend fictieve gegevens; geen bestaande implementatie veronderstellen):
+Voorbeeld van het geïmplementeerde voorlopige contract (uitsluitend fictieve gegevens):
 
 ```js
 await DigilesResults.submit({
@@ -52,7 +53,7 @@ await DigilesResults.submit({
 ```
 
 - Controleer bij iedere integratiewijziging of de gedeelde client, het endpoint en de ontvangende flow al bestaan en overeenkomen. Hergebruik de werkelijke interface; pas dit document aan als de definitieve interface afwijkt.
-- De eerdere proef met de Teams-webhooktrigger van Power Automate en Excel Online is geslaagd met fictieve gegevens. De proefstroom is daarna uitgezet. Dit bewijst niet dat een productieflow, Microsoft List of VPS-integratie gereed is.
+- De eerdere proef met de Teams-webhooktrigger van Power Automate en Excel Online is geslaagd met fictieve gegevens. De proefstroom is daarna uitgezet. De lokale VPS-verbinding van PHP naar de geïsoleerde relay is inmiddels getest (HTTP 503 zoals bedoeld zolang de configuratie uitstaat). De productieflow, Microsoft List en volledige doorgifte vanuit de VPS zijn nog niet getest. Zie `scripts/digiles-results.md`.
 - Gebruik alleen de daadwerkelijk beschikbare licenties, connectoren en machtigingen van het schoolaccount. Omzeil geen DLP-, tenant-, authenticatie- of licentiebeperkingen. Gebruik een webhook met instelling Anyone uitsluitend indien schoolbeleid en risico's dat toestaan; de volledige webhook-URL is een geheim en de webhook biedt op zichzelf geen betrouwbare identificatie van een student.
 - Valideer server-side alle gegevens, typen, lengtes en toegestane oefening-ID's; beperk verzoekgrootte en frequentie en bescherm tegen misbruik, vervalsing, replay en waar toepasselijk CSRF. Gebruik passende toegangscontrole; CORS of een verborgen URL is geen authenticatie. Controleer TLS-certificaten, beperk uitgaande bestemmingen tot vooraf geconfigureerde Microsoft-endpoints en stel time-outs in.
 - Vraag expliciete toestemming voordat een werkelijke flow wordt aangezet, er echte gegevens worden opgeslagen of een productie-integratie wordt geactiveerd. Controleer eerst of de verwerking en bestemming binnen het schoolbeleid zijn toegestaan.
@@ -61,7 +62,7 @@ await DigilesResults.submit({
 
 Digiles.eu draait op een VPS met Nginx en PHP; deze repository is openbaar. Sla nooit echte API-sleutels, wachtwoorden, bearer-tokens, client secrets, ondertekende URL's of volledige webhook-URL's op in de repository.
 
-- Bewaar geheimen uitsluitend server-side, buiten de publieke Nginx-documentroot en buiten iedere Git-checkout. Gebruik per dienst en zo nodig per website afzonderlijke, minimaal bevoegde credentials. Voorstel: een afgeschermde map zoals `/etc/digiles/secrets/` met configuratiebestanden per dienst, of een gelijkwaardig veilig secretsmechanisme. Dit is een voorstel, geen bevestiging van een bestaande serverlocatie.
+- Bewaar geheimen uitsluitend server-side, buiten de publieke Nginx-documentroot en buiten iedere Git-checkout. Gebruik per dienst en zo nodig per website afzonderlijke, minimaal bevoegde credentials. De afgeschermde map `/etc/digiles/secrets/` is op de VPS aangemaakt (root-only). Microsoft-configuratie staat in `microsoft365.json` (0600), geladen door systemd Credentials voor de aparte relayservice. De gedeelde PHP-FPM-gebruiker heeft aantoonbaar geen leesrechten. Gebruik `/usr/local/sbin/digiles-configure-m365` in de serverterminal voor onzichtbare invoer; deze helper laat verzending altijd uit. Voor andere diensten: richt een afzonderlijke, minimaal bevoegde integratie in zonder de gedeelde PHP-gebruiker toegang tot alle secrets te geven.
 - Zorg dat alleen de beheerder en de benodigde PHP-FPM-service-identiteit toegang hebben; gebruik geen wereldleesbare rechten. Controleer ook PHP open_basedir, deployment en Nginx-configuratie voordat een locatie wordt gekozen. Geef andere websites op dezelfde VPS geen onnodige toegang.
 - Lees geheimen alleen vanuit de serverconfiguratie. Geef nooit geheimen door aan HTML, JavaScript, CSS, browseropslag, URL-parameters, foutmeldingen, responses, logs, screenshots, chatberichten of GitHub.
 - Gebruik veilige configuratienamen, bijvoorbeeld `DIGILES_M365_WEBHOOK_URL`. Een eventueel `.env.example` bevat uitsluitend placeholders; echte configuratiebestanden en lokale secrets horen in passende ignore-regels én buiten de webroot. Een .gitignore alleen is geen beveiliging.
