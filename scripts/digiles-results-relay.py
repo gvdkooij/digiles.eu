@@ -8,6 +8,7 @@ import os
 import re
 import socketserver
 import ssl
+import stat
 import time
 import urllib.parse
 import urllib.request
@@ -15,6 +16,7 @@ import uuid
 
 SOCKET = "/run/digiles-results/relay.sock"
 CONFIG = os.path.join(os.environ["CREDENTIALS_DIRECTORY"], "microsoft365.json")
+REGISTRY = "/run/digiles-exercise-registry/exercises.json"
 with open(CONFIG, encoding="utf-8") as handle:
     config = json.load(handle)
 
@@ -31,8 +33,30 @@ try:
 except ValueError:
     valid_url = False
 
-allowed = set(config.get("allowedExercises", []))
-enabled = config.get("enabled") is True and valid_url and bool(allowed)
+enabled = config.get("enabled") is True and valid_url
+
+def registered_exercises():
+    """Reload only the nonsecret deployment registry, fail closed on invalid files."""
+    try:
+        fd = os.open(REGISTRY, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as handle:
+            info = os.fstat(handle.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+                return set()
+            raw = handle.read(32769)
+        if len(raw) > 32768:
+            return set()
+        manifest = json.loads(raw)
+        ids = manifest.get("exerciseIds", []) if isinstance(manifest, dict) else []
+        if not isinstance(ids, list) or not ids or any(
+            not isinstance(item, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", item)
+            for item in ids
+        ):
+            return set()
+        return set(ids)
+    except (OSError, ValueError, UnicodeError):
+        return set()
+
 recent = collections.OrderedDict()
 requests = collections.deque()
 
@@ -51,7 +75,7 @@ def validate(d):
         "mistakes", "durationSeconds"
     }:
         return False
-    if not isinstance(d["exerciseId"], str) or d["exerciseId"] not in allowed:
+    if not isinstance(d["exerciseId"], str) or d["exerciseId"] not in registered_exercises():
         return False
     try:
         if str(uuid.UUID(d["attemptId"])) != d["attemptId"]:

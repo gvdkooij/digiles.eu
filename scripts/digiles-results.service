@@ -22,6 +22,7 @@ ProtectKernelTunables=yes
 ProtectControlGroups=yes
 RestrictSUIDSGID=yes
 InaccessiblePaths=/www
+BindReadOnlyPaths=/www/wwwroot/digiles.eu/results-registry:/run/digiles-exercise-registry
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 CapabilityBoundingSet=
 UMask=0077

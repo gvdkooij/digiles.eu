@@ -30,3 +30,11 @@ De Teams-webhook krijgt een Adaptive Card met JSON in de eerste TextBlock. De on
 await DigilesResults.submit({exerciseId:"kaasjacht",attemptId:crypto.randomUUID(),
   studentCode:"TEST-0001",score:95,maxScore:100,mistakes:2,durationSeconds:45});
 ```
+
+## Oefeningen registreren
+
+Voeg bij een nieuwe resultatenoefening haar unieke ID toe aan `results-registry/exercises.json` in dezelfde GitHub-commit. De private relay leest dit niet-geheime register via een read-only bind mount bij elk verzoek. Het register moet een regulier root-owned bestand zijn dat niet door groep of anderen schrijfbaar is. Ontbrekend of ongeldig register betekent weigering. De oude `allowedExercises`-waarde in de geheime configuratie wordt niet meer gebruikt voor de selectie van oefeningen; de webhook-URL hoeft niet per oefening gewijzigd te worden. Het register is geen authenticatie.
+
+## Werkelijke Microsoft 365-proef
+
+Op 20 december is na toestemming een aparte eenmalige HTTPS-test vanuit de VPS uitgevoerd met een fictieve poging. Microsoft antwoordde HTTP 202; Power Automate-run `Succeeded` na twee seconden. In `Digiles-testresultaten.xlsx` verscheen de rij met acht velden, waaronder TEST-0002, kaasjacht, 87/100, 3 fouten, 39 seconden en UTC-ontvangsttijd. De testflow is uitgezet en de publieke relay bleef disabled. De flow heeft een testguard die alleen de gekozen fictieve poging verwerkt. Voor productie moeten toegangscontrole, beleid en flowvalidatie afzonderlijk worden ingericht. Een live browser-naar-M365-test is nog niet uitgevoerd.
