@@ -19,10 +19,10 @@ De Teams-webhook krijgt een Adaptive Card met JSON in de eerste TextBlock. De on
 
 ## Installatiecontrole (20 december 2026)
 
-- Service is actief, maar heeft geen webhook en accepteert geen gegevens voor verzending.
+- Service is actief, webhook geconfigureerd, normale verzending uitgeschakeld.
 - PHP 8.4 syntax OK; gewone PHP-gebruiker kan het geheime configuratiebestand niet lezen.
 - PHP-cURL via Unix-socket: HTTP 503, cURL-foutcode 0; HTTPS-endpoint: HTTP 503; GET: HTTP 405.
-- Geen testresultaten naar Microsoft verzonden. De definitieve flow, studentauthenticatie en opslag moeten nog goedgekeurd en getest worden. Verifieer ook de WAF- en logconfiguratie voor daadwerkelijk gebruik.
+- Fictieve tests naar Microsoft uitgevoerd (zie hieronder). Productieauthenticatie, WAF-/logconfiguratie en beleid moeten voor live gebruik afdoende gecontroleerd zijn.
 
 ## Client
 
@@ -37,11 +37,15 @@ Voeg bij een nieuwe resultatenoefening haar unieke ID toe aan `results-registry/
 
 ## Werkelijke Microsoft 365-proef
 
-Op 20 december is na toestemming een aparte eenmalige HTTPS-test vanuit de VPS uitgevoerd met een fictieve poging. Microsoft antwoordde HTTP 202; Power Automate-run `Succeeded` na twee seconden. In `Digiles-testresultaten.xlsx` verscheen de rij met acht velden, waaronder TEST-0002, kaasjacht, 87/100, 3 fouten, 39 seconden en UTC-ontvangsttijd. De testflow is uitgezet en de publieke relay bleef disabled. De flow heeft een testguard die alleen de gekozen fictieve poging verwerkt. Voor productie moeten toegangscontrole, beleid en flowvalidatie afzonderlijk worden ingericht. Een live browser-naar-M365-test is nog niet uitgevoerd.
+Op 20 december is na toestemming een aparte eenmalige HTTPS-test vanuit de VPS uitgevoerd met een fictieve poging. Microsoft antwoordde HTTP 202; Power Automate-run `Succeeded` na twee seconden. In `Digiles-testresultaten.xlsx` verscheen de rij met acht velden, waaronder TEST-0002, kaasjacht, 87/100, 3 fouten, 39 seconden en UTC-ontvangsttijd. De testflow is uitgezet en de publieke relay bleef disabled. De flow heeft een testguard die alleen de gekozen fictieve poging verwerkt. Voor productie moeten toegangscontrole, beleid en flowvalidatie afzonderlijk worden ingericht. Een live endpoint-naar-M365-test is inmiddels ook succesvol uitgevoerd: zie hieronder.
 
 ## Nieuwe identificatievelden (besluit beheerder)
 
 - `studentNumberLast4`: exact vier ASCII-cijfers als tekst; behoud voorloopnullen, bijvoorbeeld de fictieve waarde `0042`. Excel-kolom `StudentnummerLaatste4` als tekst.
 - `laptopNumber`: positief geheel getal, technisch toegestaan 1–9999. Excel-kolom `Laptopnummer`.
 - Naam en klas uitsluitend lokaal voor certificaatgeneratie. Geen transmissie of blijvende browseropslag. De student kiest zelf waar een lokaal gedownload certificaat wordt bewaard.
-- Het oudere testresultaat met `studentCode` blijft historisch bewijs. De uitgeschakelde Microsoft-testflow en tabel moeten vóór een volgende test worden aangepast aan dit contract. Geen productieactivatie zonder toegangscontrole, schoolbeleid en toestemming. De laatste vier cijfers en het laptopnummer kunnen samenvallen; ze zijn geen bewezen unieke identiteit.
+- Het oudere testresultaat met `studentCode` blijft historisch bewijs. De Microsoft-testflow en tabel zijn aangepast aan dit contract en de nieuwe kolommen zijn succesvol getest. Geen productieactivatie zonder toegangscontrole, schoolbeleid en toestemming. De laatste vier cijfers en het laptopnummer kunnen samenvallen; ze zijn geen bewezen unieke identiteit.
+
+## Volledige ketentest 20 december 2026
+
+Een tijdelijk afgeschermde test waarbij uitsluitend de vooraf vastgelegde fictieve payload geaccepteerd werd, heeft via het HTTPS-endpoint, PHP, private Unix-socketrelay en Teams-webhook in `Digiles-testresultaten.xlsx` een rij opgeslagen. HTTP 202; Power Automate-run geslaagd in twee seconden. Excel toont `0042` (voorloopnullen behouden), laptop 7, kaasjacht, 87/100, 3 fouten en 39 seconden. De testguard in Power Automate is nog beperkt tot die fictieve poging. Na de test zijn de relay en flow uitgeschakeld; geen echte leerlinggegevens verwerkt. De test is geen bewijs van productieauthenticatie of schoolbeleid.
