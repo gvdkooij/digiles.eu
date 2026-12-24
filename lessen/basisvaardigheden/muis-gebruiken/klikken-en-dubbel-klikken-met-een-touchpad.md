@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: Muis gebruiken
 icoon: list-checks
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17687#PG1765460811830
+handleiding: assets/handleidingen/klikken-en-dubbel-klikken-met-een-touchpad.pdf
 
 <!-- lesinhoud -->
 

@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #F491C8, #DC1E50
 module: Muis gebruiken
 icoon: list-checks
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17686#PG1765460811830
+handleiding: assets/handleidingen/slepen-met-een-touchpad.pdf
 
 <!-- lesinhoud -->
 

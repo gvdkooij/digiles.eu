@@ -5,7 +5,7 @@ kleur: #19E196, #008273
 module: Internet gebruiken
 icoon: globe
 omschrijving: Oefen met vette tekst en koppen.
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17391#PG1765460811830
+handleiding: assets/handleidingen/internetbrowser-gebruiken.pdf
 
 ## Wat ga je leren?
 
