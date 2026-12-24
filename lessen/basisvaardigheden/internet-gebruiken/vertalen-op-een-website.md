@@ -5,7 +5,7 @@ kleur: #9678DC, #F491C8
 module: Internet gebruiken
 afbeelding: assets/menu/p1.png
 omschrijving: De standaard opbouw van een zakelijke brief.
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17396#PG1765460811830
+handleiding: assets/handleidingen/vertalen-op-een-website.pdf
 
 ## Wat ga je leren?
 

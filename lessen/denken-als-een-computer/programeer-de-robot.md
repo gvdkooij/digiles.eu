@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #FFC800, #FF8F1C
 module: Denken als een computer
 icoon: notebook-text
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17613#PG1765460811830
+handleiding: assets/handleidingen/programeer-de-robot.pdf
 
 ## Wat ga je leren?
 

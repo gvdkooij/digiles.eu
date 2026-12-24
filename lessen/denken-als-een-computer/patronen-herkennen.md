@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #008273, #47D7AC
 module: Denken als een computer
 icoon: notebook-text
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17612#PG1765460811830
+handleiding: assets/handleidingen/patronen-herkennen.pdf
 beschikbaar: 2026-03-01
 
 ## Wat ga je leren?
