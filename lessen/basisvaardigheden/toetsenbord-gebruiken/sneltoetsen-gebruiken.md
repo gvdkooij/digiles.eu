@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: Toetsenbord gebruiken
 icoon: keyboard
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17400#PG1765460811830
+handleiding: assets/handleidingen/sneltoetsen-gebruiken.pdf
 
 ## Wat ga je leren?
 

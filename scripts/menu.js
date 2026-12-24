@@ -149,7 +149,13 @@ function card(item,depth){
   const external=safeExternal(item.link);const url=item.hasLesson?"test-lesontwerp/lesontwerp.html?"+new URLSearchParams({les:"lessen/"+item.path.join("/")})+"#page1":external?.href||"lesontwerp.html?"+new URLSearchParams({les:item.path.join("/").slice(0,-3)});
   buttons.append(button(url,"Start het onderdeel →",item.hasLesson||!!external));
  }
- if(config.functionaliteiten.docentenhandleidingen&&safeExternal(item.handleiding))buttons.append(teacher(item));
+ if(config.functionaliteiten.docentenhandleidingen && item.handleiding){
+  if(/^assets\/handleidingen\/[a-z0-9-]+\.pdf$/i.test(item.handleiding)){
+   buttons.append(button(item.handleiding,"Docentenhandleiding (PDF)",true));
+  }else if(safeExternal(item.handleiding)){
+   buttons.append(teacher(item));
+  }
+ }
  el.append(buttons);return el
 }
 async function render(){
