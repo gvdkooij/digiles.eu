@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #9678DC, #F491C8
 module: Google
 icoon: list-checks
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17640#PG1765460811830
+handleiding: assets/handleidingen/google-de-basis.pdf
 
 <!-- lesinhoud -->
 

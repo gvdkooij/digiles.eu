@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Toetsenbord gebruiken
 icoon: lock
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17430#PG1765460811830
+handleiding: assets/handleidingen/toetsenbord-letters-en-wachtwoorden-invoeren.pdf
 
 ## Wat ga je leren?
 

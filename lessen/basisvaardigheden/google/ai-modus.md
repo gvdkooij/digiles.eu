@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Google
 icoon: list-checks
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17642#PG1765460811830
+handleiding: assets/handleidingen/google-ai-modus.pdf
 
 <!-- lesinhoud -->
 
