@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: Canva
 icoon: book-open
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17574#PG1765460811830
+handleiding: assets/handleidingen/canva-openen.pdf
 
 <!-- lesinhoud -->
 

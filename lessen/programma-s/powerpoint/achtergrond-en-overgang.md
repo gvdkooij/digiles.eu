@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: PowerPoint
 icoon: book-open
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17554#PG1765460811830
+handleiding: assets/handleidingen/powerpoint-achtergrond-en-overgang.pdf
 beschikbaar: 2026-02-28
 
 <!-- lesinhoud -->

@@ -4,7 +4,7 @@ volgorde: 50
 kleur: #008273, #47D7AC
 module: PowerPoint
 icoon: book-open
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17556#PG1765460811830
+handleiding: assets/handleidingen/powerpoint-afbeelding-en-video-invoegen.pdf
 beschikbaar: 2026-02-28
 
 <!-- lesinhoud -->
