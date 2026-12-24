@@ -4,7 +4,7 @@ volgorde: 50
 kleur: #008273, #47D7AC
 module: E-mail
 afbeelding: assets/menu/uhsbj1ka9.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17456#page5
+handleiding: assets/handleidingen/e-mail-mappen-maken.pdf
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

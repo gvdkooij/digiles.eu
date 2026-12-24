@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #9678DC, #F491C8
 module: E-mail
 afbeelding: assets/menu/rvm6g8gdk.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17452#page5
+handleiding: assets/handleidingen/e-mail-e-mail-openen-en-versturen.pdf
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

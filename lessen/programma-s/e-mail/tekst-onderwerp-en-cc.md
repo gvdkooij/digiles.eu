@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: E-mail
 afbeelding: assets/menu/r9t0rmnra.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17453#page5
+handleiding: assets/handleidingen/e-mail-tekst-onderwerp-en-cc.pdf
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

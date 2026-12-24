@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #FFC800, #FF8F1C
 module: E-mail
 afbeelding: assets/menu/0ybaocxpf.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17457#page5
+handleiding: assets/handleidingen/e-mail-verzonden-en-verwijderde-items.pdf
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

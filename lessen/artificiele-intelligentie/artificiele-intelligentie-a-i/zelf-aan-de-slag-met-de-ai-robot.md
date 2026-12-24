@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #FFC800, #FF8F1C
 module: Artificiële Intelligentie (A.I.)
 icoon: message-circle
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17492#PG1765460811830
+handleiding: assets/handleidingen/zelf-aan-de-slag-met-de-ai-robot.pdf
 
 <!-- lesinhoud -->
 

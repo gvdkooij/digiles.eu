@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #F491C8, #DC1E50
 module: E-mail
 afbeelding: assets/menu/f4bt49njm.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17455#page5
+handleiding: assets/handleidingen/e-mail-bijlage-verzenden.pdf
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->
