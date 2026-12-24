@@ -165,7 +165,7 @@ type: tekst
 
 **Voorbereidende stappen voor oefenopdracht 7:**
 
-- Open dit [Excel](https://xerte.summacollege.nl/USER-FILES/17626-sark-Nottingham/media/Excel_oefen.xlsx) bestand.
+- Open dit [Excel](/assets/oefenbestanden/excel-oefen.xlsx) bestand.
 - Ga naar het tabblad ‘Vakken’. Dit tabblad gaat over schoolcijfers.
 
 **Taken voor oefenopdracht 7:**
@@ -190,7 +190,7 @@ type: tekst
 
 **Voorbereidende stappen voor oefenopdracht 8:**
 
-Open dit [Word](https://xerte.summacollege.nl/USER-FILES/17626-sark-Nottingham/media/Phising_oe_3.docx) bestand. In dit Word bestand zie je een voorbeeld van een phising e-mail.
+Open dit [Word](/assets/oefenbestanden/phishing-oefening-3.docx) bestand. In dit Word bestand zie je een voorbeeld van een phising e-mail.
 
 **Taken voor oefenopdracht 8**
 

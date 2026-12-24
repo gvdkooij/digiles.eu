@@ -73,7 +73,7 @@ icoon: opdracht
 4. Kies het goede woord in het lijstje.
 5. **Klaar?** Laat het aan de docent zien.
 
-> **[[LINK: Klik hier voor de opdracht over de seizoenen]](https://xerte.summacollege.nl/USER-FILES/17404-sark-Nottingham/media/In_Nederlant_zijn_er_vier_seizoenen_A1.docx)**
+> **[[LINK: Klik hier voor de opdracht over de seizoenen]](/assets/oefenbestanden/seizoenen-a1.docx)**
 
 **Weet je niet meer hoe het moet?** Bekijk het filmpje nog een keer.
 
@@ -84,7 +84,7 @@ icoon: opdracht
 4. Kies de map die de docent heeft aangewezen en noem het bestand: **Seizoenen_Naam**.
 5. Laat je docent controleren of je alles goed hebt verbeterd.
 
-> **[[LINK: Klik hier voor de opdracht over de seizoenen]](https://xerte.summacollege.nl/USER-FILES/17404-sark-Nottingham/media/Het_weer_in_Nederland_veranderd_elk_seizoen_A2.docx)**
+> **[[LINK: Klik hier voor de opdracht over de seizoenen]](/assets/oefenbestanden/seizoenen-a2.docx)**
 
 **Ben je een stap vergeten?** Kijk dan nog eens naar de instructievideo voor hulp.
 
@@ -95,6 +95,6 @@ icoon: opdracht
 4. Sla het document op in de juiste map op de computer.
 5. Laat het resultaat aan de docent zien en leg uit waarom je voor jouw extra zin hebt gekozen.
 
-> **[[LINK: Klik hier voor de opdracht over de seizoenen]](https://xerte.summacollege.nl/USER-FILES/17404-sark-Nottingham/media/De_nederlandse_seizoenen_zijn_erg_verschilent_van_elkaar_B1.docx)**
+> **[[LINK: Klik hier voor de opdracht over de seizoenen]](/assets/oefenbestanden/seizoenen-b1.docx)**
 
 **Twijfel je over de spellingscontrole?** Bekijk het filmpje nog een keer.

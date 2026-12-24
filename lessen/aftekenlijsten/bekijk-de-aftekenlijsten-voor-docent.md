@@ -29,7 +29,7 @@ icoon: list-checks
 
 Wij kunnen ons voorstellen dat je de voortgang per klas wilt bijhouden. Wij hebben, de tot nu toe ontworpen, lessen uitgewerkt in een eenvoudige aftekenlijst. We gaan uit van ongeveer 18 studenten per klas.
 
-Heb je er meer, gebruik dan [dit Word-bestand](https://xerte.summacollege.nl/USER-FILES/17699-sark-Nottingham/media/afteken/Aftekenlijst_v2_%28klas%29.docx) om het eventueel aan te passen.
+Heb je er meer, gebruik dan [dit Word-bestand](/assets/oefenbestanden/aftekenlijst-klas.docx) om het eventueel aan te passen.
 
 Je kunt het ook direct printen vanaf [dit PDF-bestand](aftekenlijst-klas.pdf).
 
@@ -40,7 +40,7 @@ icoon: list-checks
 
 Wil je de student de regie geven over het proces. Daarvoor hebben wij indivuele voortangslijsten gemaakt.
 
-Wil je iets aanpassen? Gebruik dan [dit Word-bestand](https://xerte.summacollege.nl/USER-FILES/17699-sark-Nottingham/media/afteken/Aftekenlijst_v2.docx) om het eventueel aan te passen.
+Wil je iets aanpassen? Gebruik dan [dit Word-bestand](/assets/oefenbestanden/aftekenlijst-individueel.docx) om het eventueel aan te passen.
 
 Je kunt het ook direct printen vanaf [dit PDF-bestand](aftekenlijst-individueel.pdf).
 

@@ -75,7 +75,7 @@ icoon: opdracht
 - **Stap 2:** Voer alle opdrachten uit die in het bestand beschreven staan.
 - **Stap 3:** Laat de docent zien dat het bestand in je map staat.
 
-**[[LINK: Klik hier voor de opdracht over het opmaken in Word]](https://xerte.summacollege.nl/USER-FILES/17405-sark-Nottingham/media/Zinnen_opmaken_A1.docx)**
+**[[LINK: Klik hier voor de opdracht over het opmaken in Word]](/assets/oefenbestanden/zinnen-opmaken-a1.docx)**
 
 **Twijfel je over de opmaak?** Bekijk het filmpje nog een keer voor de juiste knoppen.
 
@@ -85,7 +85,7 @@ icoon: opdracht
 - **Stap 3:** Ga naar **Bestand** > **Opslaan als** en zet het document in jouw eigen map.
 - **Stap 4:** Laat de docent zien dat het bestand in je map staat.
 
-**[[LINK: Klik hier voor de opdracht over het opmaken in Word]](https://xerte.summacollege.nl/USER-FILES/17405-sark-Nottingham/media/Zinnen_opmaken_A2.docx)**
+**[[LINK: Klik hier voor de opdracht over het opmaken in Word]](/assets/oefenbestanden/zinnen-opmaken-a2.docx)**
 
 **Twijfel je over de opmaak?** Bekijk het filmpje nog een keer voor de juiste knoppen.
 
