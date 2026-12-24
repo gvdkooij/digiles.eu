@@ -4,7 +4,7 @@ volgorde: 70
 kleur: #9678DC, #F491C8
 module: Excel (de basis)
 afbeelding: assets/menu/dl92dv9kz.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17542#PG1765460811830
+handleiding: assets/handleidingen/excel-de-basis-voorwaardelijke-opmaak.pdf
 beschikbaar: 2026-03-01
 
 <!-- lesinhoud -->

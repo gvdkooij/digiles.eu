@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #FFC800, #FF8F1C
 module: Excel (de basis)
 afbeelding: assets/menu/d0htpd1rd.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17541#PG1765460811830
+handleiding: assets/handleidingen/excel-de-basis-gemiddelde-berekenen.pdf
 beschikbaar: 2026-03-01
 
 <!-- lesinhoud -->

@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Word (de basis)
 afbeelding: assets/menu/s06hf6fig.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17405#PG1765460811830
+handleiding: assets/handleidingen/word-de-basis-tekst-opmaken.pdf
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #9678DC, #F491C8
 module: Excel (de basis)
 afbeelding: assets/menu/hwvmnm8cr.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17534#PG1765460811830
+handleiding: assets/handleidingen/excel-de-basis-excel-openen-en-sluiten.pdf
 beschikbaar: 2026-03-01
 
 <!-- lesinhoud -->

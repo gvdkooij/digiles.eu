@@ -4,7 +4,7 @@ volgorde: 50
 kleur: #008273, #47D7AC
 module: Excel (de basis)
 afbeelding: assets/menu/qj215044i.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17540#PG1765460811830
+handleiding: assets/handleidingen/excel-de-basis-formules.pdf
 beschikbaar: 2026-03-01
 
 <!-- lesinhoud -->
