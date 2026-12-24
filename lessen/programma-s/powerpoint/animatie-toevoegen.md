@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #F491C8, #DC1E50
 module: PowerPoint
 icoon: book-open
-handleiding: assets/handleidingen/powerpoint-animatie-toevoegen.pdf
+handleiding: assets/handleidingen/powerpoint-animatie-toevoegen.md
 beschikbaar: 2026-02-28
 
 <!-- lesinhoud -->

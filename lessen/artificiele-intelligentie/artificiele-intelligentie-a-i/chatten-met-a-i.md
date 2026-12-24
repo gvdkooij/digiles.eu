@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Artificiële Intelligentie (A.I.)
 icoon: message-circle
-handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.pdf
+handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.md
 
 <!-- lesinhoud -->
 

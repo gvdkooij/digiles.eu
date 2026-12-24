@@ -61,7 +61,7 @@ icoon: potlood
 Maak een map.
 ```
 
-Voor een Xerte-les: voeg `link: https://...` toe in de kop; voor een handleiding `handleiding: https://...`.
+Voor een Xerte-les: voeg `link: https://...` toe in de kop; voor een externe handleiding `handleiding: https://...`.
 Met `zichtbaar: nee` kan een map of les ook buiten het archief worden verborgen.
 Met `aftekenlijst: nee` blijft een les zichtbaar in het menu, maar wordt deze weggelaten uit de automatisch gegenereerde aftekenlijst. Zet deze instelling in de kop met menugegevens, vóór de eerste sectie. Gebruik dit in `map.md` om een hele map inclusief onderliggende lessen uit de aftekenlijst te houden. Zonder deze instelling worden zichtbare lessen standaard opgenomen.
 
@@ -83,7 +83,17 @@ Open http://localhost:8000. Zonder geldige maplijst geeft het menu een duidelijk
 De bestaande robots-meta is uitgebreid naar beide HTML-ingangen; `robots.txt` vraagt crawlers weg te blijven. Voor alle bestandstypen, ook Markdown, voeg desgewenst op de server `add_header X-Robots-Tag "noindex, nofollow, noarchive" always;` toe aan de toepasselijke Nginx-location(s). Robots-instellingen zijn geen garantie tegen indexering; gebruik authenticatie als toegang daadwerkelijk beperkt moet zijn. De bestaande serverauthenticatie is niet gewijzigd.
 
 ## Inventarisatie
-7 hoofdcategorieën, 10 submappen, 71 directe lesbestanden (59 onderdelen en 12 losse lessen), 71 startlinks en 68 docentenhandleidingen. Titels, volgorde en links komen uit het originele openbare menu. 69 actieve onderdelen bevatten nu hun volledige Markdown-lesinhoud in dezelfde lesmap; 2 externe onderwerpkiezers verwijzen rechtstreeks door.
+7 hoofdcategorieën, 10 submappen, 71 directe lesbestanden (59 onderdelen en 12 losse lessen), 71 startlinks en 67 koppelingen naar docentenhandleidingen. Titels, volgorde en links komen uit het originele openbare menu. 69 actieve onderdelen bevatten nu hun volledige Markdown-lesinhoud in dezelfde lesmap; 2 externe onderwerpkiezers verwijzen rechtstreeks door.
 
 ## Terugzetten
 `backup-2026-12-18` verwijst naar de oorspronkelijke main-commit `58be609feaa3abbf0c146b19bc796712ba2bea91`. De nieuwe versie staat op `herbouw-klassiek`; merge pas na goedkeuring. Behoud de webhook gericht op main.
+
+## Een docentenhandleiding aanpassen
+
+1. Open [assets/handleidingen](assets/handleidingen) en kies het bestand met de extensie `.md`. De vijf AI-lessen delen [één bestand](assets/handleidingen/ai-les-1-tot-en-met-5.md).
+2. Klik op het potlood in GitHub. Pas de tekst aan en laat de titel met `# ` staan. Gebruik `## ` voor koppen, `### ` voor tussenkoppen, `- ` voor opsommingen en `**vet**` voor nadruk. Tabellen gebruiken verticale strepen. Werk de datum zelf bij.
+3. Sla de wijziging op in main. Open na publicatie de leskaart en klik op **Docentenhandleiding (PDF)**. Vernieuw een eerder geopend voorbeeld om de nieuwe versie te zien.
+
+Het veld `handleiding: assets/handleidingen/sneltoetsen-gebruiken.md` in de les bepaalt welke tekst wordt gebruikt. De browser haalt die Markdown bij het openen opnieuw op. De gegenereerde PDF staat alleen in het geheugen van de browser. De knop **Download PDF** bewaart een eigen kopie. **Originele PDF** toont de ongewijzigde Xerte-versie. Rechtstreekse oude PDF-links blijven dus de oorspronkelijke inhoud tonen.
+
+De weergave gebruikt lokaal opgeslagen Marked 15.0.12, pdfmake 0.2.20 en Roboto in assets/pdf. HTML en afbeeldingen worden niet ingeladen. Test alle gekoppelde documenten met `node tests/handleidingen.cjs` vanaf de hoofdmap (Node 20 of hoger).

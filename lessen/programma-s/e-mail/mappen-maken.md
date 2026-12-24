@@ -4,7 +4,7 @@ volgorde: 50
 kleur: #008273, #47D7AC
 module: E-mail
 afbeelding: assets/menu/uhsbj1ka9.png
-handleiding: assets/handleidingen/e-mail-mappen-maken.pdf
+handleiding: assets/handleidingen/e-mail-mappen-maken.md
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

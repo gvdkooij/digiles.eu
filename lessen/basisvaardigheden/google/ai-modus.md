@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Google
 icoon: list-checks
-handleiding: assets/handleidingen/google-ai-modus.pdf
+handleiding: assets/handleidingen/google-ai-modus.md
 
 <!-- lesinhoud -->
 

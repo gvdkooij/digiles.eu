@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: Muis gebruiken
 icoon: list-checks
-handleiding: assets/handleidingen/klikken-en-dubbel-klikken-met-een-touchpad.pdf
+handleiding: assets/handleidingen/klikken-en-dubbel-klikken-met-een-touchpad.md
 
 <!-- lesinhoud -->
 

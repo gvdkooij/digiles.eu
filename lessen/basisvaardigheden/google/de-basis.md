@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #9678DC, #F491C8
 module: Google
 icoon: list-checks
-handleiding: assets/handleidingen/google-de-basis.pdf
+handleiding: assets/handleidingen/google-de-basis.md
 
 <!-- lesinhoud -->
 

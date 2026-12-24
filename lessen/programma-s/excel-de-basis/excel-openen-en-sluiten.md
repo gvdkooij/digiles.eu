@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #9678DC, #F491C8
 module: Excel (de basis)
 afbeelding: assets/menu/hwvmnm8cr.png
-handleiding: assets/handleidingen/excel-de-basis-excel-openen-en-sluiten.pdf
+handleiding: assets/handleidingen/excel-de-basis-excel-openen-en-sluiten.md
 beschikbaar: 2026-03-01
 
 <!-- lesinhoud -->

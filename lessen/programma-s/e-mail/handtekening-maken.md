@@ -4,7 +4,7 @@ volgorde: 80
 kleur: #19E196, #008273
 module: E-mail
 afbeelding: assets/menu/ty103880z.png
-handleiding: assets/handleidingen/e-mail-handtekening-maken.pdf
+handleiding: assets/handleidingen/e-mail-handtekening-maken.md
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

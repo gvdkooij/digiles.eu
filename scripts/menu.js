@@ -150,8 +150,11 @@ function card(item,depth){
   buttons.append(button(url,"Start het onderdeel →",item.hasLesson||!!external));
  }
  if(config.functionaliteiten.docentenhandleidingen && item.handleiding){
-  if(/^assets\/handleidingen\/[a-z0-9-]+\.pdf$/i.test(item.handleiding)){
-   buttons.append(button(item.handleiding,"Docentenhandleiding (PDF)",true));
+  const local = /^assets\/handleidingen\/([a-z0-9-]+)\.(md|pdf)$/i.exec(item.handleiding);
+  if(local){
+   // Ook oudere, gecachte leskaarten gebruiken de actuele Markdown.
+   const url = "handleiding.html?les=" + encodeURIComponent(local[1]);
+   buttons.append(button(url,"Docentenhandleiding (PDF)",true));
   }else if(safeExternal(item.handleiding)){
    buttons.append(teacher(item));
   }

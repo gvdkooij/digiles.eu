@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #FFC800, #FF8F1C
 module: E-mail
 afbeelding: assets/menu/0ybaocxpf.png
-handleiding: assets/handleidingen/e-mail-verzonden-en-verwijderde-items.pdf
+handleiding: assets/handleidingen/e-mail-verzonden-en-verwijderde-items.md
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

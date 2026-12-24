@@ -4,7 +4,7 @@ volgorde: 100
 kleur: #F491C8, #DC1E50
 module: Word (de basis)
 icoon: presentation
-handleiding: assets/handleidingen/word-de-basis-grafieken-maken.pdf
+handleiding: assets/handleidingen/word-de-basis-grafieken-maken.md
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

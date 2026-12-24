@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: E-mail
 afbeelding: assets/menu/qew4anwj9.png
-handleiding: assets/handleidingen/e-mail-beantwoorden-en-doorsturen.pdf
+handleiding: assets/handleidingen/e-mail-beantwoorden-en-doorsturen.md
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

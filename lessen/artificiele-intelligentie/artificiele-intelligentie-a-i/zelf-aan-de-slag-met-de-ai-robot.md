@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #FFC800, #FF8F1C
 module: Artificiële Intelligentie (A.I.)
 icoon: message-circle
-handleiding: assets/handleidingen/zelf-aan-de-slag-met-de-ai-robot.pdf
+handleiding: assets/handleidingen/zelf-aan-de-slag-met-de-ai-robot.md
 
 <!-- lesinhoud -->
 

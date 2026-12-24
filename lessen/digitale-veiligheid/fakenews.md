@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #9678DC, #F491C8
 module: Digitale Veiligheid
 afbeelding: assets/menu/x872ud5y8.png
-handleiding: assets/handleidingen/fakenews.pdf
+handleiding: assets/handleidingen/fakenews.md
 beschikbaar: 2026-04-02
 
 ## Wat ga je leren?

@@ -4,7 +4,7 @@ volgorde: 50
 kleur: #008273, #47D7AC
 module: Canva
 icoon: book-open
-handleiding: assets/handleidingen/canva-animatie-maken.pdf
+handleiding: assets/handleidingen/canva-animatie-maken.md
 
 <!-- lesinhoud -->
 

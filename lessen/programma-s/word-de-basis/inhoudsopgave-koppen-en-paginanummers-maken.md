@@ -4,7 +4,7 @@ volgorde: 110
 kleur: #008273, #47D7AC
 module: Word (de basis)
 icoon: layers
-handleiding: assets/handleidingen/word-de-basis-inhoudsopgave-koppen-en-paginanummers-maken.pdf
+handleiding: assets/handleidingen/word-de-basis-inhoudsopgave-koppen-en-paginanummers-maken.md
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

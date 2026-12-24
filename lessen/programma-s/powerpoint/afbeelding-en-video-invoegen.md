@@ -4,7 +4,7 @@ volgorde: 50
 kleur: #008273, #47D7AC
 module: PowerPoint
 icoon: book-open
-handleiding: assets/handleidingen/powerpoint-afbeelding-en-video-invoegen.pdf
+handleiding: assets/handleidingen/powerpoint-afbeelding-en-video-invoegen.md
 beschikbaar: 2026-02-28
 
 <!-- lesinhoud -->

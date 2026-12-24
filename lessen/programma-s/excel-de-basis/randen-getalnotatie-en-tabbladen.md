@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #F491C8, #DC1E50
 module: Excel (de basis)
 afbeelding: assets/menu/g9rqdq2gy.png
-handleiding: assets/handleidingen/excel-de-basis-randen-getalnotatie-en-tabbladen.pdf
+handleiding: assets/handleidingen/excel-de-basis-randen-getalnotatie-en-tabbladen.md
 beschikbaar: 2026-03-01
 
 <!-- lesinhoud -->

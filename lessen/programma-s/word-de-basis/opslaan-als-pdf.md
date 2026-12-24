@@ -4,7 +4,7 @@ volgorde: 70
 kleur: #9678DC, #F491C8
 module: Word (de basis)
 afbeelding: assets/menu/sgu7k3eya.png
-handleiding: assets/handleidingen/word-de-basis-opslaan-als-pdf.pdf
+handleiding: assets/handleidingen/word-de-basis-opslaan-als-pdf.md
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

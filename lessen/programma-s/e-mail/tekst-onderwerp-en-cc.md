@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: E-mail
 afbeelding: assets/menu/r9t0rmnra.png
-handleiding: assets/handleidingen/e-mail-tekst-onderwerp-en-cc.pdf
+handleiding: assets/handleidingen/e-mail-tekst-onderwerp-en-cc.md
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

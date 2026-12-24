@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: Word (de basis)
 icoon: list-checks
-handleiding: assets/handleidingen/word-de-basis-spelling-controleren.pdf
+handleiding: assets/handleidingen/word-de-basis-spelling-controleren.md
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

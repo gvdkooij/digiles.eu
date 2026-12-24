@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #008273, #47D7AC
 module: Digitale Veiligheid
 icoon: notebook-text
-handleiding: assets/handleidingen/multi-factor-authentificatie-m-f-a.pdf
+handleiding: assets/handleidingen/multi-factor-authentificatie-m-f-a.md
 
 ## Wat ga je leren?
 

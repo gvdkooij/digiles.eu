@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #F491C8, #DC1E50
 module: Programma's
 icoon: cloud
-handleiding: assets/handleidingen/programma-s-werken-in-de-cloud.pdf
+handleiding: assets/handleidingen/programma-s-werken-in-de-cloud.md
 beschikbaar: 2026-03-18
 
 ## Wat ga je leren?

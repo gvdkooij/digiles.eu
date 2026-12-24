@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: Excel (de basis)
 afbeelding: assets/menu/8864zesof.png
-handleiding: assets/handleidingen/excel-de-basis-cellen-kolommen-en-rijen.pdf
+handleiding: assets/handleidingen/excel-de-basis-cellen-kolommen-en-rijen.md
 beschikbaar: 2026-03-01
 
 <!-- lesinhoud -->

@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #9678DC, #F491C8
 module: Toetsenbord gebruiken
 icoon: keyboard
-handleiding: assets/handleidingen/het-toetsenbord-leren-kennen.pdf
+handleiding: assets/handleidingen/het-toetsenbord-leren-kennen.md
 
 ## Wat ga je leren?
 

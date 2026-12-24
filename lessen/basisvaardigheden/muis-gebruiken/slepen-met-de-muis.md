@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Muis gebruiken
 afbeelding: assets/menu/w74yvrn6q.png
-handleiding: assets/handleidingen/slepen-met-de-muis.pdf
+handleiding: assets/handleidingen/slepen-met-de-muis.md
 
 <!-- lesinhoud -->
 

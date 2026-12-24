@@ -4,7 +4,7 @@ volgorde: 80
 kleur: #19E196, #008273
 module: Word (de basis)
 afbeelding: assets/menu/jv695vhvt.png
-handleiding: assets/handleidingen/word-de-basis-strepen-trekken.pdf
+handleiding: assets/handleidingen/word-de-basis-strepen-trekken.md
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

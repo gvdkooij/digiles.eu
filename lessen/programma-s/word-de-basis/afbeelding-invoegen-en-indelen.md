@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #F491C8, #DC1E50
 module: Word (de basis)
 icoon: image
-handleiding: assets/handleidingen/word-de-basis-afbeelding-invoegen-en-indelen.pdf
+handleiding: assets/handleidingen/word-de-basis-afbeelding-invoegen-en-indelen.md
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

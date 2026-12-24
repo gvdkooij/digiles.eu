@@ -4,7 +4,7 @@ volgorde: 50
 kleur: #008273, #47D7AC
 module: Word (de basis)
 afbeelding: assets/menu/xbotdyjb6.png
-handleiding: assets/handleidingen/word-de-basis-vormen-gebruiken.pdf
+handleiding: assets/handleidingen/word-de-basis-vormen-gebruiken.md
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

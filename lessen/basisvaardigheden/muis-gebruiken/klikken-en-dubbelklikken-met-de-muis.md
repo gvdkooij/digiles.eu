@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #9678DC, #F491C8
 module: Muis gebruiken
 afbeelding: assets/menu/dymrpmolx.png
-handleiding: assets/handleidingen/klikken-en-dubbelklikken-met-de-muis.pdf
+handleiding: assets/handleidingen/klikken-en-dubbelklikken-met-de-muis.md
 
 <!-- lesinhoud -->
 

@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #F491C8, #DC1E50
 module: Canva
 icoon: book-open
-handleiding: assets/handleidingen/canva-dia-achtergrond-en-transitie.pdf
+handleiding: assets/handleidingen/canva-dia-achtergrond-en-transitie.md
 
 <!-- lesinhoud -->
 

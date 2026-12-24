@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #F491C8, #DC1E50
 module: E-mail
 afbeelding: assets/menu/f4bt49njm.png
-handleiding: assets/handleidingen/e-mail-bijlage-verzenden.pdf
+handleiding: assets/handleidingen/e-mail-bijlage-verzenden.md
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

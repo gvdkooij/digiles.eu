@@ -4,7 +4,7 @@ volgorde: 90
 kleur: #0064B4, #9678DC
 module: Word (de basis)
 icoon: file-text
-handleiding: assets/handleidingen/word-de-basis-voorblad-maken.pdf
+handleiding: assets/handleidingen/word-de-basis-voorblad-maken.md
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

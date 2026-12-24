@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #008273, #47D7AC
 module: Denken als een computer
 icoon: notebook-text
-handleiding: assets/handleidingen/patronen-herkennen.pdf
+handleiding: assets/handleidingen/patronen-herkennen.md
 beschikbaar: 2026-03-01
 
 ## Wat ga je leren?

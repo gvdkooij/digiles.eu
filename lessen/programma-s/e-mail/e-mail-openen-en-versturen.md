@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #9678DC, #F491C8
 module: E-mail
 afbeelding: assets/menu/rvm6g8gdk.png
-handleiding: assets/handleidingen/e-mail-e-mail-openen-en-versturen.pdf
+handleiding: assets/handleidingen/e-mail-e-mail-openen-en-versturen.md
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

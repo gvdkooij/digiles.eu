@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Canva
 icoon: book-open
-handleiding: assets/handleidingen/canva-dia-toevoegen.pdf
+handleiding: assets/handleidingen/canva-dia-toevoegen.md
 
 <!-- lesinhoud -->
 

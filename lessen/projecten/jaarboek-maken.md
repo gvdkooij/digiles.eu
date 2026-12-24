@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #008273, #47D7AC
 module: Projecten
 icoon: book-open
-handleiding: assets/handleidingen/jaarboek-maken.pdf
+handleiding: assets/handleidingen/jaarboek-maken.md
 beschikbaar: 2026-03-12
 
 ## Wat ga je leren?

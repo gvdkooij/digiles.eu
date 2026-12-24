@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: Artificiële Intelligentie (A.I.)
 icoon: message-circle
-handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.pdf
+handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.md
 
 <!-- lesinhoud -->
 

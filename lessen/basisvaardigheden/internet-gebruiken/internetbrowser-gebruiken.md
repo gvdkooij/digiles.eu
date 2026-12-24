@@ -5,7 +5,7 @@ kleur: #19E196, #008273
 module: Internet gebruiken
 icoon: globe
 omschrijving: Oefen met vette tekst en koppen.
-handleiding: assets/handleidingen/internetbrowser-gebruiken.pdf
+handleiding: assets/handleidingen/internetbrowser-gebruiken.md
 
 ## Wat ga je leren?
 

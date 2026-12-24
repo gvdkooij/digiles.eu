@@ -4,7 +4,7 @@ volgorde: 70
 kleur: #9678DC, #F491C8
 module: E-mail
 afbeelding: assets/menu/537kr6pjt.png
-handleiding: assets/handleidingen/e-mail-concepten-drafts.pdf
+handleiding: assets/handleidingen/e-mail-concepten-drafts.md
 beschikbaar: 2026-02-21
 
 <!-- lesinhoud -->

@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #FFC800, #FF8F1C
 module: Word (de basis)
 afbeelding: assets/menu/3tkipxp6u.png
-handleiding: assets/handleidingen/word-de-basis-tabel-maken.pdf
+handleiding: assets/handleidingen/word-de-basis-tabel-maken.md
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

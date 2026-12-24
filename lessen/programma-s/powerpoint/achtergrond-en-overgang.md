@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: PowerPoint
 icoon: book-open
-handleiding: assets/handleidingen/powerpoint-achtergrond-en-overgang.pdf
+handleiding: assets/handleidingen/powerpoint-achtergrond-en-overgang.md
 beschikbaar: 2026-02-28
 
 <!-- lesinhoud -->

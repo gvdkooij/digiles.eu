@@ -4,7 +4,7 @@ volgorde: 70
 kleur: #9678DC, #F491C8
 module: Excel (de basis)
 afbeelding: assets/menu/dl92dv9kz.png
-handleiding: assets/handleidingen/excel-de-basis-voorwaardelijke-opmaak.pdf
+handleiding: assets/handleidingen/excel-de-basis-voorwaardelijke-opmaak.md
 beschikbaar: 2026-03-01
 
 <!-- lesinhoud -->

@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: Google
 icoon: list-checks
-handleiding: assets/handleidingen/google-afbeeldingen.pdf
+handleiding: assets/handleidingen/google-afbeeldingen.md
 
 <!-- lesinhoud -->
 

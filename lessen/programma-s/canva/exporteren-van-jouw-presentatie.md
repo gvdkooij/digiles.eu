@@ -4,7 +4,7 @@ volgorde: 70
 kleur: #9678DC, #F491C8
 module: Canva
 icoon: book-open
-handleiding: assets/handleidingen/canva-exporteren-van-jouw-presentatie.pdf
+handleiding: assets/handleidingen/canva-exporteren-van-jouw-presentatie.md
 
 <!-- lesinhoud -->
 

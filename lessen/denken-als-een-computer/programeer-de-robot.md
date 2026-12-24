@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #FFC800, #FF8F1C
 module: Denken als een computer
 icoon: notebook-text
-handleiding: assets/handleidingen/programeer-de-robot.pdf
+handleiding: assets/handleidingen/programeer-de-robot.md
 
 ## Wat ga je leren?
 

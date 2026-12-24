@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #FFC800, #FF8F1C
 module: Canva
 icoon: book-open
-handleiding: assets/handleidingen/canva-afbeelding-of-video-invoegen.pdf
+handleiding: assets/handleidingen/canva-afbeelding-of-video-invoegen.md
 
 <!-- lesinhoud -->
 

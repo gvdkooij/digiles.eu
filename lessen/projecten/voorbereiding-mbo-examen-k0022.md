@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #19E196, #008273
 module: Projecten
 icoon: notebook-text
-handleiding: assets/handleidingen/voorbereiding-mbo-examen-k0022.pdf
+handleiding: assets/handleidingen/voorbereiding-mbo-examen-k0022.md
 
 ## Wat ga je leren?
 

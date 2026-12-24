@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #F491C8, #DC1E50
 module: Google
 icoon: list-checks
-handleiding: assets/handleidingen/google-zoeken-met-een-afbeelding.pdf
+handleiding: assets/handleidingen/google-zoeken-met-een-afbeelding.md
 
 <!-- lesinhoud -->
 

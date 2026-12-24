@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Excel (de basis)
 afbeelding: assets/menu/ojzhc43h3.png
-handleiding: assets/handleidingen/excel-de-basis-cursor-gebruiken.pdf
+handleiding: assets/handleidingen/excel-de-basis-cursor-gebruiken.md
 beschikbaar: 2026-03-01
 
 <!-- lesinhoud -->

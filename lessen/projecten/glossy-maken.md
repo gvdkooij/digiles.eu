@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #9678DC, #F491C8
 module: Projecten
 icoon: book-open
-handleiding: assets/handleidingen/glossy-maken.pdf
+handleiding: assets/handleidingen/glossy-maken.md
 beschikbaar: 2026-04-01
 
 ## Wat ga je leren?

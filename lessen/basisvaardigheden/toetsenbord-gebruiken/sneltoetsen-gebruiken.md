@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: Toetsenbord gebruiken
 icoon: keyboard
-handleiding: assets/handleidingen/sneltoetsen-gebruiken.pdf
+handleiding: assets/handleidingen/sneltoetsen-gebruiken.md
 
 ## Wat ga je leren?
 

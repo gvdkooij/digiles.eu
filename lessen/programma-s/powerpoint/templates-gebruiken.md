@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #FFC800, #FF8F1C
 module: PowerPoint
 icoon: book-open
-handleiding: assets/handleidingen/powerpoint-templates-gebruiken.pdf
+handleiding: assets/handleidingen/powerpoint-templates-gebruiken.md
 beschikbaar: 2026-02-28
 
 <!-- lesinhoud -->

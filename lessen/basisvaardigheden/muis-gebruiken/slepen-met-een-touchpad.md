@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #F491C8, #DC1E50
 module: Muis gebruiken
 icoon: list-checks
-handleiding: assets/handleidingen/slepen-met-een-touchpad.pdf
+handleiding: assets/handleidingen/slepen-met-een-touchpad.md
 
 <!-- lesinhoud -->
 

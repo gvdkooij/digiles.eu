@@ -4,7 +4,7 @@ volgorde: 40
 kleur: #F491C8, #DC1E50
 module: Artificiële Intelligentie (A.I.)
 icoon: message-circle
-handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.pdf
+handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.md
 
 <!-- lesinhoud -->
 

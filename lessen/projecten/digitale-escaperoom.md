@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #FFC800, #FF8F1C
 module: Projecten
 icoon: lock
-handleiding: assets/handleidingen/digitale-escaperoom.pdf
+handleiding: assets/handleidingen/digitale-escaperoom.md
 beschikbaar: 2026-03-31
 
 ## Wat ga je leren?

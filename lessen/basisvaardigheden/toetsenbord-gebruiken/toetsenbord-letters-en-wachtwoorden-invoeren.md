@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Toetsenbord gebruiken
 icoon: lock
-handleiding: assets/handleidingen/toetsenbord-letters-en-wachtwoorden-invoeren.pdf
+handleiding: assets/handleidingen/toetsenbord-letters-en-wachtwoorden-invoeren.md
 
 ## Wat ga je leren?
 

@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: Canva
 icoon: book-open
-handleiding: assets/handleidingen/canva-openen.pdf
+handleiding: assets/handleidingen/canva-openen.md
 
 <!-- lesinhoud -->
 

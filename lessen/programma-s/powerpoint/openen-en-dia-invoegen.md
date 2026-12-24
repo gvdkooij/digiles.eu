@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #19E196, #008273
 module: PowerPoint
 icoon: book-open
-handleiding: assets/handleidingen/powerpoint-openen-en-dia-invoegen.pdf
+handleiding: assets/handleidingen/powerpoint-openen-en-dia-invoegen.md
 beschikbaar: 2026-02-28
 
 <!-- lesinhoud -->
