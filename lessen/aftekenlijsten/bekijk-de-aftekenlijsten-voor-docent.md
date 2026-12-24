@@ -31,7 +31,7 @@ Wij kunnen ons voorstellen dat je de voortgang per klas wilt bijhouden. Wij hebb
 
 Heb je er meer, gebruik dan [dit Word-bestand](https://xerte.summacollege.nl/USER-FILES/17699-sark-Nottingham/media/afteken/Aftekenlijst_v2_%28klas%29.docx) om het eventueel aan te passen.
 
-Je kunt het ook direct printen vanaf [dit PDF-bestand](https://xerte.summacollege.nl/USER-FILES/17699-sark-Nottingham/media/afteken/Aftekenlijst_v2_%28klas%29.pdf).
+Je kunt het ook direct printen vanaf [dit PDF-bestand](aftekenlijst-klas.pdf).
 
 ## Aftekenlijst individueel
 pagina: page3
@@ -42,7 +42,7 @@ Wil je de student de regie geven over het proces. Daarvoor hebben wij indivuele 
 
 Wil je iets aanpassen? Gebruik dan [dit Word-bestand](https://xerte.summacollege.nl/USER-FILES/17699-sark-Nottingham/media/afteken/Aftekenlijst_v2.docx) om het eventueel aan te passen.
 
-Je kunt het ook direct printen vanaf [dit PDF-bestand](https://xerte.summacollege.nl/USER-FILES/17699-sark-Nottingham/media/afteken/Aftekenlijst_v3.pdf).
+Je kunt het ook direct printen vanaf [dit PDF-bestand](aftekenlijst-individueel.pdf).
 
 ### Actuele aftekenlijst Digiles.eu
 
