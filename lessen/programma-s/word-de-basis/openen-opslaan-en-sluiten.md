@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #9678DC, #F491C8
 module: Word (de basis)
 icoon: book-open
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17401#PG1765460811830
+handleiding: assets/handleidingen/word-de-basis-openen-opslaan-en-sluiten.pdf
 beschikbaar: 2026-02-05
 
 ## Wat ga je leren?

@@ -4,7 +4,7 @@ volgorde: 100
 kleur: #F491C8, #DC1E50
 module: Word (de basis)
 icoon: presentation
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17463#PG1765460811830
+handleiding: assets/handleidingen/word-de-basis-grafieken-maken.pdf
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

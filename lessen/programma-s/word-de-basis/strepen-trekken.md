@@ -4,7 +4,7 @@ volgorde: 80
 kleur: #19E196, #008273
 module: Word (de basis)
 afbeelding: assets/menu/jv695vhvt.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17442#PG1765460811830
+handleiding: assets/handleidingen/word-de-basis-strepen-trekken.pdf
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->

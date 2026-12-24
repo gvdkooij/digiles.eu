@@ -4,7 +4,7 @@ volgorde: 50
 kleur: #008273, #47D7AC
 module: Word (de basis)
 afbeelding: assets/menu/xbotdyjb6.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17433#PG1765460811830
+handleiding: assets/handleidingen/word-de-basis-vormen-gebruiken.pdf
 beschikbaar: 2026-02-05
 
 <!-- lesinhoud -->
