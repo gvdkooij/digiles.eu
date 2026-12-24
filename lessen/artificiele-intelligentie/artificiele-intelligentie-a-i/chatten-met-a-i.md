@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #0064B4, #9678DC
 module: Artificiële Intelligentie (A.I.)
 icoon: message-circle
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17489#PG1765460811830
+handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.pdf
 
 <!-- lesinhoud -->
 
