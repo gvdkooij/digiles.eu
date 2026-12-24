@@ -4,7 +4,7 @@ volgorde: 70
 kleur: #9678DC, #F491C8
 module: Canva
 icoon: book-open
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17577#PG1765460811830
+handleiding: assets/handleidingen/canva-exporteren-van-jouw-presentatie.pdf
 
 <!-- lesinhoud -->
 

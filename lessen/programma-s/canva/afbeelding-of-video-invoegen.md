@@ -4,7 +4,7 @@ volgorde: 60
 kleur: #FFC800, #FF8F1C
 module: Canva
 icoon: book-open
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17571#PG1765460811830
+handleiding: assets/handleidingen/canva-afbeelding-of-video-invoegen.pdf
 
 <!-- lesinhoud -->
 
