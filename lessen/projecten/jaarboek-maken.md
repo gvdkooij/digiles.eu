@@ -4,7 +4,7 @@ volgorde: 10
 kleur: #008273, #47D7AC
 module: Projecten
 icoon: book-open
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17654#PG1765460811830
+handleiding: assets/handleidingen/jaarboek-maken.pdf
 beschikbaar: 2026-03-12
 
 ## Wat ga je leren?

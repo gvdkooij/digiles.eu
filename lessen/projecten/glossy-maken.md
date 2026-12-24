@@ -4,7 +4,7 @@ volgorde: 30
 kleur: #9678DC, #F491C8
 module: Projecten
 icoon: book-open
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17653#PG1765460811830
+handleiding: assets/handleidingen/glossy-maken.pdf
 beschikbaar: 2026-04-01
 
 ## Wat ga je leren?

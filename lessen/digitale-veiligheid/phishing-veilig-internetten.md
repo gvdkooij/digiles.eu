@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #FFC800, #FF8F1C
 module: Digitale Veiligheid
 afbeelding: assets/menu/fdr031191.png
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17543#PG1765460811830
+handleiding: assets/handleidingen/phishing-veilig-internetten.pdf
 beschikbaar: 2026-02-18
 
 ## Wat ga je leren?

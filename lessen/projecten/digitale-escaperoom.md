@@ -4,7 +4,7 @@ volgorde: 20
 kleur: #FFC800, #FF8F1C
 module: Projecten
 icoon: lock
-handleiding: https://xerte.summacollege.nl/play.php?template_id=17637#PG1765460811830
+handleiding: assets/handleidingen/digitale-escaperoom.pdf
 beschikbaar: 2026-03-31
 
 ## Wat ga je leren?
