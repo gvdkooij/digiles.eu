@@ -11,7 +11,7 @@ beschikbaar: 2026-02-21
 
 # Bijlage verzenden
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17455-sark-Nottingham/media/bijlage.png
+afbeelding: /assets/lesafbeeldingen/17455-bijlage.png
 startbeeld: achtergrond
 alt: Bijlage verzenden
 navigatie: menu

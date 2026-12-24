@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/zelf-aan-de-slag-met-de-ai-robot.md
 
 # Zelf aan de slag met de AI-robot.
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17492-sark-Nottingham/media/canvad_a_of_v_(2).png
+afbeelding: /assets/lesafbeeldingen/17492-canvad-a-of-v-2.png
 startbeeld: achtergrond
 alt: Zelf aan de slag met de AI-robot.
 navigatie: menu

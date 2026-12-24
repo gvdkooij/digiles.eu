@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/canva-openen.md
 
 # Canva: Openen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17574-sark-Nottingham/media/canva_open_en_sluit.png
+afbeelding: /assets/lesafbeeldingen/17574-canva-open-en-sluit.png
 startbeeld: achtergrond
 alt: Canva: Openen
 navigatie: menu

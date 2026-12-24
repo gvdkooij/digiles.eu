@@ -11,7 +11,7 @@ beschikbaar: 2026-02-05
 
 # Vormen gebruiken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17433-sark-Nottingham/media/Vormen.png
+afbeelding: /assets/lesafbeeldingen/17433-vormen.png
 startbeeld: achtergrond
 alt: Vormen gebruiken
 navigatie: menu

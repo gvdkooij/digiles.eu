@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/canva-dia-achtergrond-en-transitie.md
 
 # Canva: Dia achtergrond en transitie
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17576-sark-Nottingham/media/canva_transitie.png
+afbeelding: /assets/lesafbeeldingen/17576-canva-transitie.png
 startbeeld: achtergrond
 alt: Canva: Dia achtergrond en transitie
 navigatie: menu

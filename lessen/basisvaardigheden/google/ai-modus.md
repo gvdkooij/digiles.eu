@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/google-ai-modus.md
 
 # Google AI Modus
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17642-sark-Nottingham/media/canvad_a_of_v_(9).png
+afbeelding: /assets/lesafbeeldingen/17642-canvad-a-of-v-9.png
 startbeeld: achtergrond
 alt: Google AI Modus
 navigatie: menu

@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.md
 
 # Kunstmatige Intelligentie: A.I. en antwoorden
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17491-sark-Nottingham/media/Ai_video_1_(5).png
+afbeelding: /assets/lesafbeeldingen/17491-ai-video-1-5.png
 startbeeld: achtergrond
 alt: Kunstmatige Intelligentie: A.I. en antwoorden
 navigatie: menu

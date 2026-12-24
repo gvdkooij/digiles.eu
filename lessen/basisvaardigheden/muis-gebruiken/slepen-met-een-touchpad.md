@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/slepen-met-een-touchpad.md
 
 # Slepen met een touchpad
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17686-hewa-Nottingham/media/muis_klik_(1).png
+afbeelding: /assets/lesafbeeldingen/17399-muis-klik-1.png
 startbeeld: achtergrond
 alt: Touchpad
 navigatie: menu

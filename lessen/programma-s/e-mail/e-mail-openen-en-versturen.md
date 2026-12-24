@@ -11,7 +11,7 @@ beschikbaar: 2026-02-21
 
 # E-mail openen en versturen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17452-sark-Nottingham/media/Emailen.png
+afbeelding: /assets/lesafbeeldingen/17452-emailen.png
 startbeeld: achtergrond
 alt: E-mail openen en versturen
 navigatie: menu

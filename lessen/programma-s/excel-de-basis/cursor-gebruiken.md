@@ -11,7 +11,7 @@ beschikbaar: 2026-03-01
 
 # Cursor gebruiken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17536-sark-Nottingham/media/Excel%20Cursor%20(1).png
+afbeelding: /assets/lesafbeeldingen/17536-excel-cursor-1.png
 startbeeld: achtergrond
 alt: Cursor gebruiken
 navigatie: menu

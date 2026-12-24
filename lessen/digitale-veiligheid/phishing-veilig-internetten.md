@@ -25,7 +25,7 @@ Je leert dat je een sterk wachtwoord nodig hebt. En dat je jouw wachtwoord voor 
 
 # Omgaan met phishing
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17543-sark-Nottingham/media/Phsing.png
+afbeelding: /assets/lesafbeeldingen/17543-phsing.png
 startbeeld: achtergrond
 alt: Omgaan met phishing
 navigatie: menu

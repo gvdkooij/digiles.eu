@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/google-afbeeldingen.md
 
 # Google afbeeldingen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17641-sark-Nottingham/media/canvad_a_of_v_(8).png
+afbeelding: /assets/lesafbeeldingen/17641-canvad-a-of-v-8.png
 startbeeld: achtergrond
 alt: Google afbeeldingen
 navigatie: menu

@@ -11,7 +11,7 @@ beschikbaar: 2026-02-21
 
 # Beantwoorden en doorsturen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17454-sark-Nottingham/media/fw_re.png
+afbeelding: /assets/lesafbeeldingen/17454-fw-re.png
 startbeeld: achtergrond
 alt: Beantwoorden en doorsturen
 navigatie: menu

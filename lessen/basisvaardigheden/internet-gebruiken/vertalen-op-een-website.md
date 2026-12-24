@@ -15,7 +15,7 @@ Je leert hoe je een website kunt vertalen naar jouw eigen taal.
 
 # Internetpagina vertalen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17396-sark-Nottingham/media/Browser_(8).png
+afbeelding: /assets/lesafbeeldingen/17396-browser-8.png
 startbeeld: achtergrond
 alt: Internetpagina vertalen
 navigatie: menu

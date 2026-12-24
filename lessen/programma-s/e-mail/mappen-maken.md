@@ -11,7 +11,7 @@ beschikbaar: 2026-02-21
 
 # Mappen maken in mailbox
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17456-sark-Nottingham/media/mappen.png
+afbeelding: /assets/lesafbeeldingen/17456-mappen.png
 startbeeld: achtergrond
 alt: Mappen maken in mailbox
 navigatie: menu

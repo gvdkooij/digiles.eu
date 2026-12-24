@@ -11,7 +11,7 @@ beschikbaar: 2026-02-05
 
 # Voorblad maken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17443-sark-Nottingham/media/Voorblad.png
+afbeelding: /assets/lesafbeeldingen/17443-voorblad.png
 startbeeld: achtergrond
 alt: Voorblad maken
 navigatie: menu

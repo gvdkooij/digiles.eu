@@ -11,7 +11,7 @@ beschikbaar: 2026-02-21
 
 # Wat betekent CC
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17453-sark-Nottingham/media/onderwerp.png
+afbeelding: /assets/lesafbeeldingen/17453-onderwerp.png
 startbeeld: achtergrond
 alt: Wat betekent CC
 navigatie: menu

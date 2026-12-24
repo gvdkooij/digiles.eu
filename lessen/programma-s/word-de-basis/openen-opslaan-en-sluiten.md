@@ -15,7 +15,7 @@ Je leert Word openen en te sluiten
 
 # Word openen, opslaan en sluiten
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17401-sark-Nottingham/media/Browser_(9).png
+afbeelding: /assets/lesafbeeldingen/17401-browser-9.png
 startbeeld: achtergrond
 alt: Word openen, opslaan en sluiten
 navigatie: menu

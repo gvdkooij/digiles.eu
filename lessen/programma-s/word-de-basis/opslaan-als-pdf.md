@@ -11,7 +11,7 @@ beschikbaar: 2026-02-05
 
 # Opslaan als PDF
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17441-sark-Nottingham/media/pdf_,alem.png
+afbeelding: /assets/lesafbeeldingen/17441-pdf-alem.png
 startbeeld: achtergrond
 alt: Opslaan als PDF
 navigatie: menu

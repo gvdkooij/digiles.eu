@@ -11,7 +11,7 @@ beschikbaar: 2026-02-28
 
 # Animatie toevoegen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17555-sark-Nottingham/media/pp_taniumatie.png
+afbeelding: /assets/lesafbeeldingen/17555-pp-taniumatie.png
 startbeeld: achtergrond
 alt: Animatie toevoegen
 navigatie: menu

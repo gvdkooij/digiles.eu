@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/klikken-en-dubbelklikken-met-de-muis.md
 
 # Muisgebruik (klikken en dubbelklikken)
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17397-sark-Nottingham/media/muis_klik.png
+afbeelding: /assets/lesafbeeldingen/17397-muis-klik.png
 startbeeld: achtergrond
 alt: Computermuis
 navigatie: menu

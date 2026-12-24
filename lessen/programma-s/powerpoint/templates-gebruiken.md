@@ -11,7 +11,7 @@ beschikbaar: 2026-02-28
 
 # Templates gebruiken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17557-sark-Nottingham/media/pp_template.png
+afbeelding: /assets/lesafbeeldingen/17557-pp-template.png
 startbeeld: achtergrond
 alt: Templates gebruiken
 navigatie: menu

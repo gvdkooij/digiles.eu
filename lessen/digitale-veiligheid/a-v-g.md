@@ -23,7 +23,7 @@ Nee zeggen: Jij mag zelf kiezen. Wil je niet dat een bedrijf jouw gegevens heeft
 
 # Algemene Verordening Gegevensbescherming (AVG)
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17588-sark-Nottingham/media/Kopie_van_62b6cb_(4).png
+afbeelding: /assets/lesafbeeldingen/17588-kopie-van-62b6cb-4.png
 startbeeld: achtergrond
 alt: Algemene Verordening Gegevensbescherming (AVG)
 navigatie: menu

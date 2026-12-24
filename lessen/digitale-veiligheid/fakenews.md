@@ -18,7 +18,7 @@ beschikbaar: 2026-04-02
 
 # Fakenews
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/HTI3.png
+afbeelding: /assets/lesafbeeldingen/17655-hti3.png
 startbeeld: achtergrond
 alt: Fakenews
 navigatie: menu
@@ -28,7 +28,7 @@ bron: https://xerte.summacollege.nl/play.php?template_id=17655#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA
 
-![Brain on Samsung One UI 4.0 January 2022](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/brain.jpg "70x37")Kennis is macht! ![Flexed Biceps on Samsung TouchWiz 7.1](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/flexed-biceps_1f4aa.png "40x40") Daarmee willen we zeggen, hoe meer je weet hoe 'sterker' je wordt.
+![Brain on Samsung One UI 4.0 January 2022](/assets/lesafbeeldingen/17655-brain.jpg "70x37")Kennis is macht! ![Flexed Biceps on Samsung TouchWiz 7.1](/assets/lesafbeeldingen/17655-flexed-biceps-1f4aa.png "40x40") Daarmee willen we zeggen, hoe meer je weet hoe 'sterker' je wordt.
 
 In deze les ga je iets leren van **'hacken'** en **'nepnieuws'**
 
@@ -60,33 +60,33 @@ type: slideshow
 ### Voorbeeld 1
 | Bericht 1 | Bericht 2 |
 | --- | --- |
-| ![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/Nieuwe%20map/MicrosoftTeams-image_%2870%29.png "450x311") | ![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/Nieuwe%20map/MicrosoftTeams-image_%2869%29.png "450x240") |
+| ![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-microsoftteams-image-70.png "450x311") | ![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-microsoftteams-image-69.png "450x240") |
 
 ### Voorbeeld 2
 | Bericht 1 | Bericht 2 |
 | --- | --- |
-| ![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/Nieuwe%20map/MicrosoftTeams-image_%2871%29.png "450x311") | ![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/Nieuwe%20map/MicrosoftTeams-image_%2872%29.png "450x311") |
+| ![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-microsoftteams-image-71.png "450x311") | ![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-microsoftteams-image-72.png "450x311") |
 
 ### Voorbeeld 3
 | Bericht 1 | Bericht 2 |
 | --- | --- |
-| ![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/Nieuwe%20map/MicrosoftTeams-image_%2874%29.png "450x307") | ![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/Nieuwe%20map/MicrosoftTeams-image_%2873%29.png "450x273") |
+| ![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-microsoftteams-image-74.png "450x307") | ![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-microsoftteams-image-73.png "450x273") |
 
 ### Voorbeeld 4
 | Bericht 1 | Bericht 2 |
 | --- | --- |
-| ![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/image%283%29.png "300x346") | ![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/image%284%29.png "300x346") |
+| ![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-image-3.png "300x346") | ![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-image-4.png "300x346") |
 
 ### Voorbeeld 5
 | Bericht 1 | Bericht 2 |
 | --- | --- |
-| ![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/MicrosoftTeams-image_%28120%29.png "350x265") | ![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/MicrosoftTeams-image_%28119%29.png "350x268") |
+| ![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-microsoftteams-image-120.png "350x265") | ![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-microsoftteams-image-119.png "350x268") |
 
 ### Voorbeeld 6
-![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/image%286%29.png "600x338")
+![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-image-6.png "600x338")
 
 ### Voorbeeld 7
-![Voorbeeldafbeelding](https://xerte.summacollege.nl/USER-FILES/17655-sark-Nottingham/media/image%287%29.png "600x340")
+![Voorbeeldafbeelding](/assets/lesafbeeldingen/17655-image-7.png "600x340")
 
 ## Hoe is dit gedaan? (in video)
 pagina: page4

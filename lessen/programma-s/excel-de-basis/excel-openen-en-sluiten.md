@@ -11,7 +11,7 @@ beschikbaar: 2026-03-01
 
 # Openen en sluiten
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17534-sark-Nottingham/media/Excel%20openen%20(1).png
+afbeelding: /assets/lesafbeeldingen/17534-excel-openen-1.png
 startbeeld: achtergrond
 alt: Openen en sluiten
 navigatie: menu

@@ -21,7 +21,7 @@ Je leert hoe je samen met klasgenoten in dezelfde tekst kunt typen.
 
 # Werken in de cloud
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17635-sark-Nottingham/media/canvad_a_of_v_(12).png
+afbeelding: /assets/lesafbeeldingen/17635-canvad-a-of-v-12.png
 startbeeld: achtergrond
 alt: Werken in de cloud
 navigatie: menu

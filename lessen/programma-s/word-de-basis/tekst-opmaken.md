@@ -11,7 +11,7 @@ beschikbaar: 2026-02-05
 
 # Tekst opmaken in Word
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17405-sark-Nottingham/media/Browser_(11).png
+afbeelding: /assets/lesafbeeldingen/17405-browser-11.png
 startbeeld: achtergrond
 alt: Tekst opmaken in Word
 navigatie: menu

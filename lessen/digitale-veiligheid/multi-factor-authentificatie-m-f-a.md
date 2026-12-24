@@ -20,7 +20,7 @@ Veiligheid: Je leert waarom je een code nooit aan een vreemde mag geven.
 
 # Multi-factor authentificatie (M.F.A.)
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17682-sark-Nottingham/media/canvad_a_of_v_(14).png
+afbeelding: /assets/lesafbeeldingen/17682-canvad-a-of-v-14.png
 startbeeld: achtergrond
 alt: Multi-factor authentificatie (M.F.A.)
 navigatie: menu

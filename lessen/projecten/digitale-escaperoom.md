@@ -15,7 +15,7 @@ Dit is een spel. Je gaat gebruiken wat je hebt geleerd in de lessen. Maak de zes
 
 # Operation Virusvrij
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17637-sark-Nottingham/media/canvad_a_of_v_(6).png
+afbeelding: /assets/lesafbeeldingen/17637-canvad-a-of-v-6.png
 startbeeld: achtergrond
 alt: Operation Virusvrij
 navigatie: menu

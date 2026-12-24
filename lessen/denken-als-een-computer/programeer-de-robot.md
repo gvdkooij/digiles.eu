@@ -18,7 +18,7 @@ Je leert hoe je een computer een duidelijke opdracht geeft, zodat hij niet in de
 
 # Programmeer de robot
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17613-sark-Nottingham/media/canvad_a_of_v_(3).png
+afbeelding: /assets/lesafbeeldingen/17613-canvad-a-of-v-3.png
 startbeeld: achtergrond
 alt: Programmeer de robot
 navigatie: menu

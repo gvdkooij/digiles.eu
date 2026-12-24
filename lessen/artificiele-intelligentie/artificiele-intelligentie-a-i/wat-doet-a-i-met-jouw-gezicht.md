@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.md
 
 # Kunstmatige Intelligentie: A.I. en gezichten
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17488-sark-Nottingham/media/Ai_video_1_(2).png
+afbeelding: /assets/lesafbeeldingen/17488-ai-video-1-2.png
 startbeeld: achtergrond
 alt: Kunstmatige Intelligentie: A.I. en gezichten
 navigatie: menu

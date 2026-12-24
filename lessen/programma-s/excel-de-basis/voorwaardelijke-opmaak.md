@@ -11,7 +11,7 @@ beschikbaar: 2026-03-01
 
 # Voorwaardelijke opmaak
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17542-sark-Nottingham/media/Excel_Cursor_(2).png
+afbeelding: /assets/lesafbeeldingen/17542-excel-cursor-2.png
 startbeeld: achtergrond
 alt: Voorwaardelijke opmaak
 navigatie: menu

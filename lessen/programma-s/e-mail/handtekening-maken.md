@@ -11,7 +11,7 @@ beschikbaar: 2026-02-21
 
 # Handtekening instellen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17467-sark-Nottingham/media/muis_klik_(2).png
+afbeelding: /assets/lesafbeeldingen/17467-muis-klik-2.png
 startbeeld: achtergrond
 alt: Handtekening instellen
 navigatie: menu

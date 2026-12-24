@@ -11,7 +11,7 @@ beschikbaar: 2026-02-05
 
 # Grafieken maken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17463-sark-Nottingham/media/drafts_(1).png
+afbeelding: /assets/lesafbeeldingen/17463-drafts-1.png
 startbeeld: achtergrond
 alt: Grafieken maken
 navigatie: menu

@@ -11,7 +11,7 @@ beschikbaar: 2026-02-05
 
 # Word spelling controleren
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17404-sark-Nottingham/media/Browser_(10).png
+afbeelding: /assets/lesafbeeldingen/17404-browser-10.png
 startbeeld: achtergrond
 alt: Word spelling controleren
 navigatie: menu

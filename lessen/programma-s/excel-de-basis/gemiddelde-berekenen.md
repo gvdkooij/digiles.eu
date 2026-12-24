@@ -11,7 +11,7 @@ beschikbaar: 2026-03-01
 
 # Gemiddelde berekenen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17541-sark-Nottingham/media/gemiddelde.png
+afbeelding: /assets/lesafbeeldingen/17541-gemiddelde.png
 startbeeld: achtergrond
 alt: Gemiddelde berekenen
 navigatie: menu

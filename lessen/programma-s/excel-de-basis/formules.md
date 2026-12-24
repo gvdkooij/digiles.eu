@@ -11,7 +11,7 @@ beschikbaar: 2026-03-01
 
 # Formulies
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17540-sark-Nottingham/media/plus_min_keer_deel.png
+afbeelding: /assets/lesafbeeldingen/17540-plus-min-keer-deel.png
 startbeeld: achtergrond
 alt: Formulies
 navigatie: menu

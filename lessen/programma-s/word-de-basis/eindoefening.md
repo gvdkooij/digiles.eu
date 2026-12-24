@@ -10,7 +10,7 @@ beschikbaar: 2026-02-05
 
 # Eindopdracht Word
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17528-hewa-Nottingham/media/Eindopdracht.jpg
+afbeelding: /assets/lesafbeeldingen/17528-eindopdracht.jpg
 startbeeld: achtergrond
 alt: Eindopdracht Word
 navigatie: menu

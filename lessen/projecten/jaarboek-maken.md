@@ -21,7 +21,7 @@ Je leert hoe je brainstormt om de leukste onderwerpen voor een boek te bedenken.
 
 # Jaarboek met de klas maken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17654-sark-Leerobject_basis/media/canvad_a_of_v_(13).png
+afbeelding: /assets/lesafbeeldingen/17654-canvad-a-of-v-13.png
 startbeeld: achtergrond
 alt: Jaarboek met de klas maken
 navigatie: menu

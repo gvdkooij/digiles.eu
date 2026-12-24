@@ -11,7 +11,7 @@ beschikbaar: 2026-02-21
 
 # Concepten in e-mail
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17458-sark-Nottingham/media/drafts.png
+afbeelding: /assets/lesafbeeldingen/17458-drafts.png
 startbeeld: achtergrond
 alt: Concepten in e-mail
 navigatie: menu

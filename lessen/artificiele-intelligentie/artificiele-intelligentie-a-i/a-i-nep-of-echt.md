@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.md
 
 # Kunstmatige Intelligentie: Nep of echt?
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17490-sark-Nottingham/media/Ai_video_1_(4).png
+afbeelding: /assets/lesafbeeldingen/17490-ai-video-1-4.png
 startbeeld: achtergrond
 alt: Kunstmatige Intelligentie: Nep of echt?
 navigatie: menu

@@ -11,7 +11,7 @@ beschikbaar: 2026-03-01
 
 # Randen, tabbladen en getalnotatie
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17537-sark-Nottingham/media/Excel_Cursor_(3).png
+afbeelding: /assets/lesafbeeldingen/17537-excel-cursor-3.png
 startbeeld: achtergrond
 alt: Randen, tabbladen en getalnotatie
 navigatie: menu

@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/canva-exporteren-van-jouw-presentatie.md
 
 # Canva: Exporteren van jouw presentatie
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17577-sark-Nottingham/media/canva_exporteren.png
+afbeelding: /assets/lesafbeeldingen/17577-canva-exporteren.png
 startbeeld: achtergrond
 alt: Canva: Exporteren van jouw presentatie
 navigatie: menu

@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.md
 
 # Kunstmatige Intelligentie: Kun je A.I. het nieuws vragen?
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17476-sark-Nottingham/media/Ai_video_1.png
+afbeelding: /assets/lesafbeeldingen/17476-ai-video-1.png
 startbeeld: achtergrond
 alt: Kunstmatige Intelligentie: Kun je A.I. het nieuws vragen?
 navigatie: menu

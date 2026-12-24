@@ -21,7 +21,7 @@ Je leert om goed na te denken voordat je op een plaatje klikt.
 
 # Patronen herkennen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17612-sark-Nottingham/media/canvad_a_of_v_(4).png
+afbeelding: /assets/lesafbeeldingen/17612-canvad-a-of-v-4.png
 startbeeld: achtergrond
 alt: Patronen herkennen
 navigatie: menu

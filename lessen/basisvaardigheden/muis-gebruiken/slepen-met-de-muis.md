@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/slepen-met-de-muis.md
 
 # Muisgebruik (slepen)
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17399-sark-Nottingham/media/muis_klik_(1).png
+afbeelding: /assets/lesafbeeldingen/17399-muis-klik-1.png
 startbeeld: achtergrond
 alt: Computermuis
 navigatie: menu

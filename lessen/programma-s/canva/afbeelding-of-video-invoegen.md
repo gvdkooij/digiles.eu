@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/canva-afbeelding-of-video-invoegen.md
 
 # Canva: Afbeelding of video invoegen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17571-sark-Nottingham/media/canvad_a_of_v.png
+afbeelding: /assets/lesafbeeldingen/17571-canvad-a-of-v.png
 startbeeld: achtergrond
 alt: Canva: Afbeelding of video invoegen
 navigatie: menu

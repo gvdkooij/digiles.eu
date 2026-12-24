@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/canva-dia-toevoegen.md
 
 # Canva: Dia toevoegen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17573-sark-Nottingham/media/canvad_ia.png
+afbeelding: /assets/lesafbeeldingen/17573-canvad-ia.png
 startbeeld: achtergrond
 alt: Canva: Dia toevoegen
 navigatie: menu

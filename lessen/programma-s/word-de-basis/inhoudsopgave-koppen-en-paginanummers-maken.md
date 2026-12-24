@@ -11,7 +11,7 @@ beschikbaar: 2026-02-05
 
 # Inhoudsopgave, koppen en paginanummers maken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17444-sark-Nottingham/media/Inhoud.png
+afbeelding: /assets/lesafbeeldingen/17444-inhoud.png
 startbeeld: achtergrond
 alt: Inhoudsopgave, koppen en paginanummers maken
 navigatie: menu

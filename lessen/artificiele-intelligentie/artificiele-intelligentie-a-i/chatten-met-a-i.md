@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/ai-les-1-tot-en-met-5.md
 
 # Kunstmatige Intelligentie: Chatten met A.I.
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17489-sark-Nottingham/media/Ai_video_1_(3).png
+afbeelding: /assets/lesafbeeldingen/17489-ai-video-1-3.png
 startbeeld: achtergrond
 alt: Kunstmatige Intelligentie: Chatten met A.I.
 navigatie: menu

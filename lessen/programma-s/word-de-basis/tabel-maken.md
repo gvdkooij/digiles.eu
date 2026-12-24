@@ -11,7 +11,7 @@ beschikbaar: 2026-02-05
 
 # Tabel opmaken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17440-sark-Nottingham/media/Tabellen.png
+afbeelding: /assets/lesafbeeldingen/17440-tabellen.png
 startbeeld: achtergrond
 alt: Tabel opmaken
 navigatie: menu

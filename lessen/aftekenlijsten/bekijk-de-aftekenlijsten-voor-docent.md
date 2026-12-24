@@ -13,7 +13,7 @@ Dit is een onderdeel voor docenten.
 
 # Aftekenlijsten
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17699-sark-Nottingham/media/afteken/canvad_a_of_v_(15).png
+afbeelding: /assets/lesafbeeldingen/17699-canvad-a-of-v-15.png
 startbeeld: achtergrond
 alt: Aftekenlijsten
 starttitel: Welkom

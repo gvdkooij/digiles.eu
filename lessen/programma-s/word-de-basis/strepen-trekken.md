@@ -11,7 +11,7 @@ beschikbaar: 2026-02-05
 
 # Strepen trekken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17442-sark-Nottingham/media/strepen.png
+afbeelding: /assets/lesafbeeldingen/17442-strepen.png
 startbeeld: achtergrond
 alt: Strepen trekken
 navigatie: menu

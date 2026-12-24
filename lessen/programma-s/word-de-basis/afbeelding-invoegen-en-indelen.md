@@ -11,7 +11,7 @@ beschikbaar: 2026-02-05
 
 # Afbeelding invoegen en indelen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17432-sark-Nottingham/media/Browser_(12).png
+afbeelding: /assets/lesafbeeldingen/17432-browser-12.png
 startbeeld: achtergrond
 alt: Afbeelding invoegen en indelen
 navigatie: menu

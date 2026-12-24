@@ -15,7 +15,7 @@ Je leert hoe je een internetbrowser kunt gebruiken. Microsoft Edge of Google Chr
 
 # Internetbrowser
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17391-sark-Nottingham/media/Browser_(2).png
+afbeelding: /assets/lesafbeeldingen/17391-browser-2.png
 startbeeld: achtergrond
 alt: Internetbrowser
 navigatie: menu

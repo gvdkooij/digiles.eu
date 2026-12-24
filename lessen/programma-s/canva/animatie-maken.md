@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/canva-animatie-maken.md
 
 # Canva: Animatie maken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17572-sark-Nottingham/media/canvad_animatie.png
+afbeelding: /assets/lesafbeeldingen/17572-canvad-animatie.png
 startbeeld: achtergrond
 alt: Canva: Animatie maken
 navigatie: menu

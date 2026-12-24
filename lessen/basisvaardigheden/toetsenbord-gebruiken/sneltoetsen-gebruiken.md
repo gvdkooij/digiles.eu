@@ -14,7 +14,7 @@ Je leert snel en handig werken met sneltoetsen.
 
 # Sneltoetsen gebruiken
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17400-sark-Nottingham/media/Browser_(7).png
+afbeelding: /assets/lesafbeeldingen/17400-browser-7.png
 startbeeld: achtergrond
 alt: Toetsenbord
 navigatie: menu

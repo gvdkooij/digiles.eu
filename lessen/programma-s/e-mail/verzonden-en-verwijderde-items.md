@@ -11,7 +11,7 @@ beschikbaar: 2026-02-21
 
 # Verzonden en verwijderde items
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17457-sark-Nottingham/media/verzonden.png
+afbeelding: /assets/lesafbeeldingen/17457-verzonden.png
 startbeeld: achtergrond
 alt: Verzonden en verwijderde items
 navigatie: menu

@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/google-zoeken-met-een-afbeelding.md
 
 # Google zoeken met afbeeldingen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17643-sark-Nottingham/media/canvad_a_of_v_(10).png
+afbeelding: /assets/lesafbeeldingen/17643-canvad-a-of-v-10.png
 startbeeld: achtergrond
 alt: Google zoeken met afbeeldingen
 navigatie: menu
@@ -52,7 +52,7 @@ type: tabs
 icoon: opdracht
 
 ### Route 1
-![Foto van het gebouw](https://xerte.summacollege.nl/USER-FILES/17643-sark-Nottingham/media/Google_afbeeldingen.jfif "224x179")
+![Foto van het gebouw](/assets/lesafbeeldingen/17643-google-afbeeldingen.jpg "224x179")
 
 **Stap 1:** Sla de foto van het gebouw hierboven op je computer op.
 
@@ -67,7 +67,7 @@ icoon: opdracht
 **Weet je niet meer waar het camera-icoontje staat? Bekijk de video nog eens.**
 
 ### Route 2
-![Foto van het gebouw](https://xerte.summacollege.nl/USER-FILES/17643-sark-Nottingham/media/Google_afbeeldingen.jfif "224x179")
+![Foto van het gebouw](/assets/lesafbeeldingen/17643-google-afbeeldingen.jpg "224x179")
 
 **Stap 1:** Sla de foto van het gebouw hierboven op.
 
@@ -82,7 +82,7 @@ icoon: opdracht
 **Vind je het lastig om de foto naar Google te slepen? Bekijk de video nog eens.**
 
 ### Route 3
-![Foto van het gebouw](https://xerte.summacollege.nl/USER-FILES/17643-sark-Nottingham/media/Google_afbeeldingen.jfif "224x179")
+![Foto van het gebouw](/assets/lesafbeeldingen/17643-google-afbeeldingen.jpg "224x179")
 
 **Stap 1:** Gebruik de foto van het gebouw hierboven en upload deze via het **camera-icoontje** in Google.
 

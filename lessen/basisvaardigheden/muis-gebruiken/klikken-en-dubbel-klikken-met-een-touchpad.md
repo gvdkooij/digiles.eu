@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/klikken-en-dubbel-klikken-met-een-touchpad.md
 
 # Touchpad (klikken en dubbelklikken)
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17687-hewa-Nottingham/media/muis_klik.png
+afbeelding: /assets/lesafbeeldingen/17397-muis-klik.png
 startbeeld: achtergrond
 alt: Touchpad
 navigatie: menu

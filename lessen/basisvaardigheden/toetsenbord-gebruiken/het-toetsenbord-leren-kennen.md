@@ -14,7 +14,7 @@ Je leert de basis van het toetsenbord
 
 # Het toetsenbord leren kennen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17429-sark-Nottingham/media/Browser_(7).png
+afbeelding: /assets/lesafbeeldingen/17400-browser-7.png
 startbeeld: achtergrond
 alt: Toetsenbord
 navigatie: menu

@@ -21,7 +21,7 @@ Je leert hoe je vertelt wat jouw Top 5 van het schooljaar is.
 
 # Glossy over jezelf
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17653-sark-Nottingham/media/Achtergrond_telefoons_(3).png
+afbeelding: /assets/lesafbeeldingen/17653-achtergrond-telefoons-3.png
 startbeeld: achtergrond
 alt: Glossy over jezelf
 navigatie: menu
@@ -35,7 +35,7 @@ pagina: page2
 menu: Uitleg van de opdracht
 icoon: geen
 type: afbeelding-tekst
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17653-sark-Nottingham/media/32680982-511f-4446-bf38-77555aa09923.jpeg
+afbeelding: /assets/lesafbeeldingen/17653-32680982-511f-4446-bf38-77555aa09923.jpg
 alt: Voeg toegankelijkheids info toe
 breedte: 504
 
@@ -67,7 +67,7 @@ pagina: page3
 menu: Met welk programma ga je werken?
 icoon: geen
 type: afbeelding-tekst
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17653-sark-Nottingham/media/bc5494de-d2fe-42ef-84c9-45672ef805f7.jpeg
+afbeelding: /assets/lesafbeeldingen/17653-bc5494de-d2fe-42ef-84c9-45672ef805f7.jpg
 alt: Voeg toegankelijkheids info toe
 breedte: 504
 
@@ -82,7 +82,7 @@ pagina: page4
 menu: Wat moet er verplicht in jouw Glossy zitten?
 icoon: geen
 type: afbeelding-tekst
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17653-sark-Nottingham/media/2ddac065-e08a-4adc-9c26-fc17c3336533.jpeg
+afbeelding: /assets/lesafbeeldingen/17653-2ddac065-e08a-4adc-9c26-fc17c3336533.jpg
 alt: Voeg toegankelijkheids info toe
 breedte: 484
 
@@ -111,7 +111,7 @@ pagina: page5
 menu: Inspiratie onderwerpen voor jouw Glossy
 icoon: geen
 type: afbeelding-tekst
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17653-sark-Nottingham/media/2b8b465c-f213-465a-9867-6c66e330829a.jpeg
+afbeelding: /assets/lesafbeeldingen/17653-2b8b465c-f213-465a-9867-6c66e330829a.jpg
 alt: Voeg toegankelijkheids info toe
 breedte: 504
 
@@ -130,7 +130,7 @@ pagina: page6
 menu: Voorbeelden
 icoon: geen
 type: afbeelding-tekst
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17653-sark-Nottingham/media/2b8b465c-f213-465a-9867-6c66e330829a.jpeg
+afbeelding: /assets/lesafbeeldingen/17653-2b8b465c-f213-465a-9867-6c66e330829a.jpg
 alt: Voeg toegankelijkheids info toe
 breedte: 504
 

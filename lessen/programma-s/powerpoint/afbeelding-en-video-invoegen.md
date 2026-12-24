@@ -11,7 +11,7 @@ beschikbaar: 2026-02-28
 
 # Afbeelding of video toevoegen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17556-sark-Nottingham/media/pp_afbeelding.png
+afbeelding: /assets/lesafbeeldingen/17556-pp-afbeelding.png
 startbeeld: achtergrond
 alt: Afbeelding of video toevoegen
 navigatie: menu

@@ -11,7 +11,7 @@ beschikbaar: 2026-02-28
 
 # Achtergrond en overgang
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17554-sark-Nottingham/media/pp_overgang.png
+afbeelding: /assets/lesafbeeldingen/17554-pp-overgang.png
 startbeeld: achtergrond
 alt: Achtergrond en overgang
 navigatie: menu

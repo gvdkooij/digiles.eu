@@ -11,7 +11,7 @@ beschikbaar: 2026-03-01
 
 # Cellen, kolommen en rijen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17535-sark-Nottingham/media/Cellen%20kolommen%20en%20rijen.png
+afbeelding: /assets/lesafbeeldingen/17535-cellen-kolommen-en-rijen.png
 startbeeld: achtergrond
 alt: Cellen, kolommen en rijen
 navigatie: menu

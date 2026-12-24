@@ -11,7 +11,7 @@ beschikbaar: 2026-02-28
 
 # PowerPoint openen en dia invoegen
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17553-sark-Nottingham/media/Pp_openen_en_dia.png
+afbeelding: /assets/lesafbeeldingen/17553-pp-openen-en-dia.png
 startbeeld: achtergrond
 alt: PowerPoint openen en dia invoegen
 navigatie: menu

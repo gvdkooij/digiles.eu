@@ -14,7 +14,7 @@ Je leert (moeilijke) wachtwoorden in te voeren en alle letters van jouw toetsenb
 
 # Toetsenbord: Letters en wachtwoorden invoeren.
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17430-sark-Nottingham/media/muis_klik_(3).png
+afbeelding: /assets/lesafbeeldingen/17430-muis-klik-3.png
 startbeeld: achtergrond
 alt: Toetsenbord
 navigatie: menu

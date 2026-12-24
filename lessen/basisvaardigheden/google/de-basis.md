@@ -10,7 +10,7 @@ handleiding: assets/handleidingen/google-de-basis.md
 
 # Google de basis
 
-afbeelding: https://xerte.summacollege.nl/USER-FILES/17640-sark-Nottingham/media/canvad_a_of_v_(7).png
+afbeelding: /assets/lesafbeeldingen/17640-canvad-a-of-v-7.png
 startbeeld: achtergrond
 alt: Google de basis
 navigatie: menu
