@@ -52,6 +52,84 @@ function handleidingPdf(markdown) {
     pageBreakBefore:(node,following)=>!!node.headlineLevel && following.length===0,content};
 }
 
+// Bouw de leesweergave met DOM-nodes, zonder HTML uit de les uit te voeren.
+function leesweergave(root, tokens){
+  function add(parent,tag){
+    const node=document.createElement(tag);
+    parent.append(node);
+    return node;
+  }
+  function render(parent,items){
+    for(const t of items){
+      if(t.type==="space") continue;
+      if(t.type==="table"){
+        for(const row of t.rows){
+          const group=add(parent,"dl");
+          row.forEach((cell,i)=>{
+            render(add(group,"dt"),t.header[i].tokens);
+            render(add(group,"dd"),cell.tokens);
+          });
+        }
+        continue;
+      }
+      if(t.type==="list"){
+        const list=add(parent,t.ordered?"ol":"ul");
+        if(t.ordered) list.start=t.start;
+        for(const item of t.items) render(add(list,"li"),item.tokens);
+        continue;
+      }
+      const tags={paragraph:"p",strong:"strong",em:"em",del:"del",codespan:"code",
+        code:"code",blockquote:"blockquote",hr:"hr",br:"br"};
+      const tag=t.type==="heading"?"h"+t.depth:tags[t.type];
+      let target=tag?add(parent,tag):parent;
+      if(t.type==="link" && /^https?:\/\//i.test(t.href)){
+        target=add(parent,"a");
+        target.href=t.href;
+        target.rel="noopener noreferrer";
+        target.target="_blank";
+      }
+      if(t.tokens) render(target,t.tokens);
+      else if(!["hr","br"].includes(tag)) target.append(t.text??t.raw);
+    }
+  }
+  render(root,tokens);
+  add(root,"footer").textContent="Rik Santegoets en Waldo van Hemert · CC BY-NC-SA · Digiles.eu";
+  root.hidden=false;
+}
+
+function laadScript(src){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src=src;
+    script.onload=resolve;
+    script.onerror=reject;
+    document.head.append(script);
+  });
+}
+
+async function actuelePdf(base,source){
+  let cache,key,version;
+  try{
+    if(window.caches && window.crypto?.subtle){
+      const input=new TextEncoder().encode("pdf-v1\n"+source);
+      const digest=await crypto.subtle.digest("SHA-256",input);
+      version=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,"0")).join("");
+      cache=await caches.open("digiles-handleidingen");
+      key=new URL(base+".pdf?gegenereerd=1",location.href).href;
+      const saved=await cache.match(key);
+      if(saved?.headers.get("X-Digiles-Version")===version) return await saved.blob();
+    }
+  }catch{cache=null;}
+  await laadScript("assets/pdf/pdfmake.min.js");
+  await laadScript("assets/pdf/vfs_fonts.js");
+  const blob=await new Promise(resolve=>pdfMake.createPdf(handleidingPdf(source)).getBlob(resolve));
+  if(cache){
+    const response=new Response(blob,{headers:{"Content-Type":"application/pdf","X-Digiles-Version":version}});
+    cache.put(key,response).catch(()=>{});
+  }
+  return blob;
+}
+
 async function toonHandleiding(){
   const status=document.querySelector("#status");
   const slug=new URLSearchParams(location.search).get("les");
@@ -63,32 +141,43 @@ async function toonHandleiding(){
   const original=document.querySelector("#origineel");
   original.href=base+".pdf";
   original.hidden=false;
-  const failure=()=>{status.textContent="De nieuwe PDF kon niet worden gemaakt. Probeer opnieuw of open de originele PDF.";};
-  const timer=setTimeout(failure,30000);
+  const article=document.querySelector("article");
+  let tokens;
+  function showText(){
+    if(article.hidden) leesweergave(article,tokens);
+    status.hidden=true;
+  }
+  let timer;
   try{
     const response=await fetch(base+".md",{cache:"no-store"});
     if(!response.ok) throw Error("HTTP "+response.status);
     const source=await response.text();
-    if(!/^#\s+\S/m.test(source)) throw Error("Titel ontbreekt");
-    const definition=handleidingPdf(source);
-    pdfMake.createPdf(definition).getBlob(blob=>{
-      clearTimeout(timer);
-      const url=URL.createObjectURL(blob);
-      const link=document.querySelector("#download");
-      link.href=url;
-      link.download=slug+".pdf";
-      link.hidden=false;
-      document.title=document.querySelector("#titel").textContent=definition.info.title;
+    tokens=marked.lexer(source,{gfm:true});
+    const title=tokens.find(t=>t.type==="heading");
+    if(!title) throw Error("Titel ontbreekt");
+    document.title=document.querySelector("#titel").textContent=title.text;
+    const mobile=matchMedia("(max-width: 900px), (pointer: coarse)").matches ||
+      navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(mobile || !navigator.pdfViewerEnabled) showText();
+    else timer=setTimeout(showText,5000);
+    const blob=await actuelePdf(base,source);
+    clearTimeout(timer);
+    const link=document.querySelector("#download");
+    link.href=URL.createObjectURL(blob);
+    link.download=slug+".pdf";
+    link.hidden=false;
+    if(article.hidden){
       const frame=document.querySelector("iframe");
-      if(navigator.pdfViewerEnabled===false){
-        status.textContent="Je PDF is klaar. Kies Download PDF om de handleiding te openen.";
-      }else{
-        frame.src=url;
-        frame.hidden=false;
-        status.hidden=true;
-      }
-    });
-  }catch(error){clearTimeout(timer);failure();console.error(error);}
+      frame.src=link.href;
+      frame.hidden=false;
+      status.hidden=true;
+    }
+  }catch(error){
+    clearTimeout(timer);
+    if(tokens?.some(t=>t.type==="heading")) showText();
+    else status.textContent="De handleiding kon niet worden geladen. Probeer opnieuw of open de originele PDF.";
+    console.error(error);
+  }
 }
 if(typeof document!=="undefined") toonHandleiding();
 if(typeof module!=="undefined") module.exports=handleidingPdf;

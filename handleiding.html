@@ -8,19 +8,35 @@
 <style>
 *{box-sizing:border-box}body{margin:0;display:flex;flex-direction:column;height:100dvh;background:#f2f5fa;color:#192550;font:16px/1.5 system-ui,sans-serif}
 header{display:flex;align-items:center;gap:12px;padding:12px 4%;background:#222053;color:white;flex-wrap:wrap}
-strong{flex:1;min-width:12rem}a{color:inherit}#download{background:#fff;color:#222053;border-radius:8px;padding:9px 16px;font-weight:650;text-decoration:none}
-p{margin:10vh auto;max-width:38rem;padding:1rem}iframe{border:0;width:100%;flex:1}
-@media print{header{display:none}}
+header strong{flex:1;min-width:12rem}a{color:inherit}#download{background:#fff;color:#222053;border-radius:8px;padding:9px 16px;font-weight:650;text-decoration:none}
+#status{margin:10vh auto;max-width:38rem;padding:1rem}iframe{border:0;width:100%;flex:1}
+[hidden]{display:none!important}
+article{width:min(100%,48rem);margin:0 auto;background:white;padding:clamp(16px,5vw,36px);font-size:1.1rem;line-height:1.6;overflow-wrap:anywhere}
+article h1,article h2,article h3{line-height:1.24;margin:1.3em 0 .45em}
+article h1{font-size:1.6em;margin-top:0}
+article h2{color:#006e67;font-size:1.24em}
+article h3{font-size:1.08em}
+article p{margin:.65em 0}
+article ul,article ol{padding-left:1.35em}
+article li{margin:.45em 0}
+article li::marker{color:#006e67}
+article a{color:#005d94}
+article dl{margin:1em 0;padding:1em;border-radius:12px;background:#eef5f8}
+article dt{font-size:.9em;color:#006e67;font-weight:bold}
+article dd{margin:0}
+article dd+dt{margin-top:.65em}
+article footer{border-top:1px solid #ccd5e2;padding-top:1em;margin-top:2em;font-size:.85em}
+@media(max-width:600px){header{gap:10px;font-size:.95rem;justify-content:space-between}header strong{flex-basis:100%}}
+@media print{header{display:none}article{padding:0}article dl{break-inside:avoid}}
 </style>
 <script defer src="assets/pdf/marked.min.js"></script>
-<script defer src="assets/pdf/pdfmake.min.js"></script>
-<script defer src="assets/pdf/vfs_fonts.js"></script>
-<script defer src="scripts/handleiding.js"></script>
+<script defer src="scripts/handleiding.js?v=lezen1"></script>
 </head>
 <body>
 <header><strong id="titel">Digiles · Docentenhandleiding</strong>
 <a id="origineel" hidden>Originele PDF</a>
 <a id="download" hidden>Download PDF</a></header>
-<p id="status" role="status">De handleiding wordt gemaakt…</p>
+<p id="status" role="status">De handleiding wordt geladen…</p>
+<article hidden></article>
 <iframe hidden title="Voorbeeld van de actuele PDF"></iframe>
 </body></html>
