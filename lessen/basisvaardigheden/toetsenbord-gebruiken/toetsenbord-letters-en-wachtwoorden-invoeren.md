@@ -18,7 +18,7 @@ afbeelding: /assets/lesafbeeldingen/17430-muis-klik-3.png
 startbeeld: achtergrond
 alt: Toetsenbord
 navigatie: menu
-hulp: https://xerte.summacollege.nl/play.php?template_id=17400#PG1767963656102
+hulp: /hulpvideo.html
 bron: https://xerte.summacollege.nl/play.php?template_id=17430#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA

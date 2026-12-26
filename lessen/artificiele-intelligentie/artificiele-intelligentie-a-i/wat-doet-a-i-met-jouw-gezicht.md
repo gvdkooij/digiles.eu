@@ -14,7 +14,7 @@ afbeelding: /assets/lesafbeeldingen/17488-ai-video-1-2.png
 startbeeld: achtergrond
 alt: Kunstmatige Intelligentie: A.I. en gezichten
 navigatie: menu
-hulp: https://xerte.summacollege.nl/play.php?template_id=17396#PG1767963656102
+hulp: /hulpvideo.html
 bron: https://xerte.summacollege.nl/play.php?template_id=17488#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA

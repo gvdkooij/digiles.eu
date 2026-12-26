@@ -47,7 +47,7 @@ pagina: page2
 menu: Wat is Fakenews?
 icoon: geen
 type: video
-url: https://player.vimeo.com/video/506737107?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/506737107%20-%20Isdatechtzo.nl%20-%20Hoe%20werkt%20nepnieuws%EF%BC%9F.mp4
 
 #### Videouitleg over nepnieuws
 
@@ -93,7 +93,7 @@ pagina: page4
 menu: Hoe is dit gedaan? (videouitleg)
 icoon: geen
 type: video
-url: https://player.vimeo.com/video/1173931285?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1173931285%20-%20Fakenieuws%20maken.mp4
 
 ## Opdracht 1: Zoek een nieuwsbericht en verander deze
 pagina: page5

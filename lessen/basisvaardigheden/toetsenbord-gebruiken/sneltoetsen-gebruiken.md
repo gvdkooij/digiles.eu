@@ -18,7 +18,7 @@ afbeelding: /assets/lesafbeeldingen/17400-browser-7.png
 startbeeld: achtergrond
 alt: Toetsenbord
 navigatie: menu
-hulp: https://xerte.summacollege.nl/play.php?template_id=17400#PG1767963656102
+hulp: /hulpvideo.html
 bron: https://xerte.summacollege.nl/play.php?template_id=17400#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA
@@ -68,7 +68,7 @@ pagina: page5
 type: video
 menu: Video 2: Sneltoetsen gebruiken
 icoon: video-camera
-url: https://player.vimeo.com/video/773914802?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/773914802%20-%20Sneltoetsen%20gebruiken.mp4
 
 ## Oefenspel Sneltoetsen gebruiken
 pagina: oefenspel

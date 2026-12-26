@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hulpvideo · Digiles</title>
+<style>
+body{margin:0;padding:10px;font:1rem system-ui;color:#29205b;text-align:center}
+main{max-width:960px;margin:auto}
+h1{font-size:1.2rem;margin:0 0 .6rem}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:10px}
+button{font:inherit;font-weight:600;cursor:pointer;background:#efecfa;color:#352878;border:0;border-radius:10px;padding:10px 14px;min-height:44px}
+button:hover,button[aria-pressed=true]{color:white;background:#392a80}
+video{width:100%;max-height:65vh;background:#10102b;border-radius:10px}
+a{display:block;color:#392a80;padding:.5rem}
+</style>
+<main>
+<h1>Kies je taal</h1>
+<nav aria-label="Taal"><button lang="nl" translate="no" aria-pressed="false" data-src="https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1152470627%20-%20Vragen.mp4">Nederlands</button>
+<button lang="en" translate="no" aria-pressed="false" data-src="https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1152869130%20-%20Rik_Engels.mp4">English</button>
+<button lang="es" translate="no" aria-pressed="false" data-src="https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1152869077%20-%20Rik_spaans.mp4">Español</button>
+<button lang="ar" translate="no" aria-pressed="false" data-src="https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1152869189%20-%20Rik_Arabisch.mp4">العربية</button>
+<button lang="uk" translate="no" aria-pressed="false" data-src="https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1152878784%20-%20Rik_Ukraiens.mp4">Українська</button></nav>
+<section hidden>
+<video controls playsinline aria-label="Hulpvideo"></video>
+<a>Open de video</a>
+</section>
+</main>
+<script>
+const video = document.querySelector('video');
+const buttons = document.querySelectorAll('button');
+for (const button of buttons) {
+  button.onclick = () => {
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    document.querySelector('section').hidden = false;
+    video.lang = button.lang;
+    video.src = button.dataset.src;
+    document.querySelector('a').href = video.src;
+    video.play().catch(() => { /* De afspeelknop blijft beschikbaar. */ });
+  };
+}
+</script>
+</html>

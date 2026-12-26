@@ -24,7 +24,7 @@ afbeelding: /assets/lesafbeeldingen/17682-canvad-a-of-v-14.png
 startbeeld: achtergrond
 alt: Multi-factor authentificatie (M.F.A.)
 navigatie: menu
-hulp: https://xerte.summacollege.nl/play.php?template_id=17396#PG1767963656102
+hulp: /hulpvideo.html
 bron: https://xerte.summacollege.nl/play.php?template_id=17682#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA
@@ -67,7 +67,7 @@ pagina: page3
 menu: Bekijk de uitlegvideo
 icoon: video
 type: video
-url: https://player.vimeo.com/video/1175407875?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1175407875%20-%20MFA.mp4
 
 ## Toets
 pagina: page5

@@ -19,7 +19,7 @@ afbeelding: /assets/lesafbeeldingen/17401-browser-9.png
 startbeeld: achtergrond
 alt: Word openen, opslaan en sluiten
 navigatie: menu
-hulp: https://xerte.summacollege.nl/play.php?template_id=17396#PG1767963656102
+hulp: /hulpvideo.html
 bron: https://xerte.summacollege.nl/play.php?template_id=17401#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA
@@ -64,7 +64,7 @@ pagina: page4
 menu: Bekijk de uitlegvideo
 type: video
 icoon: video
-url: https://player.vimeo.com/video/773709689?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/773709689%20-%20Openen%20opslaan%20en%20sluiten.mp4
 
 ## De opdracht
 pagina: page3

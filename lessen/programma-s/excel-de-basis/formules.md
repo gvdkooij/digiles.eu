@@ -15,7 +15,7 @@ afbeelding: /assets/lesafbeeldingen/17540-plus-min-keer-deel.png
 startbeeld: achtergrond
 alt: Formulies
 navigatie: menu
-hulp: https://xerte.summacollege.nl/play.php?template_id=17396#PG1767963656102
+hulp: /hulpvideo.html
 bron: https://xerte.summacollege.nl/play.php?template_id=17540#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA
@@ -45,7 +45,7 @@ pagina: page4
 menu: Bekijk de uitlegvideo
 type: video
 icoon: video
-url: https://player.vimeo.com/video/774744496?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/774744496%20-%20Formules%20gebruiken%20%2B-%EF%BC%8A%E2%A7%B8.mp4
 
 ## De opdracht
 pagina: page3

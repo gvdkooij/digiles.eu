@@ -19,7 +19,7 @@ afbeelding: /assets/lesafbeeldingen/17391-browser-2.png
 startbeeld: achtergrond
 alt: Internetbrowser
 navigatie: menu
-hulp: https://xerte.summacollege.nl/play.php?template_id=17396#PG1767963656102
+hulp: /hulpvideo.html
 bron: https://xerte.summacollege.nl/play.php?template_id=17391#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA
@@ -64,35 +64,35 @@ pagina: page2
 menu: Video 1: Microsoft Edge en Google Chrome
 type: video
 icoon: video-camera
-url: https://player.vimeo.com/video/1152222718?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1152222718%20-%20Chrome%20of%20Edge.mp4
 
 ## Video 2: Adresbalk en zoekbalk
 pagina: page3
 menu: Video 2: Adresbalk en zoekbalk
 type: video
 icoon: video-camera
-url: https://player.vimeo.com/video/1152224114?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1152224114%20-%20Adres%20of%20zoekbalk.mp4
 
 ## Video 3: Tabbladen
 pagina: page4
 menu: Video 3: Tabbladen
 type: video
 icoon: video-camera
-url: https://player.vimeo.com/video/1152231281?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1152231281%20-%20Tabbladen.mp4
 
 ## Video 4: Favorieten maken en opslaan
 pagina: page5
 menu: Video 4: Favorieten maken en opslaan
 type: video
 icoon: video-camera
-url: https://player.vimeo.com/video/1152232703?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1152232703%20-%20FAvorieten%20maken.mp4
 
 ## Video 5: Downloads (terugvinden)
 pagina: page6
 menu: Video 5: Downloads
 type: video
 icoon: video-camera
-url: https://player.vimeo.com/video/1152235739?badge=0&autopause=0&player_id=0&app_id=58479
+url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1152235739%20-%20Downloads%20in%20Browser.mp4
 
 ## De opdracht
 pagina: page8

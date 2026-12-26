@@ -22,7 +22,7 @@ afbeelding: /assets/lesafbeeldingen/17613-canvad-a-of-v-3.png
 startbeeld: achtergrond
 alt: Programmeer de robot
 navigatie: menu
-hulp: https://xerte.summacollege.nl/play.php?template_id=17396#PG1767963656102
+hulp: /hulpvideo.html
 bron: https://xerte.summacollege.nl/play.php?template_id=17613#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA

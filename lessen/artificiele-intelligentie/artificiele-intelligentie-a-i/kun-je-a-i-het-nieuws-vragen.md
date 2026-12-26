@@ -14,7 +14,7 @@ afbeelding: /assets/lesafbeeldingen/17476-ai-video-1.png
 startbeeld: achtergrond
 alt: Kunstmatige Intelligentie: Kun je A.I. het nieuws vragen?
 navigatie: menu
-hulp: https://xerte.summacollege.nl/play.php?template_id=17396#PG1767963656102
+hulp: /hulpvideo.html
 bron: https://xerte.summacollege.nl/play.php?template_id=17476#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA

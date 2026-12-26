@@ -14,7 +14,7 @@ afbeelding: /assets/lesafbeeldingen/17399-muis-klik-1.png
 startbeeld: achtergrond
 alt: Computermuis
 navigatie: menu
-hulp: https://xerte.summacollege.nl/play.php?template_id=17396#PG1767963656102
+hulp: /hulpvideo.html
 bron: https://xerte.summacollege.nl/play.php?template_id=17399#page1
 makers: Rik Santegoets en Waldo van Hemert
 licentie: CC BY-NC-SA
