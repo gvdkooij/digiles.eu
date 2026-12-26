@@ -1,0 +1,9 @@
+.video-frame{position:relative;width:min(100%,800px);margin:auto;container-type:inline-size}
+.video-frame video{display:block;width:100%}
+.video-frame .video-qr{position:absolute;top:14px;right:14px;display:grid;justify-items:center;
+  padding:4px 4px 10px;border-radius:12px;background:white;color:#20126e;
+  font:700 14px/1.2 Arial,sans-serif;text-decoration:none;box-shadow:0 2px 14px #0003}
+.video-qr img{display:block;width:clamp(150px,22cqw,180px);image-rendering:pixelated}
+.video-frame .video-qr[hidden]{display:none}
+.video-frame .video-qr:focus-visible{outline:4px solid #dc1e50}
+@container (max-width:540px){.video-frame .video-qr{display:none}}

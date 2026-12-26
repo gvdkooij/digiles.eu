@@ -4,6 +4,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Hulpvideo · Digiles</title>
+<link rel="stylesheet" href="/assets/video-qr.css">
+  <script src="/assets/qr-generator.js"></script>
+  <script src="/assets/video-qr.js"></script>
 <style>
 body{margin:0;padding:10px;font:1rem system-ui;color:#29205b;text-align:center}
 main{max-width:960px;margin:auto}
@@ -28,6 +31,7 @@ a{display:block;color:#392a80;padding:.5rem}
 </main>
 <script>
 const video = document.querySelector('video');
+if (typeof videoMetQR === 'function') video.parentElement.prepend(videoMetQR(video));
 const buttons = document.querySelectorAll('button');
 for (const button of buttons) {
   button.onclick = () => {
@@ -35,7 +39,7 @@ for (const button of buttons) {
     document.querySelector('section').hidden = false;
     video.lang = button.lang;
     video.src = button.dataset.src;
-    document.querySelector('a').href = video.src;
+    document.querySelector('section > a').href = video.src;
     video.play().catch(() => { /* De afspeelknop blijft beschikbaar. */ });
   };
 }
