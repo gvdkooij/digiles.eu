@@ -1,0 +1,35 @@
+name: Woordenschat aanvullen
+on:
+  schedule:
+    - cron: '37 16 * * *'
+permissions:
+  contents: write
+concurrency: woordenschat-import
+jobs:
+  importeren:
+    if: github.repository == 'gvdkooij/digiles.eu' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            woordenschat/sets
+      - name: Ontbrekende vertalingen ophalen
+        env:
+          MYMEMORY_CONTACT: ${{ secrets.MYMEMORY_CONTACT }}
+        run: |
+          today=$(date -u +%F)
+          if [[ "$today" > 2026-12-27 && "$today" < 2027-05-01 ]]; then
+            python3 scripts/woordenschat_import.py
+          fi
+      - name: Alleen bijgewerkte woordenlijsten opslaan
+        run: |
+          git add --update -- woordenschat/sets
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Voeg ontbrekende MyMemory-vertalingen toe"
+            git push origin HEAD:main
+          fi
