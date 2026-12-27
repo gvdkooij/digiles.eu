@@ -38,7 +38,7 @@ Je leert hoe je de verschillende cursors gebruikt om je informatie snel en netje
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/6f078fa2-83ba-49d8-99a6-25bb7de68d89
+url: /woordenschat/index.html?set=cursor-gebruiken
 
 ## Videouitleg
 pagina: page4

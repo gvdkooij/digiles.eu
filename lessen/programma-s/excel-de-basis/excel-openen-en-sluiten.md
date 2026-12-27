@@ -38,7 +38,7 @@ Je leert hoe je Excel snel opstart en een goede werkmap klaarzet voor je opdrach
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/17283759-7481-473a-95f6-7e989b5d213c
+url: /woordenschat/index.html?set=excel-openen-en-sluiten
 
 ## Videouitleg
 pagina: page4

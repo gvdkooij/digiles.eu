@@ -38,7 +38,7 @@ Je leert hoe je jouw verwijderde items beheert, hoe je een specifieke mail herst
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/804c9ffc-32e5-4e8f-b824-50fda589a54d
+url: /woordenschat/index.html?set=verzonden-en-verwijderde-items
 
 ## Videouitleg
 pagina: page4

@@ -38,7 +38,7 @@ Je leert hoe je deze lijnen gebruikt om een document (zoals een brief of menu) m
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/68ebf329-f40f-47c1-a53b-8f3ca9c518cd
+url: /woordenschat/index.html?set=strepen-trekken
 
 ## Videouitleg
 pagina: page4

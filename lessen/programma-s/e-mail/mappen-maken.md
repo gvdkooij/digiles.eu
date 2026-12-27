@@ -41,7 +41,7 @@ icoon: book-open
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/f85af359-c043-4db6-b46a-db56875783f0
+url: /woordenschat/index.html?set=mappen-maken
 
 ## Videouitleg
 pagina: page4

@@ -38,7 +38,7 @@ Je leert hoe je alle vier de rekenvormen gebruikt om een klein overzicht (zoals 
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/77881dd8-4224-446c-bf29-aeaeba5ae834
+url: /woordenschat/index.html?set=formules
 
 ## Videouitleg
 pagina: page4

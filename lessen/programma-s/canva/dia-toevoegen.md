@@ -37,7 +37,7 @@ Je leert hoe je de basis legt voor **een goede presentatie** door de juiste stru
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/bfd4166b-143a-40bc-80a1-bf542157903e
+url: /woordenschat/index.html?set=dia-toevoegen
 
 ## Videouitleg
 pagina: page4

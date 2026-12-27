@@ -37,7 +37,7 @@ Je leert hoe je jouw Canva-project verandert in een echt PowerPoint-bestand. Dit
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/226b7c4c-16e6-47b4-909b-353013d9622d
+url: /woordenschat/index.html?set=exporteren-van-jouw-presentatie
 
 ## Videouitleg
 pagina: page4

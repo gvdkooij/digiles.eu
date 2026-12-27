@@ -52,7 +52,7 @@ In deze les leer je websites **vertalen** met verschillende browsers.
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/e81cbe2e-a48c-4556-8c6e-499b6059f294
+url: /woordenschat/index.html?set=vertalen-op-een-website
 
 ## Video 1: Vertalen in Microsoft Edge
 pagina: page2

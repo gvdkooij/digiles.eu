@@ -38,7 +38,7 @@ Je leert hoe je met achtergronden en rustige overgangen zorgt voor **een goede p
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/54128cf8-3c12-41fb-88c4-8540bc9a1a2f
+url: /woordenschat/index.html?set=achtergrond-en-overgang
 
 ## Videouitleg
 pagina: page4

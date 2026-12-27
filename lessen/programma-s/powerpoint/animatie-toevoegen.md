@@ -38,7 +38,7 @@ Je leert hoe je animaties zinvol gebruikt om **een goede presentatie** te geven,
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/8ba3c912-1c72-4e04-9629-aba81432f463
+url: /woordenschat/index.html?set=animatie-toevoegen
 
 ## Videouitleg
 pagina: page4

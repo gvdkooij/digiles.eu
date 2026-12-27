@@ -41,7 +41,7 @@ Hoe komt een chatbot aan zijn informatie over het nieuws? Begrijpt de computer e
 pagina: extern1
 type: link
 icoon: message-circle
-url: https://diva.summacollege.nl/woordenschatsets/#set/27694dc7-a7df-46ac-9f93-9971b01417dd
+url: /woordenschat/index.html?set=kun-je-a-i-het-nieuws-vragen
 
 ## Ga naar de video opdracht
 pagina: extern2

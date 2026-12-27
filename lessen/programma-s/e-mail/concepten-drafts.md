@@ -38,7 +38,7 @@ Je leert een zakelijke mail voor te bereiden, deze op te slaan voor een 'laatste
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/9981a25d-5bfa-41c4-9894-dba130eb3894
+url: /woordenschat/index.html?set=concepten-drafts
 
 ## Videouitleg
 pagina: page4

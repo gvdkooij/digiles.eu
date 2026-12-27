@@ -52,7 +52,7 @@ In deze les leer je kritisch naar een tekst kijken en je bestanden professioneel
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/00e48512-42bf-4f81-a7d3-b2c568e8d292
+url: /woordenschat/index.html?set=spelling-controleren
 
 ## Videouitleg
 pagina: page4

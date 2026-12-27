@@ -38,7 +38,7 @@ Je leert hoe je zowel getallen als **tekst** automatisch laat kleuren voor een m
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/8792a9cd-8559-4ac6-8ea8-ee9ef086675f
+url: /woordenschat/index.html?set=voorwaardelijke-opmaak
 
 ## Videouitleg
 pagina: page4

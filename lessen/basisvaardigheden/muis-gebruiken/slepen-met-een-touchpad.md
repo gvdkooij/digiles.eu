@@ -52,7 +52,7 @@ In deze les leer je hoe je de muis met een **touchpad** goed onder **controle** 
 pagina: woorden
 type: link
 icoon: comments
-url: https://digiles.nu/woordenschatsets/#set/ad59a4d6-2be6-472b-9782-15393123d743
+url: /woordenschat/index.html?set=slepen-met-een-touchpad
 
 ## De opdracht
 pagina: page3

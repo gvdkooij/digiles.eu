@@ -49,7 +49,7 @@ In deze les leer je hoe je een touchpad van de laptop efficiënt gebruikt.
 pagina: woorden
 type: link
 icoon: comments
-url: https://digiles.nu/woordenschatsets/#set/4785052d-2b41-450c-a2bf-bba7884dc981
+url: /woordenschat/index.html?set=klikken-en-dubbel-klikken-met-een-touchpad
 
 ## De opdracht
 pagina: page3

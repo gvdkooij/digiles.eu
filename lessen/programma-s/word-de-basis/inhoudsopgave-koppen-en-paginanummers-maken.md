@@ -38,7 +38,7 @@ Je leert een volledig, automatisch bijgewerkt document maken met een professione
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/2fed58f8-efb7-430b-bf8c-ac4dcf91e23b
+url: /woordenschat/index.html?set=inhoudsopgave-koppen-en-paginanummers-maken
 
 ## Videouitleg
 pagina: page4

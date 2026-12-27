@@ -57,7 +57,7 @@ In deze les leer je het **toetsenbord** van je computer goed te bedienen.
 pagina: woorden
 type: link
 icoon: comments
-url: https://digiles.nu/woordenschatsets/#set/c478182a-8566-4625-bfd3-ae27ac73cbe7
+url: /woordenschat/index.html?set=het-toetsenbord-leren-kennen
 
 ## Video 1: Het toetsenbord leren kennen
 pagina: page3

@@ -57,7 +57,7 @@ Je hoort dit ontzettend vaak voorbij komen. In deze les ga je de basis leren van
 pagina: extern1
 type: link
 icoon: message-circle
-url: https://diva.summacollege.nl/woordenschatsets/#set/49c39cb1-c5db-4a2e-aa8a-f41afe29ec96
+url: /woordenschat/index.html?set=a-v-g
 
 ## Bekijk de uitleg
 pagina: page4

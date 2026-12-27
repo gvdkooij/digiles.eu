@@ -37,7 +37,7 @@ Je leert hoe je met kleuren en rustige transities zorgt dat je 5 dia's samen **e
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/5f411669-98e6-49b5-a76b-c1efc995a92e
+url: /woordenschat/index.html?set=dia-achtergrond-en-transitie
 
 ## Videouitleg
 pagina: page4

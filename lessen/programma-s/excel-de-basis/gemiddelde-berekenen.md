@@ -38,7 +38,7 @@ Je leert hoe je een overzichtelijk rapport maakt met gemiddelden en hoe je de ci
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/42dee381-2732-492c-aa18-6555093094f5
+url: /woordenschat/index.html?set=gemiddelde-berekenen
 
 ## Videouitleg
 pagina: page4

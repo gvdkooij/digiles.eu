@@ -38,7 +38,7 @@ Je leert hoe je een volledig weekrooster ontwerpt, cellen samenvoegt voor pauzes
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/af4b4e86-398f-45d8-b2a2-1dbe09b9e1cf
+url: /woordenschat/index.html?set=tabel-maken
 
 ## Videouitleg
 pagina: page4

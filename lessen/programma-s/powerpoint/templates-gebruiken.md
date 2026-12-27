@@ -35,7 +35,7 @@ Je leert hoe je op speciale websites een ontwerp zoekt en je presentatie een vol
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/c83e283f-08f6-486a-860b-0cdd0495f760
+url: /woordenschat/index.html?set=templates-gebruiken
 
 ## Videouitleg
 pagina: page4

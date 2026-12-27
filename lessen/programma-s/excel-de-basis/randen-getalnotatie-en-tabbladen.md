@@ -38,7 +38,7 @@ Je leert hoe je een werkmap professioneel indeelt met verschillende tabbladen en
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/02dbd6c6-c3b8-4a08-bb32-0a511412b41e
+url: /woordenschat/index.html?set=randen-getalnotatie-en-tabbladen
 
 ## Videouitleg
 pagina: page4

@@ -37,7 +37,7 @@ Je leert hoe je de 'AI' knop gebruikt voor een samenvatting en hoe je 'Financiee
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/16dfdfce-e38b-4d05-8e12-ffa23414ce35
+url: /woordenschat/index.html?set=de-basis
 
 ## Videouitleg
 pagina: page4

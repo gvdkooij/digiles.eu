@@ -56,7 +56,7 @@ In deze les leer je hoe je een tekst helemaal zelf schrijft en mooi maakt (**opm
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/f2f9add3-88d7-4430-a193-d5cfae1b4a33
+url: /woordenschat/index.html?set=tekst-opmaken
 
 ## Videouitleg
 pagina: page4

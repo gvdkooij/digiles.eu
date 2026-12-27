@@ -42,7 +42,7 @@ icoon: book-open
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/9fd52793-d630-4956-b5c5-f31d324e40ba
+url: /woordenschat/index.html?set=afbeelding-invoegen-en-indelen
 
 ## Videouitleg
 pagina: page4

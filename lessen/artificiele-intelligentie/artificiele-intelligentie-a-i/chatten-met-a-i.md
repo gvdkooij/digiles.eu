@@ -41,7 +41,7 @@ Waarom voelt praten met een computer soms zo echt? Moet je een chatbot altijd ge
 pagina: extern1
 type: link
 icoon: message-circle
-url: https://diva.summacollege.nl/woordenschatsets/#set/139ea7aa-0481-4852-89ff-52bd9858c930
+url: /woordenschat/index.html?set=chatten-met-a-i
 
 ## Ga naar de video opdracht
 pagina: extern2

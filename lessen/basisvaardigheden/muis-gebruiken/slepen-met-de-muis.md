@@ -52,7 +52,7 @@ In deze les leer je hoe je de muis goed onder **controle** houdt.
 pagina: woorden
 type: link
 icoon: comments
-url: https://digiles.nu/woordenschatsets/#set/0e7e348b-bac9-4a66-ac2f-2df913ce3efa
+url: /woordenschat/index.html?set=slepen-met-de-muis
 
 ## De opdracht
 pagina: page3

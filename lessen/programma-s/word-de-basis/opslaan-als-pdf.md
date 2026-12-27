@@ -38,7 +38,7 @@ Je leert een document maken, dit opslaan als PDF en als extra uitdaging leer je 
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/ffad2313-396d-464c-9c44-a3b47ef38f92
+url: /woordenschat/index.html?set=opslaan-als-pdf
 
 ## Videouitleg
 pagina: page4

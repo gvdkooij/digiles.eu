@@ -37,7 +37,7 @@ Je leert navigeren op de startpagina van Canva om een nieuw project in het juist
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/d039ea6c-7d16-4386-bf1d-94b7b378f33a
+url: /woordenschat/index.html?set=openen
 
 ## Videouitleg
 pagina: page4

@@ -57,7 +57,7 @@ In deze les leer je hoe je digitale stappen aan iemand anders uitlegt.
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/e7fdca5e-9607-4478-838a-7843c5c590fc
+url: /woordenschat/index.html?set=openen-opslaan-en-sluiten
 
 ## Videouitleg
 pagina: page4

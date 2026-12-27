@@ -38,7 +38,7 @@ Je leert zelf informatie verzamelen in de klas en deze gegevens verwerken in een
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/5e8ddb34-870c-4821-9bca-c4b3390d6a24
+url: /woordenschat/index.html?set=grafieken-maken
 
 ## Videouitleg
 pagina: page4

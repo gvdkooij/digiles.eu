@@ -44,7 +44,7 @@ icoon: book-open
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/4408bc77-1236-4363-a4d1-229934939757
+url: /woordenschat/index.html?set=voorblad-maken
 
 ## Videouitleg
 pagina: page4

@@ -54,7 +54,7 @@ In deze les verbeter je je vaardigheid in het gebruiken van complexe **toetsenbo
 pagina: woorden
 type: link
 icoon: comments
-url: https://digiles.nu/woordenschatsets/#set/39846d59-4ca6-4bc8-9c88-b8f1a4b80e17
+url: /woordenschat/index.html?set=toetsenbord-letters-en-wachtwoorden-invoeren
 
 ## De opdracht 1
 pagina: page3

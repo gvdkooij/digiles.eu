@@ -57,7 +57,7 @@ In deze les verbeter je je vaardigheden in het navigeren op het internet.
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/d7d414b3-be0f-4b17-be56-a7fcb04067be
+url: /woordenschat/index.html?set=internetbrowser-gebruiken
 
 ## Video 1: Microsoft Edge en Google Chrome
 pagina: page2

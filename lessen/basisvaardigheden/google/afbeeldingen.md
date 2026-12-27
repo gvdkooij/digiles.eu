@@ -37,7 +37,7 @@ Je leert hoe je filters combineert om precies het juiste beeldmateriaal van hoge
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/9f17e08b-8d28-49bd-8f1f-4cc09bab8211
+url: /woordenschat/index.html?set=afbeeldingen
 
 ## Videouitleg
 pagina: page4

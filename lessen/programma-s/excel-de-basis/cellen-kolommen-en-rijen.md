@@ -38,7 +38,7 @@ Je leert hoe je snel door de werkmap navigeert en grote groepen vakjes tegelijk 
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/688b5d88-910d-44cc-8d4d-127971ea9e3d
+url: /woordenschat/index.html?set=cellen-kolommen-en-rijen
 
 ## Videouitleg
 pagina: page4

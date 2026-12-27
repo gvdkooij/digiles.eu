@@ -38,7 +38,7 @@ Je leert wanneer het slim is om de **'CC'** te gebruiken en hoe je een duidelijk
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/b8a82de6-3ed5-4610-ac7c-ba59cd40856a
+url: /woordenschat/index.html?set=tekst-onderwerp-en-cc
 
 ## Videouitleg
 pagina: page4

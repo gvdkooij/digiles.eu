@@ -37,7 +37,7 @@ Je leert hoe je de AI-robot gebruikt om een plan te maken of een moeilijk onderw
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/6f72e33b-d9e4-4aa6-b4ed-6ec1800bb19e
+url: /woordenschat/index.html?set=ai-modus
 
 ## Videouitleg
 pagina: page4

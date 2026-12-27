@@ -61,7 +61,7 @@ Dit zijn de vijf belangrijkste combinaties:
 pagina: woorden
 type: link
 icoon: comments
-url: https://digiles.nu/woordenschatsets/#set/525fe32a-c231-4675-9544-9abb9aa6249c
+url: /woordenschat/index.html?set=sneltoetsen-gebruiken
 
 ## Video 2: Sneltoetsen gebruiken
 pagina: page5

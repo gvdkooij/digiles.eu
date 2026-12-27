@@ -56,7 +56,7 @@ Soms krijg je een mail of een appje van een dief. Die dief stuurt een bericht da
 pagina: extern1
 type: link
 icoon: message-circle
-url: https://diva.summacollege.nl/woordenschatsets/#set/7de7b0bb-e9ee-442a-8b15-7fa12c3bce6c
+url: /woordenschat/index.html?set=phishing-veilig-internetten
 
 ## Algemene uitleg lang
 pagina: page4
@@ -69,4 +69,4 @@ url: https://pub-91f5d8cf423c4a54894db1505f91ca32.r2.dev/1161747136%20-%20Phishi
 pagina: extern2
 type: link
 icoon: opdracht
-url: https://diva.summacollege.nl/woordenschatsets/#set/5a4365ea-0fb5-47de-9973-e61492e94519
+url: /woordenschat/index.html?set=phishing-veilig-internetten-opdracht

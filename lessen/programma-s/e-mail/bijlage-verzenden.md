@@ -38,7 +38,7 @@ Je leert hoe je een goede mail schrijft waarin je naar de bijlage verwijst, zoda
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/b33c4c50-e849-4ef0-a8f8-59ea7485b5a3
+url: /woordenschat/index.html?set=bijlage-verzenden
 
 ## Videouitleg
 pagina: page4

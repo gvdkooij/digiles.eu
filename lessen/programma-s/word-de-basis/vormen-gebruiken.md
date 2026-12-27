@@ -38,7 +38,7 @@ Je leert hoe je afbeeldingen van internet en verschillende vormen samenvoegt tot
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/f3492b9c-d2da-4950-9382-52be1a6fcb66
+url: /woordenschat/index.html?set=vormen-gebruiken
 
 ## Videouitleg
 pagina: page4

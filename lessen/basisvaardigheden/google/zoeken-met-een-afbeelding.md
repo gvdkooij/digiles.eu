@@ -37,7 +37,7 @@ Je leert hoe je Google gebruikt om extra informatie (zoals de stad en de geschie
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/27ef91ed-4d9b-418d-aea3-f382da93774c
+url: /woordenschat/index.html?set=zoeken-met-een-afbeelding
 
 ## Videouitleg
 pagina: page4

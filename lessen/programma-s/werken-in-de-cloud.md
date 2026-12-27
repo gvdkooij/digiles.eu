@@ -55,7 +55,7 @@ icoon: book-open
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/a3804af2-264e-42c1-801e-a29cb36bdcf6
+url: /woordenschat/index.html?set=werken-in-de-cloud
 
 ## Videouitleg
 pagina: page4

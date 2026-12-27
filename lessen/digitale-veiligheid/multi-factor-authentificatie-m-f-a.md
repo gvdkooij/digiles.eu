@@ -60,7 +60,7 @@ type: tabs
 pagina: extern1
 type: link
 icoon: message-circle
-url: https://diva.summacollege.nl/woordenschatsets/#set/ca29051a-bc7f-4cc8-a9f8-6bb02f42ec19
+url: /woordenschat/index.html?set=multi-factor-authentificatie-m-f-a
 
 ## Videouitleg
 pagina: page3

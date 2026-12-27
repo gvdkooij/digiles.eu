@@ -37,7 +37,7 @@ Je leert hoe je met rustige animaties de aandacht stuurt, zodat je **een goede p
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/132af523-32e7-4054-abd3-8f8c2489fe67
+url: /woordenschat/index.html?set=animatie-maken
 
 ## Videouitleg
 pagina: page4

@@ -38,7 +38,7 @@ Je leert hoe je afbeeldingen van hoge kwaliteit en een YouTube-video invoegt voo
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/a2d806d4-faa9-459a-b0be-4372c26c9ffb
+url: /woordenschat/index.html?set=afbeelding-en-video-invoegen
 
 ## Videouitleg
 pagina: page4

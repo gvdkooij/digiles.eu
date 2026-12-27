@@ -40,7 +40,7 @@ Wij willen met deze les jullie er bewust van maken dat niet alle nieuwsberichten
 pagina: extern1
 type: link
 icoon: geen
-url: https://digiles.nu/woordenschatsets/#set/f6933557-24b3-4afc-8323-21f863f133ed
+url: /woordenschat/index.html?set=fakenews
 
 ## Wat is Fakenews?
 pagina: page2

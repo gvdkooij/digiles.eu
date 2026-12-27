@@ -38,7 +38,7 @@ Je leert een goede handtekening ontwerpen die er zakelijk uitziet, inclusief een
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/76deb709-1b0c-4a50-9812-198b10fd5e12
+url: /woordenschat/index.html?set=handtekening-maken
 
 ## Videouitleg
 pagina: page4

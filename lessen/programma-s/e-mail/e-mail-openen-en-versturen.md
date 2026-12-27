@@ -38,7 +38,7 @@ Je leert hoe je vlot navigeert naar Outlook in de browser en een **e-mail** opst
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/ea85fbe1-704f-42c5-ae83-1f8046842a63
+url: /woordenschat/index.html?set=e-mail-openen-en-versturen
 
 ## Videouitleg
 pagina: page4

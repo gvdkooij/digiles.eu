@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Moeilijke woorden · Digiles</title>
+<link rel="stylesheet" href="stijl.css">
+<script defer src="kaarten.js"></script>
+<main>
+<header><a href="/">Digiles</a> / Moeilijke woorden</header>
+<h1>Woorden laden…</h1>
+<section hidden>
+<div class="card">
+<div class="visual"><img id="foto" alt=""><h2 translate="no" lang="nl" id="woord"></h2></div>
+<div class="text">
+<strong>Nederlands</strong>
+<p id="uitleg" lang="nl" translate="no"></p>
+<label for="taal">Uitleg in jouw taal</label>
+<select id="taal" translate="no">
+<option value="nl">Nederlands</option><option value="ar">العربية</option><option value="en">English</option><option value="fa">فارسی</option><option value="fr">Français</option><option value="uk">Українська</option><option value="pl">Polski</option><option value="pt">Português</option><option value="so">Soomaali</option><option value="es">Español</option><option value="ti">ትግርኛ</option><option value="tr">Türkçe</option><option value="zh">中文</option>
+</select>
+<p id="vertaling" translate="no" dir="auto" aria-live="polite"></p>
+<small id="status" role="status"></small>
+</div></div>
+<nav><button id="vorige">← Vorige</button><b id="nummer" aria-live="polite"></b><button id="volgende">Volgende →</button></nav>
+<div id="lijst" translate="no"></div>
+</section>
+<footer>Rik Santegoets en Waldo van Hemert · CC BY-NC-SA · <a id="bron" hidden>Bron</a></footer>
+</main></html>

@@ -49,7 +49,7 @@ In deze les leer je hoe je een computermuis efficiënt gebruikt.
 pagina: woorden
 type: link
 icoon: comments
-url: https://digiles.nu/woordenschatsets/#set/a25c33d9-da49-46e5-8f61-1f9db76d4f1c
+url: /woordenschat/index.html?set=klikken-en-dubbelklikken-met-de-muis
 
 ## De opdracht
 pagina: page3

@@ -37,7 +37,7 @@ Je leert hoe je video's en afbeeldingen van hoge kwaliteit combineert voor **een
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/94e8a1c9-5da6-4056-8e00-0198318ae377
+url: /woordenschat/index.html?set=afbeelding-of-video-invoegen
 
 ## Videouitleg
 pagina: page4

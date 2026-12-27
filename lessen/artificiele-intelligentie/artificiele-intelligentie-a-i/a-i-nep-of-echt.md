@@ -41,7 +41,7 @@ Hoe herken je een nep-video die door AI is gemaakt? Waarom is de 'afzender' op i
 pagina: extern1
 type: link
 icoon: message-circle
-url: https://diva.summacollege.nl/woordenschatsets/#set/da4a0393-2d4a-4710-abd2-c29cd435c971
+url: /woordenschat/index.html?set=a-i-nep-of-echt
 
 ## Ga naar de video opdracht
 pagina: extern2

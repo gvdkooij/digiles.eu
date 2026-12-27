@@ -41,7 +41,7 @@ icoon: book-open
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/40567181-0d12-4155-90c1-6559fa1375ef
+url: /woordenschat/index.html?set=beantwoorden-en-doorsturen
 
 ## Videouitleg
 pagina: page4

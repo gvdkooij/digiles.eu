@@ -41,7 +41,7 @@ Waarom maakt AI fouten met feiten, zoals namen of recepten? Hoe kun je zelf cont
 pagina: extern1
 type: link
 icoon: message-circle
-url: https://diva.summacollege.nl/woordenschatsets/#set/bfe042b8-392e-4a5b-82cf-2d3bf22e263d
+url: /woordenschat/index.html?set=de-antwoorden-van-a-i
 
 ## Ga naar de video opdracht
 pagina: extern2

@@ -41,7 +41,7 @@ Wie is de baas over jouw foto op internet? Wat zijn de regels als AI jouw uiterl
 pagina: extern1
 type: link
 icoon: message-circle
-url: https://diva.summacollege.nl/woordenschatsets/#set/43bbd538-6bbf-448a-9e0d-5dff86ae8e00
+url: /woordenschat/index.html?set=wat-doet-a-i-met-jouw-gezicht
 
 ## Ga naar de video opdracht
 pagina: extern2

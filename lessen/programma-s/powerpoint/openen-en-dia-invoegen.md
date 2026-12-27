@@ -38,7 +38,7 @@ Je leert hoe je een goede presentatie start met een mooi ontwerp en een logische
 pagina: woorden
 type: link
 icoon: message-circle
-url: https://digiles.nu/woordenschatsets/#set/80dcc4a3-89f8-43fe-8610-0c1a405a6013
+url: /woordenschat/index.html?set=openen-en-dia-invoegen
 
 ## Videouitleg
 pagina: page4
