@@ -1,8 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const set = new URLSearchParams(location.search).get('set');
-const cache = new Map();
-let cards, images, index = 0, version = 0;
+let cards, images, index = 0;
 
 function parse(text) {
   const [head,...sections] = text.replace(/\r/g,'').split(/^## /m);
@@ -25,42 +24,15 @@ function parse(text) {
   return {title:head.split('\n')[0].replace(/^# /,''), source:head.match(/^Bron: (https:\/\/\S+)/m)?.[1],items};
 }
 
-async function translate() {
-  const id = ++version, lang = $('taal').value, t = cards[index].translations;
+function translate() {
+  const lang = $('taal').value, t = cards[index].translations;
   const out = $('vertaling'), status = $('status');
   out.textContent = status.textContent = '';
   out.lang = lang;
   out.dir = ['ar','fa','ur','he','ps'].includes(lang) ? 'rtl' : 'auto';
   if (lang === 'nl') return;
   if (t[lang]) { out.textContent = t[lang]; return; }
-  const key = lang + ':' + t.nl;
-  // Only cache public lesson text. A changed explanation gets a new key.
-  const storageKey = 'digiles.woord.v1:' + key;
-  if (!cache.has(key)) {
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved) cache.set(key,saved);
-    } catch { /* Storage may be disabled on school laptops. */ }
-  }
-  status.textContent = 'Vertaling laden…';
-  try {
-    if (!cache.has(key)) {
-      const params = new URLSearchParams({q:t.nl,langpair:'nl|'+(lang==='zh'?'zh-CN':lang)});
-      const res = await fetch('https://api.mymemory.translated.net/get?'+params,{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
-      if (!res.ok) throw Error();
-      const data = await res.json();
-      const result = data.responseData?.translatedText;
-      if (Number(data.responseStatus)!==200 || !result || data.quotaFinished) throw Error();
-      if (result === t.nl || /MYMEMORY WARNING|INVALID LANGUAGE|PLEASE SELECT/i.test(result)) throw Error();
-      cache.set(key,result);
-      try { localStorage.setItem(storageKey,result); } catch { /* Use memory only. */ }
-    }
-    if (version !== id) return;
-    out.textContent = cache.get(key);
-    status.textContent = 'Automatisch vertaald door MyMemory';
-  } catch {
-    if (version === id) status.textContent = 'Vertalen lukt nu niet. Probeer het later opnieuw.';
-  }
+  status.textContent = 'Voor dit woord is nog geen vertaling beschikbaar.';
 }
 
 function show(n) {

@@ -31,6 +31,8 @@ pl: To jest przycisk po lewej stronie myszy. Ten przycisk używasz najczęściej
 
 so: Tani waa badhanka ku yaal dhinaca bidix ee jiirka. Badhankan ayaad ugu badan isticmaashaa.
 
+fa: این دکمه روی چپ موش است. تو بیشتر از همه از این دکمه استفاده می کنی.
+
 
 ## Rechter muisknop
 
@@ -60,6 +62,8 @@ pl: Jest to przycisk po prawej stronie myszy.
 
 so: Tani waa badhanka ku yaal dhinaca midig ee jiirka.
 
+fa: این دکمه در سمت راست موش است.
+
 
 ## Dubbel klikken
 
@@ -88,3 +92,5 @@ fr: Cela signifie que vous cliquez 2 fois de suite très rapidement avec le bou
 pl: Oznacza to, że klikasz lewym przyciskiem myszy 2 razy bardzo szybko jeden po drugim. Dwukrotnego kliknięcia używasz do otwierania programu (takiego jak przeglądarka internetowa) lub folderu na komputerze.
 
 so: Tani waxay ka dhigan tahay inaad laba jeer si aad u degdeg ah isku xigta ugu gujiso dhinaca bidix. Waxaad isticmaashaa laba jeer gujinta si aad ugu furto barnaamij (sida biraawsarka internetka) ama fayl kombiyuutarka.
+
+fa: یعنی دو بار خیلی سریع و پشت سر هم با دکمهٔ چپ ماوس کلیک می‌کنی. برای باز کردن برنامه ای (مانند مرورگر اینترنت) یا یک پوشه روی کامپیوتر، دو کلیک می کنید.
