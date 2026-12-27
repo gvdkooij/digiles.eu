@@ -9,6 +9,23 @@ Afbeelding: kaart-1
 
 nl: Dit betekent dat iets heel erg echt lijkt. Een nepfilmpje uit de computer kan er zo goed uitzien dat je gelooft dat het echt is gebeurd.
 
+ar: هذا يعني أن شيئًا ما يبدو حقيقيًا للغاية. قد يبدو مقطع الفيديو المزيف من الكمبيوتر جيدًا لدرجة أنك تعتقد أنه حدث بالفعل.
+
+en: This means that something seems very real. A fake video from a computer can look so good that you believe it really happened.
+
+uk: Це означає, що щось виглядає дуже реалістично. Фальшиве відео з комп’ютера може виглядати настільки реалістично, що ви повірите, ніби це справді відбулося.
+
+tr: Bu, bir şeyin çok gerçek göründüğü anlamına gelir. Bilgisayarda oluşturulmuş sahte bir video o kadar gerçekçi görünebilir ki gerçekten yaşandığına inanırsınız.
+
+ti: እዚ ማለት ሓደ ነገር ኣዝዩ ናይ ሓቂ ይመስል። ካብ ኮምፕዩተር ዝወጸ ናይ ሓሶት ፊልም፡ ብሓቂ ከም ዝዀነ ክሳዕ እትኣምን ክጽበ እዩ።
+
+pt: Isso significa que algo parece muito real. Um vídeo falso feito no computador pode parecer tão real que você acredita que realmente aconteceu.
+
+es: Esto significa que algo parece muy real. Un vídeo falso generado por ordenador puede tener un aspecto tan bueno que te hace creer que realmente sucedió.
+
+zh: 这意味着某件事看起来非常真实。电脑生成的虚假视频可能看起来非常逼真，以至于你会相信它确实发生过。
+
+
 ## Hapering
 
 Afbeelding: kaart-2
